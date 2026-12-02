@@ -1,0 +1,7 @@
+---
+import Header from '../components/Header.astro'; import Footer from '../components/Footer.astro'; import SEOHead from '../components/SEOHead.astro'; import '../styles/global.css';
+interface Props { title: string; description: string; path?: string; schema?: Record<string, unknown> | Record<string, unknown>[]; type?: string }
+const { title, description, path, schema, type } = Astro.props;
+---
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#ffffff"/><SEOHead title={title} description={description} path={path} schema={schema} type={type}/></head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a><Header/><main id="conteudo"><slot/></main><Footer/><a class="whatsapp" href="https://api.whatsapp.com/send?phone=5511976692727" aria-label="Fale com a Radar pelo WhatsApp" target="_blank" rel="noreferrer">↗</a></body></html>
+<style>.skip{position:absolute;left:-999px;top:10px;background:var(--ink);color:white;padding:12px;z-index:30}.skip:focus{left:10px}</style>

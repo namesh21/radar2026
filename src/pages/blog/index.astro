@@ -1,0 +1,4 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';import{getCollection}from'astro:content';const posts=await getCollection('blog');
+---
+<BaseLayout title="Blog | Radar do Marketing" description="Ideias, referências e conversas sobre marketing, branding, conteúdo e performance. Acompanhe o blog da Radar do Marketing e inspire os próximos passos." path="/blog"><section class="hero-simple"><div class="wrap"><span class="eyebrow">Blog</span><h1>Ideias para colocar o marketing em movimento.</h1><p class="intro">Perspectivas práticas sobre marca, conteúdo, performance e negócios.</p></div></section><section class="section"><div class="wrap grid case-grid">{posts.map(p=><a class="card" href={`/blog/${p.id}`} style="text-decoration:none"><span class="tag">{p.data.category}</span><h3 style="margin-top:18px">{p.data.title}</h3><p>{p.data.description}</p><span class="kicker">{p.data.readTime} de leitura · Leia o artigo ↗</span></a>)}</div></section></BaseLayout>
