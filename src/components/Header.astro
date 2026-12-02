@@ -1,5 +1,21 @@
 ---
-const links = [{ label:'Soluções', href:'/solucoes' },{ label:'Sobre',href:'/sobre'},{label:'Portfólio',href:'/portfolio'},{label:'Blog',href:'/blog'},{label:'Contato',href:'/contato'}];
+const links = [{ label: 'Soluções', href: '/solucoes' }, { label: 'Portfólio', href: '/portfolio' }, { label: 'Sobre', href: '/sobre' }, { label: 'Blog', href: '/blog' }, { label: 'Contato', href: '/contato' }];
 ---
-<header class="site-header"><div class="wrap nav"><a class="brand" href="/" aria-label="Radar do Marketing, início"><span class="brand-mark">R</span><span>radar<span class="brand-light">.</span></span></a><nav aria-label="Navegação principal"><ul>{links.map((l)=><li><a href={l.href}>{l.label}</a></li>)}</ul><a class="button nav-cta" href="/contato">Vamos conversar</a></nav><details class="mobile-menu"><summary aria-label="Abrir menu"><span></span><span></span><span></span></summary><nav aria-label="Menu móvel">{links.map((l)=><a href={l.href}>{l.label}</a>)}<a class="button" href="/contato">Vamos conversar</a></nav></details></div></header>
-<style>.site-header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid #e8eeeb}.nav{height:82px;display:flex;align-items:center;justify-content:space-between}.brand{font:800 1.65rem var(--serif);text-decoration:none;letter-spacing:-.07em;color:var(--ink);display:flex;gap:9px;align-items:center}.brand-mark{width:34px;height:34px;background:var(--coral);border-radius:50%;color:#fff;font:800 1rem var(--serif);display:grid;place-items:center}.brand-light{color:var(--coral)}nav ul{list-style:none;padding:0;margin:0;display:flex;align-items:center;gap:30px}nav ul a{text-decoration:none;font-weight:600;font-size:.9rem;white-space:nowrap}nav ul a:hover{color:#a92f20}.nav>nav{display:flex;align-items:center;gap:30px}.nav-cta{min-height:44px;padding-inline:20px;font-size:.86rem}.mobile-menu{display:none}@media(max-width:780px){.nav>nav{display:none}.mobile-menu{display:block;position:relative}.mobile-menu summary{list-style:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;align-content:center;justify-content:center;gap:5px;cursor:pointer}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu summary span{width:17px;height:2px;background:var(--ink)}.mobile-menu nav{position:absolute;right:0;top:55px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 16px 40px #102c3420;width:min(270px,calc(100vw - 36px));display:grid;gap:14px}.mobile-menu nav a{text-decoration:none;font-weight:700}}</style>
+<header class="sticky top-0 z-30 h-20 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+  <div class="wrap flex h-full items-center justify-between gap-8">
+    <a class="brand-logo" href="/" aria-label="Radar do Marketing, início">
+      <span class="brand-logo-crop"><img src="/radar-logo-reference.png" alt="Radar do Marketing" width="677" height="363" /></span>
+    </a>
+    <nav class="nav-links hidden items-center gap-7 lg:flex" aria-label="Navegação principal">
+      {links.map((link) => <a class="text-sm font-medium text-primary no-underline transition-colors hover:text-brand" href={link.href}>{link.label}</a>)}
+    </nav>
+    <a class="button hidden shrink-0 sm:inline-flex" href="/contato">Solicitar proposta <span aria-hidden="true">↗</span></a>
+    <details class="mobile-menu lg:hidden">
+      <summary aria-label="Abrir menu"><span></span><span></span><span></span></summary>
+      <nav aria-label="Menu móvel">
+        {links.map((link) => <a href={link.href}>{link.label}</a>)}
+        <a class="button" href="/contato">Solicitar proposta <span aria-hidden="true">↗</span></a>
+      </nav>
+    </details>
+  </div>
+</header>

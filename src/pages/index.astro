@@ -1,12 +1,93 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';import {Image} from 'astro:assets';import branding from '../assets/cases/branding.jpg';import advocacia from '../assets/cases/advocacia.jpg';import escritorio from '../assets/cases/escritorio.jpg';import seo from '../assets/cases/seo.jpg';import { getCollection } from 'astro:content'; const services=(await getCollection('solucoes')).slice(0,6); const cases=(await getCollection('portfolio')).slice(0,3); const photos:Record<string,ImageMetadata>={'plano-branding':branding,'advocacia-premium':advocacia,'escritorio-recife-salvador':escritorio,'conteudo-seo':seo}; const schema={'@context':'https://schema.org','@type':'MarketingAgency','name':'Radar do Marketing','url':'https://radardomarketing.com.br','foundingDate':'2016','telephone':'+55-11-97669-2727','address':{'@type':'PostalAddress','streetAddress':'Rua Dr. Eduardo de Souza Aranha, 191, cj 221','addressLocality':'São Paulo','addressRegion':'SP','postalCode':'04543-120','addressCountry':'BR'},'description':'Agência de comunicação e marketing digital colaborativa e multidisciplinar.'};
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image, Picture } from 'astro:assets';
+import branding from '../assets/cases/branding.jpg';
+import advocacia from '../assets/cases/advocacia.jpg';
+import escritorio from '../assets/cases/escritorio.jpg';
+import seo from '../assets/cases/seo.jpg';
+import identidade from '../assets/cases/identidade.jpg';
+import ilhas from '../assets/cases/ilhas-do-rio.jpg';
+import fabiano from '../assets/team/fabiano.png';
+import caio from '../assets/team/caio.jpeg';
+import max from '../assets/team/max.jpeg';
+import charles from '../assets/team/charles.jpg';
+import mirela from '../assets/team/mirela.jpeg';
+import tiago from '../assets/team/tiago.jpeg';
+import { getCollection } from 'astro:content';
+
+const services = await getCollection('solucoes');
+const cases = await getCollection('portfolio');
+const photos: Record<string, ImageMetadata> = {
+  'plano-branding': branding,
+  'advocacia-premium': advocacia,
+  'escritorio-recife-salvador': escritorio,
+  'conteudo-seo': seo,
+  'identidade-visual': identidade,
+  'ilhas-do-rio': ilhas,
+};
+const people = [
+  ['Fabiano Chiovatto', 'Diretor Executivo', fabiano],
+  ['Caio Gonçalves', 'Coordenador de Atendimento e Conteúdo', caio],
+  ['Max Leme', 'Programador', max],
+  ['Charles Sena', 'SEO e Performance', charles],
+  ['Mirela Rosa', 'Designer', mirela],
+  ['Tiago Leme', 'Video Maker', tiago],
+];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'MarketingAgency',
+  name: 'Radar do Marketing', url: 'https://radardomarketing.com.br', foundingDate: '2016',
+  telephone: '+55-11-97669-2727',
+  address: { '@type': 'PostalAddress', streetAddress: 'Rua Dr. Eduardo de Souza Aranha, 191, cj 221', addressLocality: 'São Paulo', addressRegion: 'SP', postalCode: '04543-120', addressCountry: 'BR' },
+  description: 'Agência de comunicação e marketing digital colaborativa e multidisciplinar.',
+};
+
 ---
-<BaseLayout title="Radar do Marketing | Estratégia, criação e crescimento" description="Agência de marketing digital colaborativa desde 2016. Unimos branding, performance e e-commerce para cuidar do seu negócio e acelerar seu crescimento." path="/" schema={schema}>
-<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">Agência colaborativa desde 2016</span><h1>Seu negócio em movimento. Seu marketing em boas mãos.</h1><p class="intro">Cuide do seu negócio. O resto, a gente cuida pra você. Estratégia, criatividade e execução conectadas para sua marca avançar.</p><div class="actions"><a class="button" href="/contato">Vamos conversar <span aria-hidden="true">↗</span></a><a class="button ghost" href="/solucoes">Conheça as soluções</a></div></div><div class="hero-art" role="img" aria-label="Composição abstrata com formas orgânicas em tons de coral e verde"></div></div></section>
-<section class="section"><div class="wrap split"><div><span class="eyebrow">Um time ao seu lado</span><h2>Marketing com visão de negócio e parceria de verdade.</h2></div><div><p class="intro">Somos uma agência multidisciplinar que reúne estratégia, criação e tecnologia. Trabalhamos junto com você para entender desafios e transformar planos em ações que fazem sentido.</p><a class="kicker" href="/sobre">Conheça a Radar <span aria-hidden="true">↗</span></a></div></div></section>
-<section class="section" style="background:var(--mist)"><div class="wrap"><span class="eyebrow">Nossos pilares</span><h2>Três frentes. Uma direção.</h2><div class="grid service-grid"><article class="card"><span class="tag">01 / Marca</span><h3 style="margin-top:25px">Branding</h3><p>Clareza de posicionamento e identidade para marcas que querem ser lembradas.</p><a class="kicker" href="/solucoes/estrategia-de-marketing-e-comunicacao">Explore branding ↗</a></article><article class="card"><span class="tag">02 / Crescimento</span><h3 style="margin-top:25px">Performance</h3><p>Estratégia, mídia e otimização para aproximar sua empresa das pessoas certas.</p><a class="kicker" href="/solucoes/gestao-de-seo">Explore performance ↗</a></article><article class="card"><span class="tag">03 / Comércio</span><h3 style="margin-top:25px">E-commerce</h3><p>Experiências digitais construídas para vender melhor e crescer com consistência.</p><a class="kicker" href="/solucoes/criacao-de-sites-e-ecommerces">Explore e-commerce ↗</a></article></div></div></section>
-<section class="section"><div class="wrap"><div class="split"><div><span class="eyebrow">O que fazemos</span><h2>Ideias que viram trabalho bem feito.</h2></div><p class="intro">Da primeira conversa à evolução contínua, juntamos especialistas para cuidar de cada etapa do seu marketing.</p></div><div class="grid service-grid" style="margin-top:40px">{services.map(s=><a class="card" href={`/solucoes/${s.id}`} style="text-decoration:none"><span class="kicker">{s.data.category}</span><h3 style="margin-top:12px">{s.data.title}</h3><p>{s.data.description}</p><span class="kicker">Saiba mais ↗</span></a>)}</div><div class="actions"><a class="button ghost" href="/solucoes">Ver todas as soluções</a></div></div></section>
-<section class="section" style="background:var(--mist)"><div class="wrap"><span class="eyebrow">Trabalho em parceria</span><h2>Estratégia pensada para sair do papel.</h2><div class="grid case-grid" style="margin-top:38px">{cases.map(c=><a class="card case-card" href={`/portfolio/${c.id}`} style="text-decoration:none"><Image src={photos[c.id]} width={620} height={420} alt={`Projeto ${c.data.title}`} loading="lazy" class="case-image"/><span class="tag">{c.data.category}</span><h3 style="margin:15px 0 9px">{c.data.title}</h3><p>{c.data.outcome}</p><span class="kicker">Ver projeto ↗</span></a>)}</div><div class="actions"><a class="button ghost" href="/portfolio">Ver portfólio completo</a></div></div></section>
-<section class="section"><div class="wrap split"><div><span class="eyebrow">Uma década de parceria</span><h2>Desde 2016, ao lado de quem faz acontecer.</h2><p class="intro">O melhor trabalho nasce da troca. Nosso time multidisciplinar combina repertório e proximidade para criar soluções feitas para o seu momento.</p><a class="button" href="/sobre">Nossa história</a></div><div class="grid" style="grid-template-columns:1fr 1fr;align-items:center"><div class="card"><span class="eyebrow">Branding</span><h3>Essência clara</h3></div><div class="card"><span class="eyebrow">Performance</span><h3>Crescimento com intenção</h3></div><div class="card" style="grid-column:1/-1"><span class="eyebrow">E-commerce</span><h3>Experiências que convertem</h3></div></div></div></section>
-<section class="section dark"><div class="wrap split"><div><span class="eyebrow" style="color:#ffad97">Próximo passo</span><h2>Tem um desafio? Vamos pensar juntos.</h2><p class="intro">Conte o que você quer construir. A gente começa ouvindo.</p></div><div class="actions"><a class="button" href="/contato">Fale com a Radar</a><a class="button ghost" href="https://api.whatsapp.com/send?phone=5511976692727">Chamar no WhatsApp</a></div></div></section>
+
+<BaseLayout title="Radar do Marketing | Estratégia, criação e crescimento" description="Agência de marketing digital em São Paulo desde 2016. Estratégia, branding, performance e e-commerce para marcas que querem crescer com direção." path="/" schema={schema}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="hero-meta"><span>Agência Digital</span><span>São Paulo</span><span>Desde 2016</span></div>
+        <h1>Marketing que movimenta negócios de verdade.</h1>
+        <p class="intro">Estratégia, criatividade e execução caminhando juntas para sua marca crescer com direção — e sem perder o que a torna única.</p>
+        <div class="actions"><a class="button" href="/contato">Falar com a equipe <span aria-hidden="true">↗</span></a><a class="button secondary" href="/portfolio">Ver portfólio</a></div>
+        <p class="hero-trust">Uma equipe multidisciplinar. Um plano feito para o seu momento.</p>
+      </div>
+      <aside class="hero-art hero-pillar-panel" aria-label="Frentes de atuação">
+        <h2>Três frentes, uma direção</h2><p>O que sua marca precisa para avançar.</p>
+        <a class="hero-pillar" href="/solucoes/estrategia-de-marketing-e-comunicacao"><span class="pillar-icon" aria-hidden="true">✳</span><span><h3>Marca &amp; estratégia</h3><p>Uma identidade clara, com posicionamento que faz sentido.</p></span><span class="hero-pillar-arrow" aria-hidden="true">↗</span></a>
+        <a class="hero-pillar" href="/solucoes/anuncios-google"><span class="pillar-icon" aria-hidden="true">↗</span><span><h3>Performance &amp; conteúdo</h3><p>Presença e campanhas conectadas a objetivos reais.</p></span><span class="hero-pillar-arrow" aria-hidden="true">↗</span></a>
+        <a class="hero-pillar" href="/solucoes/criacao-de-sites-e-ecommerces"><span class="pillar-icon" aria-hidden="true">⌘</span><span><h3>Digital &amp; e-commerce</h3><p>Experiências digitais prontas para evoluir com o negócio.</p></span><span class="hero-pillar-arrow" aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section services-section" id="solucoes">
+    <div class="wrap">
+      <div class="section-heading"><div class="section-heading-copy"><span class="eyebrow">Como podemos ajudar</span><h2>Especialidades diferentes. Estratégia conectada.</h2><p>Reunimos as competências certas para entender seu desafio e transformar boas ideias em movimento.</p></div><a class="kicker" href="/solucoes">Conheça todas as soluções ↗</a></div>
+      <div class="grid service-grid">
+        {services.map((service) => <a class="service-card" href={`/solucoes/${service.id}`}><span class="service-card-start"><span class="service-icon" aria-hidden="true">✳</span><span><span class="service-category">{service.data.category}</span><h3>{service.data.title}</h3></span></span><span class="service-card-arrow" aria-hidden="true">↗</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section portfolio-section">
+    <div class="wrap">
+      <div class="section-heading"><div class="section-heading-copy"><span class="eyebrow">Portfólio</span><h2>Trabalho construído em parceria.</h2><p>Cada projeto começa com uma conversa e ganha forma junto com quem conhece o negócio por dentro.</p></div><a class="kicker" href="/portfolio">Ver todos os projetos ↗</a></div>
+      <div class="grid case-grid">
+        {cases.map((item) => <a class="case-card" href={`/portfolio/${item.id}`}><div class="case-image-wrap"><Image src={photos[item.id]} alt={`Projeto: ${item.data.title}`} width={640} height={400} loading="lazy" /></div><span class="tag">{item.data.category}</span><h3>{item.data.title}</h3><p>{item.data.outcome}</p><span class="case-link">Conheça o projeto <span aria-hidden="true">↗</span></span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section team-section">
+    <div class="wrap">
+      <div class="section-heading"><div class="section-heading-copy"><span class="eyebrow">Gente que faz junto</span><h2>Conheça algumas das pessoas por trás da Radar.</h2><p>Estratégia, criação e tecnologia na mesma mesa, com espaço para escuta e colaboração.</p></div><a class="kicker" href="/sobre">Conheça nossa história ↗</a></div>
+      <div class="grid team-grid">
+        {people.map(([name, role, photo]) => <article class="person"><Picture src={photo} widths={[320, 480]} sizes="(max-width: 560px) 100vw, (max-width: 850px) 50vw, 33vw" formats={['avif', 'webp']} alt={`Foto de ${name}, ${role} da Radar do Marketing`} loading="lazy" class="portrait-img" /><h3>{name}</h3><p>{role}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-section"><div class="wrap split"><div><span class="eyebrow">Próximo passo</span><h2>Tem um desafio? Vamos pensar juntos.</h2><p class="intro">Conte o que você quer construir. A gente começa ouvindo.</p></div><div class="actions"><a class="button" href="/contato">Falar com a equipe <span aria-hidden="true">↗</span></a><a class="button dark" href="https://api.whatsapp.com/send?phone=5511976692727">Chamar no WhatsApp</a></div></div></section>
 </BaseLayout>
