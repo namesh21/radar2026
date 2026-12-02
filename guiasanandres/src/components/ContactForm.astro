@@ -1,0 +1,121 @@
+---
+/**
+ * Formulário de reserva/contato. Envia para o endpoint serverless /api/reserva.
+ * Funciona sem JavaScript (POST + redirect); com JS envia via fetch e mostra o status inline.
+ */
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { pagePath } from '../data/routes';
+import { tours } from '../data/guide';
+
+interface Props { lang: Lang; mode: 'booking' | 'contact'; id?: string }
+const { lang, mode, id = 'formulario' } = Astro.props;
+const t = useTranslations(lang);
+const today = new Date().toISOString().slice(0, 10);
+const req = `(${t('form.required')})`;
+---
+<form id={id} action="/api/reserva/" method="post" class="space-y-5" data-contact-form novalidate>
+  <input type="hidden" name="tipo" value={mode} />
+  <input type="hidden" name="lang" value={lang} />
+  <input type="hidden" name="origem" value={Astro.url.pathname} />
+  <div class="hidden" aria-hidden="true">
+    <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label class="label" for={`${id}-nome`}>{t('form.name')} <span class="sr-only">{req}</span><span aria-hidden="true" class="text-coral-600">*</span></label>
+      <input class="field" id={`${id}-nome`} name="nome" required autocomplete="name" maxlength="120" />
+    </div>
+    <div>
+      <label class="label" for={`${id}-email`}>{t('form.email')} <span class="sr-only">{req}</span><span aria-hidden="true" class="text-coral-600">*</span></label>
+      <input class="field" id={`${id}-email`} name="email" type="email" required autocomplete="email" maxlength="160" />
+    </div>
+  </div>
+
+  {mode === 'booking' ? (
+    <>
+      <div class="grid gap-5 sm:grid-cols-3">
+        <div>
+          <label class="label" for={`${id}-whatsapp`}>{t('form.whatsapp')}</label>
+          <input class="field" id={`${id}-whatsapp`} name="whatsapp" type="tel" autocomplete="tel" maxlength="30" />
+        </div>
+        <div>
+          <label class="label" for={`${id}-data`}>{t('form.date')}</label>
+          <input class="field" id={`${id}-data`} name="data" type="date" min={today} />
+        </div>
+        <div>
+          <label class="label" for={`${id}-pessoas`}>{t('form.people')}</label>
+          <input class="field" id={`${id}-pessoas`} name="pessoas" type="number" min="1" max="30" value="2" inputmode="numeric" />
+        </div>
+      </div>
+      <div>
+        <label class="label" for={`${id}-passeio`}>{t('form.tour')}</label>
+        <select class="field" id={`${id}-passeio`} name="passeio">
+          <option value="">{t('form.tourAny')}</option>
+          {tours[lang].map((tour) => <option value={tour.name}>{tour.name}</option>)}
+        </select>
+      </div>
+    </>
+  ) : (
+    <div>
+      <label class="label" for={`${id}-assunto`}>{t('form.subject')}</label>
+      <input class="field" id={`${id}-assunto`} name="assunto" maxlength="160" />
+    </div>
+  )}
+
+  <div>
+    <label class="label" for={`${id}-mensagem`}>{t('form.message')} <span class="sr-only">{req}</span><span aria-hidden="true" class="text-coral-600">*</span></label>
+    <textarea class="field min-h-32" id={`${id}-mensagem`} name="mensagem" required maxlength="3000" rows="5" placeholder={mode === 'booking' ? t('form.messagePlaceholder') : ''}></textarea>
+  </div>
+
+  <label class="flex items-start gap-3 text-sm text-ink-soft">
+    <input type="checkbox" name="consentimento" value="sim" required class="mt-1 h-4 w-4 accent-sea-600" />
+    <span>{t('form.consent')} <a href={pagePath(lang, 'privacy')} class="underline hover:text-sea-700">{t('nav.privacy')}</a></span>
+  </label>
+
+  <div class="flex flex-wrap items-center gap-4">
+    <button type="submit" class="btn-primary min-w-40" data-sending={t('form.sending')}>{mode === 'booking' ? t('form.submitBooking') : t('form.submit')}</button>
+    <p role="status" aria-live="polite" class="text-sm" data-form-status data-ok={t('form.success')} data-error={t('form.error')} data-invalid={t('form.invalid')}></p>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-form-status]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = button.textContent;
+    const params = new URLSearchParams(location.search);
+    if (params.get('enviado') === '1') {
+      status.textContent = status.dataset.ok ?? '';
+      status.className = 'text-sm font-medium text-palm-600';
+    } else if (params.get('enviado') === '0') {
+      status.textContent = status.dataset.error ?? '';
+      status.className = 'text-sm font-medium text-coral-600';
+    }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        status.textContent = status.dataset.invalid ?? '';
+        status.className = 'text-sm font-medium text-coral-600';
+        return;
+      }
+      button.disabled = true;
+      button.textContent = button.dataset.sending ?? '…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status.textContent = status.dataset.ok ?? '';
+        status.className = 'text-sm font-medium text-palm-600';
+      } catch {
+        status.textContent = status.dataset.error ?? '';
+        status.className = 'text-sm font-medium text-coral-600';
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  });
+</script>

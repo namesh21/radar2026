@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { pages, pagePath } from '../data/routes';
+import { whatsappUrl } from '../lib/whatsapp';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const wa = whatsappUrl(t('guide.whatsappMessage'));
+---
+<BaseLayout lang={lang} title={t('contact.title')} description={t('contact.description')} alternates={pages.contact}>
+  <div class="container-site pt-8">
+    <Breadcrumbs lang={lang} items={[{ label: t('nav.home'), href: pagePath(lang, 'home') }, { label: t('contact.title') }]} />
+    <div class="mt-10 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <div>
+        <h1 class="text-4xl font-semibold sm:text-5xl">{t('contact.title')}</h1>
+        <p class="mt-4 text-lg text-ink-soft">{t('contact.lead')}</p>
+        <div class="card mt-10 p-6 sm:p-8"><ContactForm lang={lang} mode="contact" /></div>
+      </div>
+      <aside class="lg:pt-24">
+        <div class="rounded-2xl bg-sea-900 p-6 text-white sm:p-8">
+          <h2 class="text-2xl font-semibold">{t('contact.whatsappTitle')}</h2>
+          <p class="mt-2 text-sea-100/85">{t('contact.whatsappText')}</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            {wa && <a href={wa} target="_blank" rel="noopener" class="btn-whatsapp">{t('guide.ctaWhatsapp')}</a>}
+            <a href={pagePath(lang, 'guide')} class="btn-primary">{t('guide.inlineCta')}</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

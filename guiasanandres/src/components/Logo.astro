@@ -1,0 +1,13 @@
+---
+interface Props { label: string; class?: string }
+const { label, class: cls = '' } = Astro.props;
+---
+<span class:list={['inline-flex items-center gap-2.5', cls]}>
+  <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="30" fill="#0e7490" />
+    <circle cx="44" cy="20" r="8" fill="#fcd34d" />
+    <path d="M2 40c8-5 14-5 22 0s14 5 22 0 12-5 16-2v6c-4-3-8-3-16 2s-14 5-22 0-14-5-22 0z" fill="#cff3f8" />
+    <path d="M4 50c7-4 13-4 20 0s14 4 21 0 11-4 15-2a30 30 0 0 1-56 2z" fill="#0b3a48" />
+  </svg>
+  <span class="font-display text-lg font-semibold leading-none tracking-tight text-ink">{label}</span>
+</span>

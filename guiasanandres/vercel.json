@@ -1,0 +1,334 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/guia-de-medellin/amp/",
+      "destination": "/medellin/",
+      "permanent": true
+    },
+    {
+      "source": "/guia-de-medellin/",
+      "destination": "/medellin/",
+      "permanent": true
+    },
+    {
+      "source": "/es/guia-medellin/amp/",
+      "destination": "/es/medellin/",
+      "permanent": true
+    },
+    {
+      "source": "/es/guia-medellin/",
+      "destination": "/es/medellin/",
+      "permanent": true
+    },
+    {
+      "source": "/es/guia-turistico-en-medellin/",
+      "destination": "/es/guia-turistico-medellin/",
+      "permanent": true
+    },
+    {
+      "source": "/contato/amp/",
+      "destination": "/contato/",
+      "permanent": true
+    },
+    {
+      "source": "/dicas-pt/qual-o-melhor-celular-para-levar-na-viagem-veja-5-opcoes/",
+      "destination": "/como-habilitar-o-celular-para-viagem-internacional/",
+      "permanent": true
+    },
+    {
+      "source": "/dicas-pt/qual-o-melhor-celular-para-levar-na-viagem-veja-5-opcoes/amp/",
+      "destination": "/como-habilitar-o-celular-para-viagem-internacional/",
+      "permanent": true
+    },
+    {
+      "source": "/:cat(dicas-pt|locais-pt|sem-categoria-pt|hoteis-e-pousadas-pt|hoteis-e-pousadas|restaurantes)/o-que-e-estoque-de-seguranca-guia-completo-com-detalhes/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:cat(dicas-pt|locais-pt|sem-categoria-pt|hoteis-e-pousadas-pt|hoteis-e-pousadas|restaurantes)/o-que-e-estoque-de-seguranca-guia-completo-com-detalhes/amp/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:cat(dicas-pt|locais-pt|sem-categoria-pt|hoteis-e-pousadas-pt|hoteis-e-pousadas|restaurantes)/o-que-fazer-de-janta-confira-10-otimas-receitas-para-sua-noite/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:cat(dicas-pt|locais-pt|sem-categoria-pt|hoteis-e-pousadas-pt|hoteis-e-pousadas|restaurantes)/o-que-fazer-de-janta-confira-10-otimas-receitas-para-sua-noite/amp/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:cat(dicas-pt|locais-pt|sem-categoria-pt|hoteis-e-pousadas-pt|hoteis-e-pousadas|restaurantes)/integracao-de-chatbot-no-whatsapp-business-api-como-funciona/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:cat(dicas-pt|locais-pt|sem-categoria-pt|hoteis-e-pousadas-pt|hoteis-e-pousadas|restaurantes)/integracao-de-chatbot-no-whatsapp-business-api-como-funciona/amp/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:cat(dicas-pt|locais-pt|sem-categoria-pt|hoteis-e-pousadas-pt|hoteis-e-pousadas|restaurantes)/o-que-fazer-em-cartagena-colombia-10-dicas-para-seu-roteiro-2/",
+      "destination": "/o-que-fazer-em-cartagena-colombia-10-dicas-para-seu-roteiro/",
+      "permanent": true
+    },
+    {
+      "source": "/:cat(dicas-pt|locais-pt|sem-categoria-pt|hoteis-e-pousadas-pt|hoteis-e-pousadas|restaurantes)/o-que-fazer-em-cartagena-colombia-10-dicas-para-seu-roteiro-2/amp/",
+      "destination": "/o-que-fazer-em-cartagena-colombia-10-dicas-para-seu-roteiro/",
+      "permanent": true
+    },
+    {
+      "source": "/:cat(dicas-pt|locais-pt|sem-categoria-pt|hoteis-e-pousadas-pt|hoteis-e-pousadas|restaurantes)/:slug/amp/",
+      "destination": "/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/es/:cat(consejos|lugares|hoteles-y-posadas|restaurantes-es|sem-categoria-es)/:slug/amp/",
+      "destination": "/es/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/es/medellin-es/:slug/amp/",
+      "destination": "/es/medellin/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/amp/",
+      "destination": "/:path*/",
+      "permanent": true
+    },
+    {
+      "source": "/dicas-pt/",
+      "destination": "/caribe/",
+      "permanent": true
+    },
+    {
+      "source": "/dicas-pt/page/:n/",
+      "destination": "/caribe/",
+      "permanent": true
+    },
+    {
+      "source": "/locais-pt/",
+      "destination": "/caribe/",
+      "permanent": true
+    },
+    {
+      "source": "/locais-pt/page/:n/",
+      "destination": "/caribe/",
+      "permanent": true
+    },
+    {
+      "source": "/sem-categoria-pt/",
+      "destination": "/caribe/",
+      "permanent": true
+    },
+    {
+      "source": "/sem-categoria-pt/page/:n/",
+      "destination": "/caribe/",
+      "permanent": true
+    },
+    {
+      "source": "/hoteis-e-pousadas-pt/",
+      "destination": "/caribe/san-andres/",
+      "permanent": true
+    },
+    {
+      "source": "/hoteis-e-pousadas-pt/page/:n/",
+      "destination": "/caribe/san-andres/",
+      "permanent": true
+    },
+    {
+      "source": "/hoteis-e-pousadas/",
+      "destination": "/caribe/san-andres/",
+      "permanent": true
+    },
+    {
+      "source": "/hoteis-e-pousadas/page/:n/",
+      "destination": "/caribe/san-andres/",
+      "permanent": true
+    },
+    {
+      "source": "/restaurantes/",
+      "destination": "/caribe/san-andres/",
+      "permanent": true
+    },
+    {
+      "source": "/restaurantes/page/:n/",
+      "destination": "/caribe/san-andres/",
+      "permanent": true
+    },
+    {
+      "source": "/es/consejos/",
+      "destination": "/es/caribe/",
+      "permanent": true
+    },
+    {
+      "source": "/es/consejos/page/:n/",
+      "destination": "/es/caribe/",
+      "permanent": true
+    },
+    {
+      "source": "/es/lugares/",
+      "destination": "/es/caribe/",
+      "permanent": true
+    },
+    {
+      "source": "/es/lugares/page/:n/",
+      "destination": "/es/caribe/",
+      "permanent": true
+    },
+    {
+      "source": "/es/hoteles-y-posadas/",
+      "destination": "/es/caribe/san-andres/",
+      "permanent": true
+    },
+    {
+      "source": "/es/hoteles-y-posadas/page/:n/",
+      "destination": "/es/caribe/san-andres/",
+      "permanent": true
+    },
+    {
+      "source": "/es/restaurantes-es/",
+      "destination": "/es/caribe/san-andres/",
+      "permanent": true
+    },
+    {
+      "source": "/es/restaurantes-es/page/:n/",
+      "destination": "/es/caribe/san-andres/",
+      "permanent": true
+    },
+    {
+      "source": "/es/sem-categoria-es/",
+      "destination": "/es/caribe/",
+      "permanent": true
+    },
+    {
+      "source": "/es/sem-categoria-es/page/:n/",
+      "destination": "/es/caribe/",
+      "permanent": true
+    },
+    {
+      "source": "/es/medellin-es/",
+      "destination": "/es/medellin/",
+      "permanent": true
+    },
+    {
+      "source": "/es/medellin-es/page/:n/",
+      "destination": "/es/medellin/",
+      "permanent": true
+    },
+    {
+      "source": "/:cat(dicas-pt|locais-pt|sem-categoria-pt|hoteis-e-pousadas-pt|hoteis-e-pousadas|restaurantes)/:slug/",
+      "destination": "/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/es/:cat(consejos|lugares|hoteles-y-posadas|restaurantes-es|sem-categoria-es)/:slug/",
+      "destination": "/es/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/es/medellin-es/:slug/",
+      "destination": "/es/medellin/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/page/:n/",
+      "destination": "/artigos/",
+      "permanent": true
+    },
+    {
+      "source": "/es/page/:n/",
+      "destination": "/es/articulos/",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/:slug/",
+      "destination": "/artigos/",
+      "permanent": true
+    },
+    {
+      "source": "/es/tag/:slug/",
+      "destination": "/es/articulos/",
+      "permanent": true
+    },
+    {
+      "source": "/author/:slug/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/es/feed/",
+      "destination": "/es/",
+      "permanent": true
+    },
+    {
+      "source": "/comments/feed/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:slug/feed/",
+      "destination": "/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/es/contato/",
+      "destination": "/es/contacto/",
+      "permanent": true
+    },
+    {
+      "source": "/es/politica-de-privacidade/",
+      "destination": "/es/politica-de-privacidad/",
+      "permanent": true
+    },
+    {
+      "source": "/politica-privacidade/",
+      "destination": "/politica-de-privacidade/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
+  ]
+}

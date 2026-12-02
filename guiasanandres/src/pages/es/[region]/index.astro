@@ -1,0 +1,10 @@
+---
+import RegionView from '../../../views/RegionView.astro';
+import { regions } from '../../../data/regions';
+
+export function getStaticPaths() {
+  return regions.map((r) => ({ params: { region: r.slug.es }, props: { region: r.id } }));
+}
+const { region } = Astro.props;
+---
+<RegionView lang="es" region={region} />

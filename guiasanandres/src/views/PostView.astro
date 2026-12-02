@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PostGrid from '../components/PostGrid.astro';
+import AffiliateBox from '../components/AffiliateBox.astro';
+import GuideCta from '../components/GuideCta.astro';
+import { render } from 'astro:content';
+import { useTranslations, formatDate, readingTime } from '../i18n/utils';
+import { htmlLang } from '../i18n/ui';
+import { getRegion, getCity, regionPath, cityPath } from '../data/regions';
+import { pagePath } from '../data/routes';
+import { postUrl, getTranslation, getRelated, type Post } from '../lib/posts';
+import { breadcrumbSchema } from '../lib/schema';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, heroAlt, region, city, lang } = post.data;
+const t = useTranslations(lang);
+const { Content, headings } = await render(post);
+const translation = await getTranslation(post);
+const related = await getRelated(post);
+const r = getRegion(region);
+const c = city ? getCity(city) : undefined;
+const url = postUrl(post);
+const alternates = { [lang]: url, ...(translation ? { [translation.data.lang]: postUrl(translation) } : {}) };
+const minutes = readingTime(post.body);
+const toc = headings.filter((h) => h.depth === 2);
+
+const crumbs = [
+  { label: t('nav.home'), href: pagePath(lang, 'home') },
+  { label: r.name[lang], href: regionPath(lang, region) },
+  ...(c ? [{ label: c.name, href: cityPath(lang, c.id) }] : []),
+  { label: title, href: url },
+];
+const site = Astro.site!;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    inLanguage: htmlLang[lang],
+    datePublished: pubDate.toISOString(),
+    dateModified: (updatedDate ?? pubDate).toISOString(),
+    mainEntityOfPage: new URL(url, site).href,
+    ...(heroImage ? { image: new URL(heroImage, site).href } : {}),
+    author: { '@type': 'Organization', name: t('site.name'), url: new URL(pagePath(lang, 'home'), site).href },
+    publisher: { '@type': 'Organization', name: t('site.name'), logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', site).href } },
+    about: { '@type': 'Place', name: c?.name ?? r.name[lang] },
+  },
+  breadcrumbSchema(site, crumbs),
+];
+---
+<BaseLayout lang={lang} title={title} description={description} alternates={alternates} image={heroImage} type="article" schema={schema} whatsapp={region === 'medellin'} publishedTime={pubDate} modifiedTime={updatedDate}>
+  <article>
+    <header class="container-site pt-8">
+      <Breadcrumbs lang={lang} items={crumbs} />
+      <div class="mx-auto mt-10 max-w-3xl">
+        <a href={c ? cityPath(lang, c.id) : regionPath(lang, region)} class="eyebrow hover:underline" style={`color:${r.accent}`}>{c?.name ?? r.name[lang]}</a>
+        <h1 class="mt-3 text-3xl font-semibold leading-tight sm:text-5xl">{title}</h1>
+        <p class="mt-5 text-lg leading-relaxed text-ink-soft">{description}</p>
+        <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-soft">
+          <span>{t('post.publishedOn')} <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time></span>
+          {updatedDate && <span>· {t('post.updatedOn')} <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate, lang)}</time></span>}
+          <span>· {t('post.readTime', { n: minutes })}</span>
+          {translation && <a href={postUrl(translation)} hreflang={htmlLang[translation.data.lang]} class="rounded-full border border-ink/15 px-3 py-1 font-medium text-ink hover:border-ink/40">{t('post.readIn')}</a>}
+        </div>
+      </div>
+      <figure class="mx-auto mt-10 max-w-5xl overflow-hidden rounded-3xl bg-sea-100">
+        <img src={heroImage ?? `/images/fallback/${region}.svg`} alt={heroImage ? (heroAlt ?? '') : ''} class="aspect-video w-full object-cover" fetchpriority="high" />
+      </figure>
+    </header>
+
+    <div class="container-site mt-12">
+      <div class="mx-auto max-w-3xl">
+        {toc.length >= 3 && (
+          <nav aria-labelledby="toc-title" class="mb-10 rounded-2xl bg-sand-100 p-5">
+            <p id="toc-title" class="text-sm font-semibold uppercase tracking-wide text-ink-soft">{t('post.toc')}</p>
+            <ol class="mt-3 list-decimal space-y-1.5 pl-5 text-[0.95rem]">
+              {toc.map((h) => <li><a href={`#${h.slug}`} class="text-sea-700 hover:underline">{h.text}</a></li>)}
+            </ol>
+          </nav>
+        )}
+        <div class="article-body"><Content /></div>
+        <div class="mt-14">
+          {region === 'medellin' ? <GuideCta lang={lang} /> : <AffiliateBox lang={lang} region={region} city={city} />}
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="container-site mt-20">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="text-3xl font-semibold">{t('post.related')}</h2>
+        <a href={c ? cityPath(lang, c.id) : regionPath(lang, region)} class="font-semibold text-sea-700 hover:underline">{t('post.backToHub', { region: c?.name ?? r.name[lang] })} →</a>
+      </div>
+      <div class="mt-8"><PostGrid posts={related} /></div>
+    </section>
+  )}
+</BaseLayout>
