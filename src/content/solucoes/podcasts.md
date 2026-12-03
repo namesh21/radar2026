@@ -42,7 +42,7 @@ related:
 - trilha-sonora
 - videos-institucionais-e-comerciais
 - gestao-de-redes-sociais
-image: ../../assets/solucoes/podcasts.png
+image: ../../assets/solucoes-objeto/podcasts.png
 ---
 
 A Radar do Marketing cria e conta histórias junto com seus clientes, desde a ideia de roteiro, gravação, edição e publicação de podcasts empresariais nas principais plataformas e aplicativos de podcasting.

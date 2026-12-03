@@ -26,7 +26,6 @@ const crumbs: Crumb[] = [
 >
   <PageHero
     crumbs={crumbs}
-    eyebrow="Conteúdo"
     title="Blog"
     lead="Artigos e notícias sobre SEO, performance, branding e e-commerce — escritos pela equipe da Radar do Marketing."
   />
@@ -53,7 +52,7 @@ const crumbs: Crumb[] = [
                 <span class="tag">{destaque.data.category}</span>
                 <time datetime={destaque.data.pubDate.toISOString()}>{formatDate(destaque.data.pubDate)}</time>
               </div>
-              <h3 class="mt-5 text-2xl leading-tight font-extrabold sm:text-3xl">
+              <h3 class="mt-5 text-2xl leading-tight font-bold sm:text-3xl">
                 <a href={`/blog/${destaque.id}`} class="after:absolute after:inset-0 focus-visible:outline-none">
                   {destaque.data.title}
                 </a>
@@ -73,7 +72,7 @@ const crumbs: Crumb[] = [
     demais.length > 0 && (
       <section class="section" aria-labelledby="recentes-titulo">
         <div class="container-page">
-          <h2 id="recentes-titulo" class="text-2xl font-extrabold">
+          <h2 id="recentes-titulo" class="text-2xl font-bold">
             Artigos recentes
           </h2>
           <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">

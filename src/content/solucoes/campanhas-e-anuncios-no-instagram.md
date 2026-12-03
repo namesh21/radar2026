@@ -42,7 +42,7 @@ related:
 - campanhas-e-anuncios-no-facebook
 - gestao-de-redes-sociais
 - videos-institucionais-e-comerciais
-image: ../../assets/solucoes/campanhas-e-anuncios-no-instagram.png
+image: ../../assets/solucoes-objeto/campanhas-e-anuncios-no-instagram.png
 ---
 
 Uma imagem vale mais que mil palavras: essa é a força e poder de envolvimento do Instagram com milhões de pessoas e negócios conectados nessa plataforma que cresce consistentemente.

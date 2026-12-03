@@ -42,7 +42,7 @@ related:
 - videos-institucionais-e-comerciais
 - apresentacoes-institucionais
 - landing-pages
-image: ../../assets/solucoes/eventos-corporativos.png
+image: ../../assets/solucoes-objeto/eventos-corporativos.png
 ---
 
 Desde o conceito de como será o cerimonial, passando pelo convite, comunicações e coordenação de todos os fornecedores e todas as etapas do pré e pós evento, cuidamos de todos os detalhes para fazer a diferença no resultado do seu evento empresarial.

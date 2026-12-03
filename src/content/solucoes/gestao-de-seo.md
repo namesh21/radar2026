@@ -45,7 +45,7 @@ related:
 - criacao-de-sites-e-ecommerces
 - inbound-marketing
 - campanhas-e-anuncios-no-google
-image: ../../assets/solucoes/gestao-de-seo.png
+image: ../../assets/solucoes-objeto/gestao-de-seo.png
 ---
 
 Como você quer ser encontrado na internet se você não trabalha o seu marketing digital? A melhor maneira de ser encontrado pelos mecanismos de busca é produzir conteúdo instigante, que envolva seu consumidor. Mas só isso não basta.

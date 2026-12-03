@@ -42,7 +42,7 @@ related:
 - inbound-marketing
 - apresentacoes-institucionais
 - estrategia-de-marketing-e-comunicacao
-image: ../../assets/solucoes/campanhas-e-anuncios-no-linkedin.png
+image: ../../assets/solucoes-objeto/campanhas-e-anuncios-no-linkedin.png
 ---
 
 A maior rede social e plataforma de relacionamento profissional do planeta é terreno fértil para geração de bons negócios e encontro com potenciais clientes.

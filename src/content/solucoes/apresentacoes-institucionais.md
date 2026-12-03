@@ -42,7 +42,7 @@ related:
 - criacao-de-logomarca-e-identidade-visual-completa
 - videos-institucionais-e-comerciais
 - eventos-corporativos
-image: ../../assets/solucoes/apresentacoes-institucionais.png
+image: ../../assets/solucoes-objeto/apresentacoes-institucionais.png
 ---
 
 A Radar do Marketing cria apresentações institucionais que valorizam o perfil da sua empresa, sua história, seus diferenciais, seus produtos e serviços.

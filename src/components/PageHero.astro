@@ -1,10 +1,11 @@
 ---
 /**
- * Hero das páginas internas: faixa laranja da marca com o único <h1> da página.
- * Sobre o laranja, apenas texto grande (≥ 19px bold / ≥ 24px) — contraste 3.43:1 (AA para texto grande).
- * Migalhas de pão ficam sobre o branco (texto pequeno precisa de 4.5:1).
+ * Hero das páginas internas: título grande em caixa normal sobre o branco,
+ * com um quarto do disco do radar entrando pela direita (grafismo da marca).
+ * Texto nunca fica sobre o laranja — contraste AA garantido em qualquer tamanho.
  */
 import Breadcrumbs from './Breadcrumbs.astro';
+import RadarRings from './RadarRings.astro';
 import type { Crumb } from '../utils/schema';
 
 interface Props {
@@ -16,24 +17,17 @@ interface Props {
 const { eyebrow, title, lead, crumbs } = Astro.props;
 ---
 
-<section class="relative">
-  {
-    crumbs && (
-      <div class="container-page py-3.5">
-        <Breadcrumbs items={crumbs} />
-      </div>
-    )
-  }
-  <div class="bg-radar relative overflow-hidden bg-brand-500 [--radar-x:92%] [--radar-y:50%]">
-    <div class="container-page relative py-14 sm:py-16 lg:py-20">
-      <div class="max-w-4xl">
-        {eyebrow && <p class="font-display text-[1.2rem] font-extrabold tracking-[0.08em] text-white uppercase">{eyebrow}</p>}
-        <h1 class="mt-3 font-display text-[2.4rem] leading-[1.02] font-black tracking-[-0.01em] text-white uppercase sm:text-5xl lg:text-[3.6rem]">
-          {title}
-        </h1>
-        {lead && <p class="mt-6 max-w-3xl text-[1.2rem] leading-snug font-bold text-white sm:text-[1.3rem]">{lead}</p>}
-        <slot />
-      </div>
+<section class="relative overflow-hidden border-b border-line bg-white">
+  <RadarRings class="absolute top-1/2 -right-[22rem] hidden w-[38rem] -translate-y-1/2 md:block lg:-right-[16rem]" sweep={false} />
+  <div class="container-page relative pt-6 pb-16 sm:pb-20 lg:pb-24">
+    {crumbs && <Breadcrumbs items={crumbs} />}
+    <div class="mt-12 max-w-3xl sm:mt-16 lg:max-w-[46rem]">
+      {eyebrow && <p class="text-[1.05rem] font-semibold text-brand-600">{eyebrow}</p>}
+      <h1 class="mt-3 font-display text-[2.6rem] leading-[1] font-bold tracking-[-0.035em] text-ink sm:text-6xl lg:text-[4.5rem]">
+        {title}
+      </h1>
+      {lead && <p class="mt-7 max-w-2xl text-lg leading-relaxed text-[#55504f] sm:text-xl">{lead}</p>}
+      <slot />
     </div>
   </div>
 </section>

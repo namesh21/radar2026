@@ -43,7 +43,7 @@ related:
 - trilha-sonora
 - podcasts
 - eventos-corporativos
-image: ../../assets/solucoes/videos-institucionais-e-comerciais.png
+image: ../../assets/solucoes-objeto/videos-institucionais-e-comerciais.png
 ---
 
 Não há nada mais didático, encantador e que gere interesse do seu público como um vídeo curto, objetivo, e que conte a história de maneira envolvente e instigante.

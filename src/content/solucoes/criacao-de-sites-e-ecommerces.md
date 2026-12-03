@@ -45,7 +45,7 @@ related:
 - landing-pages
 - gestao-de-seo
 - criacao-de-logomarca-e-identidade-visual-completa
-image: ../../assets/solucoes/criacao-de-sites-e-ecommerces.png
+image: ../../assets/solucoes-objeto/criacao-de-sites-e-ecommerces.png
 ---
 
 Criamos lojas virtuais e e-commerces modernos 100% customizados ou colocamos sua empresa na internet com modelos já prontos para seu negócio decolar. O mundo digital não é mais uma questão de opção e sim uma obrigação para diversificar seu negócio e um dos principais canais de vendas hoje.

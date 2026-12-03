@@ -1,7 +1,8 @@
 ---
 /**
- * Equipe em grade 3x2 (desktop), 2 colunas (tablet), 1 coluna (mobile).
- * Fotos padronizadas em 4:5, mesmo tratamento visual, nome + cargo sempre visíveis.
+ * Equipe em uma linha de 6 (desktop), 3 (tablet) e 2 (mobile).
+ * Fotos originais têm só 381 px de altura: recortadas em quadrado no rosto e exibidas
+ * pequenas (152 px) em círculo — nunca ampliadas, para não perder nitidez.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -21,28 +22,24 @@ const photoFor = (slug: string) => {
 };
 ---
 
-<ul class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8" role="list">
+<ul class="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-6" role="list">
   {
     TEAM.map((m) => (
-      <li>
-        <figure class="group">
-          <div class="relative overflow-hidden rounded-[var(--radius-card)] bg-stone-200 ring-1 ring-line">
-            <Image
-              src={photoFor(m.photo)}
-              alt={`Retrato de ${m.name}, ${m.role} da Radar do Marketing`}
-              width={304}
-              height={380}
-              fit="cover"
-              position="top"
-              sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
-              loading="lazy"
-              decoding="async"
-              class="aspect-[4/5] h-auto w-full object-cover grayscale transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-          </div>
-          <figcaption class="mt-4">
-            <Heading class="text-lg font-extrabold uppercase tracking-wide">{m.name}</Heading>
-            <p class="mt-1 text-[0.95rem] font-medium text-brand-600">{m.role}</p>
+      <li class="text-center">
+        <figure>
+          <Image
+            src={photoFor(m.photo)}
+            alt={`Retrato de ${m.name}, ${m.role} da Radar do Marketing`}
+            width={152}
+            height={152}
+            densities={[1, 1.5]}
+            loading="lazy"
+            decoding="async"
+            class="mx-auto aspect-square h-auto w-full max-w-[9.5rem] rounded-full object-cover ring-4 ring-white"
+          />
+          <figcaption class="mt-5">
+            <Heading class="text-lg leading-tight font-semibold">{m.name}</Heading>
+            <p class="mx-auto mt-1.5 max-w-[12rem] !text-center text-[0.93rem] leading-snug text-[#5a5655]">{m.role}</p>
           </figcaption>
         </figure>
       </li>

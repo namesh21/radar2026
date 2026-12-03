@@ -6,7 +6,7 @@ Site estático (SSG) da **Radar do Marketing** — *Cuide do seu negócio. O res
 - **Tailwind CSS v4** via `@tailwindcss/vite`, com design tokens em `src/styles/global.css`
 - **Content Collections** tipadas com Zod (`src/content.config.ts`): `solucoes` (18), `portfolio` (6), `blog` (16 artigos migrados do site original)
 - **astro:assets** (`<Image />` / `<Picture />`): AVIF + WebP, `width`/`height` explícitos e `loading="lazy"` abaixo da dobra
-- Fontes self-hosted (Work Sans — tipografia da marca — + Inter via Fontsource): sem chamadas a terceiros (LGPD)
+- Fontes self-hosted (Bricolage Grotesque nos títulos + Inter no texto, via Fontsource): sem chamadas a terceiros (LGPD)
 - JavaScript apenas em 3 ilhas pequenas: drawer do menu mobile, filtro do portfólio, validação do formulário
 
 ## Comandos
@@ -37,17 +37,18 @@ src/utils/schema.ts       JSON-LD: Organization/ProfessionalService, WebSite, Se
 
 ## Identidade visual
 
-O design é uma versão modernizada do radardomarketing.com.br, não uma cópia literal:
+Versão modernizada do radardomarketing.com.br, não uma cópia literal:
 
-- **Marca real**: logotipo original (colorido e branco), laranja `#FF4522`, azul `#00709C` e grafite `#323030`; títulos em Work Sans Black, em caixa alta.
-- **Composição-assinatura** (`BrandHero`): o banner original (objeto sobre o branco, com a borda laranja) continua num painel laranja com o H1 em HTML real, que é indexável e responsivo. Antes, o texto vinha embutido na imagem.
-- **Anéis de radar** (`.bg-radar`) como grafismo da marca em CSS, sem imagens extras.
-- **Conteúdo real**: textos das 18 soluções, "Sobre", 3 pilares, 6 cases com prints reais, 6 integrantes da equipe, 20 logos de clientes e 16 artigos do blog.
-- **Contraste**: sobre o laranja da marca entra apenas texto grande e branco (3.43:1, AA para texto grande). Botões e links usam `#D93A1B` (4.59:1).
+- **Marca real**: logotipo original, laranja `#FF4522`, azul `#00709C`, grafite `#262323` e superfície fria `#EEF3F5`.
+- **Tipografia**: Bricolage Grotesque em caixa normal (sem caixa alta), com entrelinha e tracking apertados nos títulos; Inter no texto.
+- **O radar é a peça central** (`RadarRings`): disco laranja com anéis e uma varredura animada, que para com `prefers-reduced-motion`. Na home, soluções reais aparecem como "sinais" clicáveis no radar. Nas páginas internas, um quarto do disco entra pela direita; no CTA, ele fica sobre o painel grafite.
+- **Objetos dos banners originais** (`src/assets/solucoes-objeto`): extraídos com `scripts/extract-service-objects.py`, sem a faixa laranja, em escala de cinza e exibidos com `mix-blend-multiply` dentro do radar (serviços) ou nos cards.
+- **Equipe**: fotos recortadas em quadrado no rosto e exibidas pequenas, em círculo, sem ampliação (os originais têm 381 px de altura).
+- **Contraste**: o texto nunca fica sobre o laranja; botões e links usam `#D93A1B` (4.59:1).
 
 ## ⚠️ Pendências antes de publicar
 
-1. **Fotos da equipe** (`src/assets/equipe/*.jpg`): são as fotos do site atual, com apenas 566×381 px. Para mais nitidez, envie as originais em 4:5 (mín. 800×1000) mantendo os mesmos nomes.
+1. **Fotos da equipe** (`src/assets/equipe/*.jpg`): recortes quadrados das fotos do site atual (máx. 381 px). Para mais nitidez, envie as originais em quadrado (mín. 600×600) mantendo os mesmos nomes.
 2. **Logos de clientes**: os logos foram convertidos para grafite monocromático a partir das imagens do site atual. Confirme que todos continuam autorizados para divulgação.
 3. **Formulário**: por padrão funciona com Netlify Forms. Em outra hospedagem, defina `PUBLIC_FORM_ENDPOINT` (Formspree, endpoint próprio etc.).
 4. **Textos legais** (Política de Privacidade / Termos de Uso): modelo-base em conformidade com a LGPD. Peça revisão jurídica e inclua o e-mail do encarregado (DPO), se houver.

@@ -43,7 +43,7 @@ related:
 - criacao-de-logomarca-e-identidade-visual-completa
 - inbound-marketing
 - gestao-de-redes-sociais
-image: ../../assets/solucoes/estrategia-de-marketing-e-comunicacao.png
+image: ../../assets/solucoes-objeto/estrategia-de-marketing-e-comunicacao.png
 ---
 
 Diferenciar-se da concorrência e vencer no mercado é a grande missão do marketing. Para isso, é preciso um planejamento de marketing e comunicação estratégico e consistente.

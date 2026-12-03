@@ -24,10 +24,10 @@ const logos = CLIENTS.map((c) => {
   logos.length > 0 && (
     <section class="section" aria-labelledby="clientes-titulo">
       <div class="container-page">
-        <SectionHeading id="clientes-titulo" eyebrow="Quem confia na Radar" title={title} accent="azul" />
-        <ul class="mt-14 grid grid-cols-2 border-t border-l border-line sm:grid-cols-3 lg:grid-cols-5" role="list">
+        <SectionHeading id="clientes-titulo" title={title} lead="Empresas e escritórios que confiam a comunicação à Radar." />
+        <ul class="mt-14 grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-12" role="list">
           {logos.map((l) => (
-            <li class="flex h-32 items-center justify-center border-r border-b border-line bg-white px-6 sm:h-36">
+            <li class="flex h-24 items-center justify-center sm:h-28">
               <Image
                 src={l.src}
                 alt={l.name}
@@ -35,7 +35,7 @@ const logos = CLIENTS.map((c) => {
                 width={Math.round((l.src.width / l.src.height) * 112)}
                 loading="lazy"
                 decoding="async"
-                class="h-auto max-h-14 w-auto max-w-[9.5rem] object-contain opacity-75 transition-opacity duration-300 hover:opacity-100"
+                class="h-auto max-h-14 w-auto max-w-[9.5rem] object-contain opacity-70 transition-opacity duration-300 hover:opacity-100"
               />
             </li>
           ))}

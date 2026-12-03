@@ -42,7 +42,7 @@ related:
 - campanhas-e-anuncios-no-instagram
 - videos-institucionais-e-comerciais
 - estrategia-de-marketing-e-comunicacao
-image: ../../assets/solucoes/gestao-de-redes-sociais.png
+image: ../../assets/solucoes-objeto/gestao-de-redes-sociais.png
 ---
 
 As redes sociais são fundamentais para o sucesso de todo e qualquer segmento de negócio. Estruturar sua presença nas redes de forma estratégica é sinônimo de promoção de visibilidade e engajamento com públicos específicos compradores de seus produtos ou serviços.

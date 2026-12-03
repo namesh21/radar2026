@@ -1,10 +1,10 @@
 ---
 /**
- * CTA duplo (formulário + WhatsApp) no painel laranja da marca.
- * Só texto grande sobre o laranja (título ≥ 24px; apoio 19px+ bold) → AA para texto grande.
- * Botões: branco com texto laranja escuro (4.59:1) e WhatsApp (verde escuro + branco).
+ * CTA duplo (formulário + WhatsApp): painel grafite com o disco do radar.
+ * Texto branco sobre grafite (13:1) — livre de restrições de tamanho.
  */
 import Icon from './Icon.astro';
+import RadarRings from './RadarRings.astro';
 import { whatsappLink } from '../data/site';
 
 interface Props {
@@ -19,18 +19,15 @@ const {
 } = Astro.props;
 ---
 
-<section class="bg-white pt-20 pb-20 sm:pt-24 sm:pb-24" aria-labelledby="cta-titulo">
+<section class="bg-white py-20 sm:py-24" aria-labelledby="cta-titulo">
   <div class="container-page">
-    <div class="bg-radar relative overflow-hidden rounded-[var(--radius-card)] bg-brand-500 px-6 py-14 [--radar-x:100%] [--radar-y:50%] sm:px-12 sm:py-16 lg:px-16">
-      <div class="relative grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:items-center">
-        <div>
-          <h2 id="cta-titulo" class="font-display text-[2rem] leading-[1.05] font-black text-white uppercase sm:text-[2.6rem]">{title}</h2>
-          <p class="mt-5 max-w-xl text-[1.2rem] leading-snug font-bold text-white">{text}</p>
-        </div>
-        <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
-          <a href="/contato" class="btn btn-light">
-            Solicitar proposta <Icon name="arrow" size={18} />
-          </a>
+    <div class="relative overflow-hidden rounded-[1.75rem] bg-ink px-6 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+      <RadarRings class="absolute -right-40 -bottom-56 w-[30rem] opacity-90 sm:-right-24 lg:-right-10 lg:-bottom-40 lg:w-[34rem]" />
+      <div class="relative max-w-xl">
+        <h2 id="cta-titulo" class="font-display text-[2.4rem] leading-[1.02] font-bold tracking-[-0.035em] text-white sm:text-[3.4rem]">{title}</h2>
+        <p class="mt-5 text-lg leading-relaxed text-stone-300">{text}</p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href="/contato" class="btn btn-primary">Solicitar proposta</a>
           <a href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener" class="btn btn-whatsapp">
             <Icon name="whatsapp" size={20} /> Conversar no WhatsApp
           </a>

@@ -42,7 +42,7 @@ related:
 - campanhas-e-anuncios-no-instagram
 - campanhas-e-anuncios-no-google
 - landing-pages
-image: ../../assets/solucoes/campanhas-e-anuncios-no-facebook.png
+image: ../../assets/solucoes-objeto/campanhas-e-anuncios-no-facebook.png
 ---
 
 Conectar sua marca a milhares ou milhões de potenciais consumidores com um excelente custo-benefício é o trabalho da Radar do Marketing na maior rede social do mundo.

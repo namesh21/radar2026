@@ -42,7 +42,7 @@ related:
 - videos-institucionais-e-comerciais
 - podcasts
 - criacao-de-logomarca-e-identidade-visual-completa
-image: ../../assets/solucoes/trilha-sonora.png
+image: ../../assets/solucoes-objeto/trilha-sonora.png
 ---
 
 Criar uma trilha impactante resulta em uma identidade sonora que torna sua marca inconfundível. Criamos para seu comercial de TV, seu vídeo para internet, seu podcast, suas criações para rádio, a URA do seu atendimento telefônico, seu circuito interno de áudio e outros.

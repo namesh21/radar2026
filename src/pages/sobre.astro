@@ -46,8 +46,7 @@ const valores = [
   <section class="section" aria-labelledby="historia-titulo">
     <div class="container-page grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20">
       <div>
-        <p class="eyebrow">Nossa história</p>
-        <h2 id="historia-titulo" class="section-title mt-4">Uma agência colaborativa e multidisciplinar</h2>
+        <h2 id="historia-titulo" class="section-title">Uma agência colaborativa e multidisciplinar</h2>
         <div class="prose-radar mt-7">
           <p>
             A Radar do Marketing nasceu em {SITE.foundingYear} com um entendimento de mercado e um propósito claros:{' '}
@@ -76,8 +75,7 @@ const valores = [
   <section class="section bg-radar relative overflow-hidden bg-azul-700 [--radar-x:100%] [--radar-y:0%]" aria-labelledby="filosofia-titulo">
     <div class="container-page relative grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
       <div>
-        <p class="eyebrow eyebrow-light">Filosofia</p>
-        <h2 id="filosofia-titulo" class="section-title mt-4 text-white">Atendimento próximo, visão estratégica</h2>
+        <h2 id="filosofia-titulo" class="section-title text-white">Atendimento próximo, visão estratégica</h2>
       </div>
       <div class="space-y-6 text-lg leading-relaxed text-white">
         <p>
@@ -99,7 +97,7 @@ const valores = [
       <SectionHeading
         id="pilares-sobre-titulo"
         eyebrow="Onde somos fortes"
-        title="Branding, Performance e E-commerce"
+        title="Branding, performance e e-commerce"
         lead="Nossos três pilares se complementam: uma marca bem construída potencializa a mídia, e uma boa operação digital transforma atenção em vendas."
       />
       <div class="mt-14 grid gap-6 md:grid-cols-3 lg:gap-8">
@@ -109,7 +107,7 @@ const valores = [
               <span class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-brand-500 text-white">
                 <Icon name={p.icon} size={28} strokeWidth={1.4} />
               </span>
-              <h3 class="mt-5 text-xl font-black uppercase">{p.title}</h3>
+              <h3 class="mt-5 text-xl font-bold">{p.title}</h3>
               <p class="mt-3 font-medium text-ink">{p.lead}</p>
               <p class="mt-3 leading-relaxed text-stone-600">{p.text}</p>
             </article>
@@ -132,10 +130,10 @@ const valores = [
         {
           metodo.map((m, i) => (
             <li class="relative h-full rounded-[var(--radius-card)] border border-line bg-white p-7">
-              <span class="font-display text-5xl font-black text-brand-500" aria-hidden="true">
+              <span class="font-display text-5xl font-bold text-brand-500" aria-hidden="true">
                 0{i + 1}
               </span>
-              <h3 class="mt-4 text-lg font-extrabold uppercase">{m.title}</h3>
+              <h3 class="mt-4 text-lg font-bold">{m.title}</h3>
               <p class="mt-3 leading-relaxed text-stone-600">{m.text}</p>
             </li>
           ))
@@ -168,7 +166,7 @@ const valores = [
           valores.map((v) => (
             <li class="h-full border-t-2 border-brand-500 pt-6">
               <Icon name={v.icon} size={26} class="text-azul-700" />
-              <h3 class="mt-4 text-lg font-extrabold uppercase">{v.title}</h3>
+              <h3 class="mt-4 text-lg font-bold">{v.title}</h3>
               <p class="mt-2 leading-relaxed text-stone-600">{v.text}</p>
             </li>
           ))

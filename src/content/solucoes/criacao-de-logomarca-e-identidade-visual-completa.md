@@ -43,7 +43,7 @@ related:
 - estrategia-de-marketing-e-comunicacao
 - apresentacoes-institucionais
 - criacao-de-sites-e-ecommerces
-image: ../../assets/solucoes/criacao-de-logomarca-e-identidade-visual-completa.png
+image: ../../assets/solucoes-objeto/criacao-de-logomarca-e-identidade-visual-completa.png
 ---
 
 Cuidar da imagem de sua empresa através da criação de uma logomarca bonita, atraente e de qualidade é o primeiro passo para o sucesso do seu negócio. Quem confiaria em uma empresa com identidade visual descuidada e amadora?

@@ -59,7 +59,7 @@ const og = await getImage({ src: data.cover, width: 1200, height: 630, format: '
             <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
             <span class="inline-flex items-center gap-1.5"><Icon name="clock" size={16} /> {minutos} min de leitura</span>
           </div>
-          <h1 class="mt-6 text-[2.2rem] leading-[1.08] font-black sm:text-5xl">{data.title}</h1>
+          <h1 class="mt-6 text-[2.2rem] leading-[1.08] font-bold sm:text-5xl">{data.title}</h1>
           <p class="mt-6 text-lg leading-relaxed text-stone-600 sm:text-xl">{data.description}</p>
           <p class="mt-6 text-sm text-stone-600">Por <strong class="font-semibold text-ink">{data.author}</strong></p>
         </div>
@@ -98,7 +98,7 @@ const og = await getImage({ src: data.cover, width: 1200, height: 630, format: '
     outros.length > 0 && (
       <section class="section bg-surface" aria-labelledby="leia-tambem">
         <div class="container-page">
-          <h2 id="leia-tambem" class="text-2xl font-extrabold">
+          <h2 id="leia-tambem" class="text-2xl font-bold">
             Leia também
           </h2>
           <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">

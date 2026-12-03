@@ -42,7 +42,7 @@ related:
 - inbound-marketing
 - landing-pages
 - criacao-de-sites-e-ecommerces
-image: ../../assets/solucoes/newsletter-e-email-marketing.png
+image: ../../assets/solucoes-objeto/newsletter-e-email-marketing.png
 ---
 
 Muitas empresas não praticam essa modalidade de relacionamento com seus clientes e desconhecem totalmente o poder da ferramenta de e-mail marketing, que, se bem utilizada e pensado estrategicamente, gera grandes resultados.

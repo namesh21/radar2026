@@ -42,7 +42,7 @@ related:
 - estrategia-de-marketing-e-comunicacao
 - eventos-corporativos
 - gestao-de-redes-sociais
-image: ../../assets/solucoes/assessoria-de-imprensa.png
+image: ../../assets/solucoes-objeto/assessoria-de-imprensa.png
 ---
 
 Dar visibilidade ao seu projeto ou empresa na imprensa exige estratégia, relacionamento com veículos de comunicação e uma boa dose de ousadia e entendimento do que é atraente para os jornalistas e para as pautas dos meios de comunicação impressos ou digitais.

@@ -1,0 +1,21 @@
+---
+/**
+ * Disco do radar — o grafismo central da marca, desenhado em CSS:
+ * anéis concêntricos sobre o laranja #FF4522 + varredura cônica girando.
+ * Decorativo (aria-hidden). A varredura para com prefers-reduced-motion.
+ */
+interface Props {
+  class?: string;
+  sweep?: boolean;
+}
+const { class: className = '', sweep = true } = Astro.props;
+// Passe "relative" ou "absolute" em `class` conforme o uso.
+---
+
+<div class:list={['pointer-events-none aspect-square rounded-full bg-brand-500', className]} aria-hidden="true">
+  <div class="absolute inset-0 rounded-full [background:repeating-radial-gradient(circle_at_center,transparent_0_calc(12.5%-1.5px),rgb(255_255_255/0.35)_calc(12.5%-1.5px)_12.5%)]"></div>
+  <div class="absolute inset-[49.6%_0] bg-white/25"></div>
+  <div class="absolute inset-[0_49.6%] bg-white/25"></div>
+  {sweep && <div class="radar-sweep absolute inset-0 rounded-full"></div>}
+  <div class="absolute top-1/2 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white"></div>
+</div>

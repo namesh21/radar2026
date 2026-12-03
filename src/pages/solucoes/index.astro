@@ -38,7 +38,6 @@ const itemList = {
 >
   <PageHero
     crumbs={crumbs}
-    eyebrow="Soluções"
     title="Soluções de marketing e comunicação integradas"
     lead={`${solucoes.length} serviços que se conectam para construir marca, gerar demanda e vender mais — com um único time cuidando de tudo.`}
   >
@@ -49,7 +48,7 @@ const itemList = {
             <li>
               <a
                 href={`#${g.id}`}
-                class="inline-flex min-h-11 items-center rounded-full bg-white px-5 py-2 font-display text-sm font-bold tracking-wide text-brand-700 uppercase transition-colors hover:bg-ink hover:text-white"
+                class="inline-flex min-h-11 items-center rounded-full border border-line px-5 py-2 text-[0.95rem] font-medium text-ink transition-colors hover:border-azul-700 hover:text-azul-700"
               >
                 {g.nome}
               </a>
@@ -61,18 +60,18 @@ const itemList = {
   </PageHero>
 
   {
-    grupos.map((g, i) => (
-      <section class:list={['py-16 sm:py-20', i % 2 === 1 && 'bg-surface']} aria-labelledby={g.id}>
+    grupos.map((g) => (
+      <section class="py-14 sm:py-16" aria-labelledby={g.id}>
         <div class="container-page">
           <div class="flex items-baseline justify-between gap-6 border-b border-line pb-6">
-            <h2 id={g.id} class="text-2xl font-extrabold sm:text-3xl">
+            <h2 id={g.id} class="text-2xl font-bold sm:text-3xl">
               {g.nome}
             </h2>
             <span class="text-sm font-medium text-stone-600">
               {g.itens.length} {g.itens.length === 1 ? 'solução' : 'soluções'}
             </span>
           </div>
-          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {g.itens.map((s) => (
               <SolutionCard item={s} />
             ))}

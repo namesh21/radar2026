@@ -42,7 +42,7 @@ related:
 - gestao-de-seo
 - newsletter-e-email-marketing
 - landing-pages
-image: ../../assets/solucoes/inbound-marketing.png
+image: ../../assets/solucoes-objeto/inbound-marketing.png
 ---
 
 Já imaginou saber quem está no seu site ou procura pelas suas soluções ou produtos na internet e poder torná-lo um potencial cliente? Esse é o papel da estratégia de inbound marketing, ou marketing de atração.

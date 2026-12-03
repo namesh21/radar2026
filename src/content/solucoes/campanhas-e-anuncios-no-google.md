@@ -42,7 +42,7 @@ related:
 - gestao-de-seo
 - landing-pages
 - criacao-de-sites-e-ecommerces
-image: ../../assets/solucoes/campanhas-e-anuncios-no-google.png
+image: ../../assets/solucoes-objeto/campanhas-e-anuncios-no-google.png
 ---
 
 Gerar vendas, captar novos visitantes para o seu site ou sua loja virtual, obter novos cadastros, gerar trial ou experimentação de serviços, receber ligações: a palavra de ordem aqui é conversão em tráfego e receita para seu negócio.

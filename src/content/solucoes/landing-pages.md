@@ -42,7 +42,7 @@ related:
 - campanhas-e-anuncios-no-google
 - campanhas-e-anuncios-no-facebook
 - criacao-de-sites-e-ecommerces
-image: ../../assets/solucoes/landing-pages.png
+image: ../../assets/solucoes-objeto/landing-pages.png
 ---
 
 Atrair consumidores para assuntos específicos ou linhas de produtos e serviços especiais é uma grande oportunidade de negócio. Converter usuários desconhecidos da internet em potenciais compradores é a principal tarefa das Landing Pages ou páginas de destino na web.

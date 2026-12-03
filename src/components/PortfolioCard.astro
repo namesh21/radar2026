@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
-import Icon from './Icon.astro';
 
 interface Props {
   item: CollectionEntry<'portfolio'>;
@@ -13,7 +12,7 @@ const Heading = headingLevel;
 ---
 
 <article class="group relative flex h-full flex-col" data-category={item.data.category}>
-  <div class="relative overflow-hidden rounded-[var(--radius-card)] bg-stone-100 ring-1 ring-line">
+  <div class="relative overflow-hidden rounded-[var(--radius-card)] bg-surface ring-1 ring-line">
     <Picture
       src={item.data.cover}
       alt={item.data.coverAlt}
@@ -24,20 +23,16 @@ const Heading = headingLevel;
       height={388}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
-      class="aspect-[626/388] h-auto w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+      class="aspect-[626/388] h-auto w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
     />
-    <span class="pointer-events-none absolute inset-0 bg-brand-500/0 transition-colors duration-300 group-hover:bg-brand-500/15" aria-hidden="true"></span>
   </div>
   <div class="flex flex-1 flex-col pt-5">
     <p><span class="tag">{item.data.category}</span></p>
-    <Heading class="mt-3 text-lg leading-snug font-extrabold">
+    <Heading class="mt-2 text-xl leading-snug font-semibold tracking-[-0.015em] transition-colors group-hover:text-azul-700">
       <a href={`/portfolio/${item.id}`} class="after:absolute after:inset-0 focus-visible:outline-none">
         {item.data.title}
       </a>
     </Heading>
-    <span class="mt-4 inline-flex items-center gap-1.5 font-display text-sm font-semibold text-brand-600 group-hover:text-azul-700">
-      Ver estudo de caso <Icon name="arrow" size={16} class="transition-transform group-hover:translate-x-1" />
-    </span>
   </div>
 </article>
 <style>
