@@ -39,11 +39,14 @@ faq:
 - question: A gestão inclui anúncios?
   answer: A gestão de redes sociais cuida do conteúdo orgânico. Os anúncios podem ser contratados em conjunto, o que potencializa o alcance das publicações.
 related:
-- anuncios-instagram
+- campanhas-e-anuncios-no-instagram
 - videos-institucionais-e-comerciais
 - estrategia-de-marketing-e-comunicacao
+image: ../../assets/solucoes/gestao-de-redes-sociais.png
 ---
 
-Manter redes sociais ativas e relevantes exige estratégia, criatividade e disciplina — algo difícil de conciliar com a rotina de quem administra um negócio.
+As redes sociais são fundamentais para o sucesso de todo e qualquer segmento de negócio. Estruturar sua presença nas redes de forma estratégica é sinônimo de promoção de visibilidade e engajamento com públicos específicos compradores de seus produtos ou serviços.
 
-Nossa equipe multidisciplinar reúne atendimento, conteúdo, design e vídeo para que sua marca esteja presente com qualidade, sem que você precise se preocupar com isso.
+Construir relacionamentos com clientes e potenciais clientes é a diferença entre uma empresa que é lembrada e considerada na hora da compra ou aquela que não se expõe e está longe do radar dos seus compradores.
+
+A Radar do Marketing tem um time multidisciplinar de publicitários, jornalistas, designers, redatores e profissionais de vídeo para criar e implementar estratégias completas de social media para seu negócio.

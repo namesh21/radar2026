@@ -4,7 +4,7 @@ seoTitle: "Case: Site em Recife e Salvador"
 description: "Case de website institucional para escritório com unidades em Recife e Salvador: estrutura clara por localidade, design responsivo e boas práticas de SEO."
 category: Sites / E-commerces
 cover: ../../assets/portfolio/website-institucional-recife-salvador.jpg
-coverAlt: Composição gráfica em azul-petróleo com blocos organizados representando um site com duas unidades
+coverAlt: "Site do Borba, Van der Ley & Advogados com foto aérea de Salvador no banner principal"
 order: 3
 services:
   - criacao-de-sites-e-ecommerces

@@ -4,11 +4,11 @@ seoTitle: "Case: Naming e Identidade Visual"
 description: "Case de branding completo da Radar do Marketing: criação do nome, desenvolvimento da logomarca e sistema de identidade visual com manual de aplicação."
 category: Branding
 cover: ../../assets/portfolio/naming-logomarca-identidade-visual.jpg
-coverAlt: Composição gráfica em laranja e grafite com tipografia em destaque representando a criação de identidade visual
+coverAlt: "Página inicial do site do escritório Pereira Pulici Advogados, com o monograma da marca sobre fundo azul-marinho"
 order: 4
 featured: true
 services:
-  - logomarca
+  - criacao-de-logomarca-e-identidade-visual-completa
   - estrategia-de-marketing-e-comunicacao
 challenge: Construir uma marca do zero — do nome à identidade visual — com personalidade própria e consistência para todos os pontos de contato.
 solution: Conduzimos um processo completo de branding, unindo estratégia de naming, criação da logomarca e desenvolvimento de um sistema visual com regras claras de uso.

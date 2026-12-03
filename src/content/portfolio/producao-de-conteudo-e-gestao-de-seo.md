@@ -4,7 +4,7 @@ seoTitle: "Case: Conteúdo e Gestão de SEO"
 description: "Case de produção de conteúdo e gestão de SEO: auditoria técnica, pesquisa de palavras-chave e calendário editorial para crescer no tráfego orgânico."
 category: Gestão de SEO
 cover: ../../assets/portfolio/producao-de-conteudo-e-gestao-de-seo.jpg
-coverAlt: Composição gráfica com barras ascendentes em branco e laranja representando crescimento orgânico
+coverAlt: "Blog da Telium com a seção Últimas notícias, artigos sobre Scrum e TI e caixa de assinatura de newsletter"
 order: 5
 services:
   - gestao-de-seo

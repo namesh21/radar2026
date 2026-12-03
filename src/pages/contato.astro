@@ -28,17 +28,17 @@ const crumbs: Crumb[] = [
     <div class="container-page grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
       <div class="card p-6 sm:p-10">
         <h2 id="form-titulo" class="text-2xl font-extrabold sm:text-3xl">Envie sua mensagem</h2>
-        <p class="mt-3 text-slate-600">Leva menos de 2 minutos. Seus dados são tratados conforme a LGPD.</p>
+        <p class="mt-3 text-stone-600">Leva menos de 2 minutos. Seus dados são tratados conforme a LGPD.</p>
         <div class="mt-8">
           <ContactForm />
         </div>
       </div>
 
       <aside class="space-y-6" aria-label="Outros canais de atendimento">
-        <div class="rounded-[var(--radius-card)] bg-ink p-7 text-white sm:p-8">
-          <Icon name="whatsapp" size={32} class="text-[#4ADE80]" />
+        <div class="bg-radar rounded-[var(--radius-card)] bg-azul-700 p-7 text-white [--radar-x:100%] [--radar-y:0%] sm:p-8">
+          <Icon name="whatsapp" size={32} class="text-white" />
           <h2 class="mt-5 text-xl font-bold text-white">Prefere conversar agora?</h2>
-          <p class="mt-3 leading-relaxed text-slate-300">Atendimento direto com a nossa equipe pelo WhatsApp.</p>
+          <p class="mt-3 leading-relaxed text-white">Atendimento direto com a nossa equipe pelo WhatsApp.</p>
           <a href={whatsappLink()} target="_blank" rel="noopener" class="btn btn-whatsapp mt-6 w-full">
             <Icon name="whatsapp" size={20} /> {CONTACT.phoneDisplay}
           </a>
@@ -47,7 +47,7 @@ const crumbs: Crumb[] = [
         <div class="card p-7 sm:p-8">
           <h2 class="text-xl font-bold">Onde estamos</h2>
           <address class="mt-5 space-y-5 not-italic">
-            <p class="flex gap-3 text-slate-700">
+            <p class="flex gap-3 text-stone-700">
               <Icon name="pin" size={22} class="mt-0.5 shrink-0 text-brand-600" />
               <span>
                 {CONTACT.address.street}<br />
@@ -55,7 +55,7 @@ const crumbs: Crumb[] = [
                 CEP {CONTACT.address.postalCode}
               </span>
             </p>
-            <p class="flex items-center gap-3 text-slate-700">
+            <p class="flex items-center gap-3 text-stone-700">
               <Icon name="phone" size={22} class="shrink-0 text-brand-600" />
               <a href={`tel:${CONTACT.phoneE164}`} class="link">{CONTACT.phoneDisplay}</a>
             </p>

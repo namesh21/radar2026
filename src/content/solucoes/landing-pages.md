@@ -39,11 +39,14 @@ faq:
 - question: Vocês integram com o meu CRM?
   answer: Sim. Integramos os formulários às principais ferramentas de CRM e automação de marketing do mercado.
 related:
-- anuncios-google
-- anuncios-facebook
+- campanhas-e-anuncios-no-google
+- campanhas-e-anuncios-no-facebook
 - criacao-de-sites-e-ecommerces
+image: ../../assets/solucoes/landing-pages.png
 ---
 
-Investir em anúncios e direcionar o tráfego para uma página genérica é desperdiçar verba. A landing page certa pode transformar o mesmo volume de cliques em muito mais contatos.
+Atrair consumidores para assuntos específicos ou linhas de produtos e serviços especiais é uma grande oportunidade de negócio. Converter usuários desconhecidos da internet em potenciais compradores é a principal tarefa das Landing Pages ou páginas de destino na web.
 
-Projetamos cada página a partir da oferta e do público da campanha, com mensuração completa para que você saiba exatamente quanto cada lead custou.
+Criar uma página eletrônica (ou Landing Page) que converta de maneira objetiva, clara e vencedora é um trabalho que a Radar do Marketing desenvolve para a sua empresa.
+
+Gere mais leads e converta potenciais interessados em prospects para seu negócio com Landing Pages feitas com design atraente, vendedor e estrategicamente pensadas para captar interessados nos seus produtos e serviços.

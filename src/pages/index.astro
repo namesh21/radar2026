@@ -2,25 +2,24 @@
 import { getCollection } from 'astro:content';
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandHero from '../components/BrandHero.astro';
 import Icon from '../components/Icon.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import SolutionCard from '../components/SolutionCard.astro';
 import PortfolioCard from '../components/PortfolioCard.astro';
 import PostCard from '../components/PostCard.astro';
+import TeamGrid from '../components/TeamGrid.astro';
 import ClientLogos from '../components/ClientLogos.astro';
 import CTASection from '../components/CTASection.astro';
-import { PILLARS, SITE, TEAM } from '../data/site';
+import { INTRO, PILLARS } from '../data/site';
 import { organizationSchema, websiteSchema } from '../utils/schema';
-import heroImg from '../assets/hero-radar.jpg';
+import heroImg from '../assets/home/hero-ilustracao.png';
+import radarImg from '../assets/home/radar-solucoes.png';
 
-const solucoes = (await getCollection('solucoes')).sort((a, b) => a.data.order - b.data.order);
-const destaqueIds = ['gestao-de-seo', 'criacao-de-sites-e-ecommerces', 'anuncios-google', 'logomarca', 'gestao-de-redes-sociais', 'videos-institucionais-e-comerciais'];
-const solucoesDestaque = destaqueIds.map((id) => solucoes.find((s) => s.id === id)).filter((s) => s !== undefined);
-
-const portfolio = (await getCollection('portfolio')).filter((p) => p.data.featured).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
-
-const anos = new Date().getFullYear() - SITE.foundingYear;
+const solucoes = (await getCollection('solucoes')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'pt-BR'));
+const portfolio = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
 ---
 
 <BaseLayout
@@ -29,108 +28,98 @@ const anos = new Date().getFullYear() - SITE.foundingYear;
   description="Agência de marketing digital em São Paulo desde 2016. Branding, performance e e-commerce com uma equipe multidisciplinar que cuida de tudo pra você."
   schema={[organizationSchema(), websiteSchema()]}
 >
-  <!-- HERO -->
-  <section class="relative overflow-hidden bg-surface">
-    <div class="bg-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden="true"></div>
-    <div class="container-page relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-28">
-      <div>
-        <p class="eyebrow">Agência de marketing digital · São Paulo</p>
-        <h1 class="mt-6 text-[2.6rem] leading-[1.04] font-extrabold sm:text-6xl lg:text-[4.25rem]">
-          Cuide do seu negócio. <span class="text-brand-600">O resto, a gente cuida pra você.</span>
-        </h1>
-        <p class="mt-7 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl">
-          Somos uma agência de comunicação e marketing digital colaborativa e multidisciplinar. Unimos branding, performance e e-commerce para
-          fazer sua marca crescer com estratégia — do planejamento à entrega.
-        </p>
-        <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a href="/contato" class="btn btn-primary">Solicitar proposta <Icon name="arrow" size={18} /></a>
-          <a href="/solucoes" class="btn btn-secondary">Conhecer as soluções</a>
-        </div>
-        <dl class="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-line pt-8">
-          <div>
-            <dt class="text-sm text-slate-600">Desde</dt>
-            <dd class="mt-1 font-display text-3xl font-extrabold text-ink">{SITE.foundingYear}</dd>
-          </div>
-          <div>
-            <dt class="text-sm text-slate-600">Soluções</dt>
-            <dd class="mt-1 font-display text-3xl font-extrabold text-ink">{solucoes.length}</dd>
-          </div>
-          <div>
-            <dt class="text-sm text-slate-600">Especialistas</dt>
-            <dd class="mt-1 font-display text-3xl font-extrabold text-ink">{TEAM.length}</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="relative mx-auto w-full max-w-md lg:max-w-none">
-        <div class="absolute -inset-4 rotate-2 rounded-[2.25rem] bg-brand-500/15" aria-hidden="true"></div>
-        <Picture
-          src={heroImg}
-          alt="Composição gráfica em azul-petróleo com ondas de radar e um ponto laranja ao centro, símbolo da Radar do Marketing"
-          formats={['avif', 'webp']}
-          widths={[420, 640, 840]}
-          sizes="(min-width: 1024px) 540px, 90vw"
-          width={840}
-          height={960}
-          loading="eager"
-          fetchpriority="high"
-          class="relative aspect-[7/8] h-auto w-full rounded-[2rem] object-cover shadow-2xl"
-        />
-        <div class="absolute -bottom-6 -left-4 hidden rounded-2xl bg-white p-5 shadow-[var(--shadow-card-hover)] ring-1 ring-line sm:block">
-          <p class="font-display text-sm font-bold text-ink">{anos}+ anos de mercado</p>
-          <p class="mt-1 text-sm text-slate-600">Itaim Bibi · São Paulo/SP</p>
-        </div>
-      </div>
+  <!-- HERO: composição-assinatura da marca (ilustração + painel laranja) -->
+  <BrandHero image={heroImg} alt="Ilustração de um profissional trabalhando no notebook, cercado por gráficos e engrenagens" mobilePosition="30% 100%">
+    <p class="font-display text-[1.2rem] leading-snug font-extrabold tracking-[0.02em] text-white uppercase sm:text-[1.35rem]">
+      Marketing, design, SEO, anúncios, inbound, e-commerce?
+    </p>
+    <h1 class="mt-5 font-display text-[2.6rem] leading-[0.98] font-black tracking-[-0.015em] text-white uppercase sm:text-[3.6rem] xl:text-[4.4rem]">
+      Cuide do seu negócio. O resto, a gente cuida pra você.
+    </h1>
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <a href="/contato" class="btn btn-light">Fale com a gente <Icon name="arrow" size={18} /></a>
+      <a href="/solucoes" class="btn btn-ink">Conheça as soluções</a>
     </div>
-  </section>
+  </BrandHero>
 
-  <!-- PILARES -->
+  <!-- APRESENTAÇÃO + PILARES -->
   <section class="section" aria-labelledby="pilares-titulo">
     <div class="container-page">
-      <SectionHeading
-        id="pilares-titulo"
-        eyebrow="Como atuamos"
-        title="Três pilares para fazer sua marca crescer"
-        lead="Cada projeto combina estratégia, criação e tecnologia. Atuamos de forma integrada para que marca, mídia e vendas falem a mesma língua."
-      />
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:items-end lg:gap-16">
+        <SectionHeading id="pilares-titulo" eyebrow="A Radar do Marketing" title="Branding, Performance e E-commerce" />
+        <p class="text-lg leading-relaxed text-[#5a5655] lg:pb-1">{INTRO}</p>
+      </div>
+
       <div class="mt-14 grid gap-6 md:grid-cols-3 lg:gap-8">
         {
-          PILLARS.map((p, i) => (
-            <article class="card flex h-full flex-col p-7 sm:p-8">
-              <div class="flex items-center justify-between">
-                <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-petrol-700 text-white">
-                  <Icon name={p.icon} size={24} />
-                </span>
-                <span class="font-display text-sm font-bold text-slate-400" aria-hidden="true">
-                  0{i + 1}
-                </span>
-              </div>
-              <h3 class="mt-7 text-2xl font-extrabold">{p.title}</h3>
-              <p class="mt-4 flex-1 leading-relaxed text-slate-600">{p.text}</p>
-              <a href={p.href} class="link mt-6 inline-flex items-center gap-1.5 self-start font-display text-sm font-semibold no-underline">
-                Ver {p.title.toLowerCase()} <Icon name="arrow" size={16} />
-              </a>
-            </article>
-          ))
+          PILLARS.map((p, i) => {
+            const azul = i !== 1;
+            return (
+              <article class="card card-interactive group relative flex h-full flex-col overflow-hidden">
+                <div class:list={['flex items-center gap-4 px-7 py-5', azul ? 'bg-azul-700' : 'bg-brand-600']}>
+                  <span class="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white">
+                    <Icon name={p.icon} size={30} strokeWidth={1.4} class={azul ? 'text-azul-700' : 'text-brand-600'} />
+                  </span>
+                  <h3 class="font-display text-2xl font-black tracking-wide text-white uppercase">{p.title}</h3>
+                </div>
+                <div class="flex flex-1 flex-col px-7 pt-6 pb-7">
+                  <p class="font-medium text-ink">{p.lead}</p>
+                  <p class="mt-3 flex-1 leading-relaxed text-[#5a5655]">{p.text}</p>
+                  <a
+                    href={p.href}
+                    class="mt-6 inline-flex items-center gap-1.5 self-start font-display text-sm font-bold tracking-wide text-brand-600 uppercase after:absolute after:inset-0 group-hover:text-azul-700"
+                  >
+                    Saiba mais <span class="sr-only">sobre {p.title}</span>
+                    <Icon name="arrow" size={16} class="transition-transform group-hover:translate-x-1" />
+                  </a>
+                </div>
+              </article>
+            );
+          })
         }
       </div>
     </div>
   </section>
 
-  <!-- SOLUÇÕES -->
-  <section class="section bg-surface" aria-labelledby="solucoes-titulo">
-    <div class="container-page">
+  <!-- SOLUÇÕES: radar + as 18 soluções -->
+  <section class="section bg-radar-soft relative overflow-hidden bg-surface [--radar-x:0%] [--radar-y:50%]" aria-labelledby="solucoes-titulo">
+    <div class="container-page relative">
       <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading
           id="solucoes-titulo"
-          eyebrow="Soluções"
-          title="Tudo o que sua marca precisa, em um só lugar"
-          lead={`São ${solucoes.length} soluções integradas — de anúncios e SEO a vídeos, sites e identidade visual.`}
+          eyebrow="O que fazemos"
+          title="Soluções"
+          lead={`${solucoes.length} soluções integradas para sua marca ser vista, lembrada e escolhida.`}
+          accent="azul"
         />
-        <a href="/solucoes" class="btn btn-secondary self-start lg:self-auto">Ver todas as soluções <Icon name="arrow" size={18} /></a>
+        <a href="/solucoes" class="btn btn-secondary self-start lg:self-auto">Ver todas <Icon name="arrow" size={18} /></a>
       </div>
-      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {solucoesDestaque.map((s) => <SolutionCard item={s} />)}
+
+      <div class="mt-14 grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <Picture
+          src={radarImg}
+          alt="Radar da Radar do Marketing: anéis em azul e laranja cercados pelos ícones das soluções da agência"
+          formats={['avif', 'webp']}
+          widths={[360, 540, Math.min(760, radarImg.width)]}
+          sizes="(min-width: 1024px) 480px, 80vw"
+          loading="lazy"
+          class="mx-auto h-auto w-full max-w-[30rem]"
+        />
+        <ul class="grid gap-x-8 sm:grid-cols-2" role="list">
+          {
+            solucoes.map((s) => (
+              <li class="border-b border-line">
+                <a href={`/${s.id}`} class="group flex items-center gap-4 py-3.5">
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-white text-azul-700 ring-1 ring-line transition-colors group-hover:bg-azul-700 group-hover:text-white group-hover:ring-azul-700">
+                    <Icon name={s.data.icon} size={20} />
+                  </span>
+                  <span class="flex-1 font-display text-[0.95rem] font-bold text-ink uppercase transition-colors group-hover:text-brand-600">{s.data.title}</span>
+                  <Icon name="arrow" size={16} class="text-stone-400 transition-all group-hover:translate-x-1 group-hover:text-brand-600" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </div>
   </section>
@@ -139,70 +128,45 @@ const anos = new Date().getFullYear() - SITE.foundingYear;
   <section class="section" aria-labelledby="portfolio-titulo">
     <div class="container-page">
       <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <SectionHeading
-          id="portfolio-titulo"
-          eyebrow="Portfólio"
-          title="Projetos que contam nossa história"
-          lead="Branding, sites, SEO e vídeo: alguns dos trabalhos desenvolvidos pela nossa equipe."
-        />
-        <a href="/portfolio" class="btn btn-secondary self-start lg:self-auto">Ver portfólio completo <Icon name="arrow" size={18} /></a>
+        <SectionHeading id="portfolio-titulo" eyebrow="Trabalhos" title="Portfólio" lead="Branding, sites, SEO e vídeo: projetos desenvolvidos pela nossa equipe." />
+        <a href="/portfolio" class="btn btn-secondary self-start lg:self-auto">Ver portfólio <Icon name="arrow" size={18} /></a>
       </div>
-      <div class="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
         {portfolio.map((p) => <PortfolioCard item={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPE -->
+  <section class="section bg-surface" aria-labelledby="equipe-titulo">
+    <div class="container-page">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <SectionHeading id="equipe-titulo" eyebrow="Quem faz" title="Equipe" lead="Um time multidisciplinar que conhece seu negócio de perto." accent="azul" />
+        <a href="/sobre" class="btn btn-secondary self-start lg:self-auto">Sobre a Radar <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="mt-14">
+        <TeamGrid />
       </div>
     </div>
   </section>
 
   <ClientLogos />
 
-  <!-- SOBRE (resumo — o conteúdo completo vive em /sobre) -->
-  <section class="section relative overflow-hidden bg-ink text-white" aria-labelledby="sobre-titulo">
-    <div class="bg-grid-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <div class="container-page relative grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
-      <SectionHeading
-        id="sobre-titulo"
-        light
-        eyebrow="Quem somos"
-        title="Uma equipe colaborativa, do planejamento à entrega"
-        lead={`Desde ${SITE.foundingYear}, reunimos atendimento, conteúdo, design, programação, SEO e audiovisual sob o mesmo teto. Isso significa menos intermediários e mais coerência em tudo o que sua marca comunica.`}
-      />
-      <div>
-        <ul class="grid gap-4 sm:grid-cols-2" role="list">
-          {
-            [
-              ['handshake', 'Atendimento próximo', 'Um time que conhece seu negócio e responde rápido.'],
-              ['layers', 'Tudo integrado', 'Estratégia, criação, mídia e tecnologia conectadas.'],
-              ['chart', 'Decisões com dados', 'Relatórios claros e metas acompanhadas.'],
-              ['heart', 'Feito sob medida', 'Nada de pacotes engessados: cada projeto é único.'],
-            ].map(([icon, title, text]) => (
-              <li class="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
-                <Icon name={icon} size={24} class="text-brand-300" />
-                <h3 class="mt-4 text-base font-bold text-white">{title}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-slate-300">{text}</p>
-              </li>
-            ))
-          }
-        </ul>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="/sobre" class="btn btn-light">Conheça a Radar e a equipe <Icon name="arrow" size={18} /></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- BLOG -->
   {
     posts.length > 0 && (
-      <section class="section" aria-labelledby="blog-titulo">
+      <section class="section bg-surface" aria-labelledby="blog-titulo">
         <div class="container-page">
           <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading id="blog-titulo" eyebrow="Blog" title="Conteúdo para decidir melhor" lead="Artigos práticos sobre SEO, performance, branding e e-commerce." />
+            <SectionHeading id="blog-titulo" eyebrow="Conteúdo" title="Blog" lead="Artigos práticos sobre anúncios, e-mail marketing, assessoria de imprensa, apresentações e mais." />
             <a href="/blog" class="btn btn-secondary self-start lg:self-auto">
               Ir para o blog <Icon name="arrow" size={18} />
             </a>
           </div>
           <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {posts.map((p) => <PostCard post={p} />)}
+            {posts.map((p) => (
+              <PostCard post={p} />
+            ))}
           </div>
         </div>
       </section>

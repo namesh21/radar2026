@@ -1,11 +1,17 @@
 ---
 /**
- * Faixa de logos de clientes, normalizados em monocromático e fundo transparente.
- * Renderiza apenas quando há logos cadastrados em src/data/site.ts (CLIENTS).
+ * Logos de clientes normalizados (monocromático grafite, fundo transparente).
+ * Fonte: CLIENTS em src/data/site.ts + arquivos em src/assets/clientes.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import SectionHeading from './SectionHeading.astro';
 import { CLIENTS } from '../data/site';
+
+interface Props {
+  title?: string;
+}
+const { title = 'Clientes' } = Astro.props;
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/clientes/*.{svg,png,webp}', { eager: true });
 const logos = CLIENTS.map((c) => {
@@ -16,20 +22,20 @@ const logos = CLIENTS.map((c) => {
 
 {
   logos.length > 0 && (
-    <section class="border-y border-line bg-white py-12" aria-labelledby="clientes-titulo">
+    <section class="section" aria-labelledby="clientes-titulo">
       <div class="container-page">
-        <h2 id="clientes-titulo" class="text-center font-display text-sm font-bold tracking-[0.16em] text-slate-600 uppercase">
-          Marcas que confiam na Radar
-        </h2>
-        <ul class="mt-8 grid grid-cols-2 items-center gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-6" role="list">
+        <SectionHeading id="clientes-titulo" eyebrow="Quem confia na Radar" title={title} accent="azul" />
+        <ul class="mt-14 grid grid-cols-2 border-t border-l border-line sm:grid-cols-3 lg:grid-cols-5" role="list">
           {logos.map((l) => (
-            <li class="flex justify-center">
+            <li class="flex h-32 items-center justify-center border-r border-b border-line bg-white px-6 sm:h-36">
               <Image
                 src={l.src}
                 alt={l.name}
-                height={48}
+                height={112}
+                width={Math.round((l.src.width / l.src.height) * 112)}
                 loading="lazy"
-                class="h-10 w-auto max-w-[9rem] object-contain opacity-60 brightness-0 transition-opacity hover:opacity-90"
+                decoding="async"
+                class="h-auto max-h-14 w-auto max-w-[9.5rem] object-contain opacity-75 transition-opacity duration-300 hover:opacity-100"
               />
             </li>
           ))}

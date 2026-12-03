@@ -4,12 +4,12 @@ seoTitle: "Case: Projeto Ilhas do Rio"
 description: "Case do Projeto Ilhas do Rio: produção de vídeo para campanha de doações, com roteiro, captação e edição pensados para emocionar e mobilizar apoiadores."
 category: Vídeos
 cover: ../../assets/portfolio/projeto-ilhas-do-rio-video-campanha-doacoes.jpg
-coverAlt: Composição gráfica em azul-petróleo com botão de play laranja representando a produção de vídeo
+coverAlt: "Cena aérea da praia de Ipanema, no Rio de Janeiro, do vídeo da campanha do Projeto Ilhas do Rio"
 order: 6
 featured: true
 services:
   - videos-institucionais-e-comerciais
-  - trilhas-sonoras
+  - trilha-sonora
 challenge: Sensibilizar o público e mobilizar doações para o Projeto Ilhas do Rio por meio de um vídeo capaz de transmitir a importância da causa.
 solution: Produzimos um vídeo de campanha com roteiro narrativo, captação e edição voltados a gerar empatia e conduzir o espectador à ação de doar.
 deliverables:

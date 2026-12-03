@@ -29,7 +29,7 @@ export const organizationSchema = () => ({
   '@id': ORG_ID,
   name: SITE.name,
   url: SITE.url,
-  logo: `${SITE.url}/favicon.svg`,
+  logo: `${SITE.url}/apple-touch-icon.png`,
   image: `${SITE.url}${SITE.defaultOgImage}`,
   description: SITE.description,
   slogan: SITE.tagline,
@@ -112,7 +112,7 @@ export const articleSchema = (opts: {
   dateModified: (opts.updatedDate ?? opts.pubDate).toISOString(),
   mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(opts.path) },
   author: { '@type': 'Organization', name: opts.author, url: SITE.url },
-  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/favicon.svg` } },
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/apple-touch-icon.png` } },
   inLanguage: SITE.lang,
 });
 

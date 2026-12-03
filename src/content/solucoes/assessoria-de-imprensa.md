@@ -42,8 +42,9 @@ related:
 - estrategia-de-marketing-e-comunicacao
 - eventos-corporativos
 - gestao-de-redes-sociais
+image: ../../assets/solucoes/assessoria-de-imprensa.png
 ---
 
-Ser citado em reportagens e veículos de referência fortalece a credibilidade de uma empresa de forma que poucos canais conseguem.
+Dar visibilidade ao seu projeto ou empresa na imprensa exige estratégia, relacionamento com veículos de comunicação e uma boa dose de ousadia e entendimento do que é atraente para os jornalistas e para as pautas dos meios de comunicação impressos ou digitais.
 
-A assessoria de imprensa da Radar do Marketing integra-se ao planejamento de comunicação, para que cada pauta reforce o posicionamento da sua marca.
+A Radar do Marketing coloca sua empresa, seus produtos e suas notícias junto a veículos de imprensa através de entrevistas, artigos, colunas, e muitos outros formatos em canais estratégicos e importantes para seu negócio.

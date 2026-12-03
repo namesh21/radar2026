@@ -39,11 +39,14 @@ faq:
 - question: Qual a duração ideal de um episódio?
   answer: Depende do formato e do público. Definimos a duração no planejamento, priorizando a qualidade do conteúdo.
 related:
-- trilhas-sonoras
+- trilha-sonora
 - videos-institucionais-e-comerciais
 - gestao-de-redes-sociais
+image: ../../assets/solucoes/podcasts.png
 ---
 
-O podcast é um formato de conteúdo que cria proximidade: o ouvinte dedica tempo e atenção à sua marca enquanto dirige, treina ou trabalha.
+A Radar do Marketing cria e conta histórias junto com seus clientes, desde a ideia de roteiro, gravação, edição e publicação de podcasts empresariais nas principais plataformas e aplicativos de podcasting.
 
-Com roteiro, vídeo, edição e trilha sonora feitos pela nossa equipe, entregamos um programa profissional do primeiro ao último episódio.
+Levar mensagens especiais até seus públicos potenciais é uma forma envolvente e de criação de autoridade com grande impacto para a imagem institucional de sua empresa, seus produtos e serviços.
+
+Credibilidade vende e nós ajudamos a comunicar suas competências empresariais e diferenciais através de episódios de podcasts marcantes da sua empresa.

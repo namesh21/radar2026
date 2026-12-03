@@ -41,18 +41,18 @@ const og = await getImage({ src: data.cover, width: 1200, height: 630, format: '
 >
   <PageHero crumbs={crumbs} eyebrow={`Estudo de caso · ${data.category}`} title={data.title} />
 
-  <div class="container-page relative -mt-8 sm:-mt-10">
+  <div class="container-page relative mt-10 max-w-4xl">
     <Picture
       src={data.cover}
       alt={data.coverAlt}
       formats={['avif', 'webp']}
-      widths={[640, 960, 1280, 1600]}
-      sizes="(min-width: 1280px) 1216px, 100vw"
-      width={1600}
-      height={1000}
+      widths={[400, 626]}
+      sizes="(min-width: 896px) 832px, 100vw"
+      width={626}
+      height={388}
       loading="eager"
       fetchpriority="high"
-      class="aspect-[16/10] h-auto w-full rounded-[var(--radius-card)] object-cover shadow-[var(--shadow-card-hover)] sm:aspect-[2/1]"
+      class="aspect-[626/388] h-auto w-full rounded-[var(--radius-card)] object-cover object-top shadow-[var(--shadow-card-hover)]"
     />
   </div>
 
@@ -62,11 +62,11 @@ const og = await getImage({ src: data.cover, width: 1200, height: 630, format: '
         <div class="grid gap-6 sm:grid-cols-2">
           <section class="rounded-[var(--radius-card)] bg-surface p-7" aria-labelledby="desafio">
             <h2 id="desafio" class="flex items-center gap-2 text-lg font-bold"><Icon name="target" size={22} class="text-brand-600" /> O desafio</h2>
-            <p class="mt-3 leading-relaxed text-slate-700">{data.challenge}</p>
+            <p class="mt-3 leading-relaxed text-stone-700">{data.challenge}</p>
           </section>
           <section class="rounded-[var(--radius-card)] bg-surface p-7" aria-labelledby="solucao">
-            <h2 id="solucao" class="flex items-center gap-2 text-lg font-bold"><Icon name="spark" size={22} class="text-petrol-700" /> A solução</h2>
-            <p class="mt-3 leading-relaxed text-slate-700">{data.solution}</p>
+            <h2 id="solucao" class="flex items-center gap-2 text-lg font-bold"><Icon name="spark" size={22} class="text-azul-700" /> A solução</h2>
+            <p class="mt-3 leading-relaxed text-stone-700">{data.solution}</p>
           </section>
         </div>
         <div class="prose-radar mt-12">
@@ -76,14 +76,14 @@ const og = await getImage({ src: data.cover, width: 1200, height: 630, format: '
 
       <aside class="space-y-8 lg:sticky lg:top-28 lg:self-start" aria-label="Ficha do projeto">
         <div class="card p-7">
-          <h2 class="font-display text-sm font-bold tracking-wider text-slate-600 uppercase">Categoria</h2>
-          <p class="mt-3"><a href={`/portfolio?categoria=${encodeURIComponent(data.category)}`} class="tag hover:bg-petrol-100">{data.category}</a></p>
+          <h2 class="font-display text-sm font-bold tracking-wider text-stone-600 uppercase">Categoria</h2>
+          <p class="mt-3"><a href={`/portfolio?categoria=${encodeURIComponent(data.category)}`} class="tag hover:bg-azul-100">{data.category}</a></p>
 
-          <h2 class="mt-8 font-display text-sm font-bold tracking-wider text-slate-600 uppercase">Entregas</h2>
+          <h2 class="mt-8 font-display text-sm font-bold tracking-wider text-stone-600 uppercase">Entregas</h2>
           <ul class="mt-3 space-y-2.5">
             {
               data.deliverables.map((d) => (
-                <li class="flex gap-2.5 text-[0.95rem] text-slate-700">
+                <li class="flex gap-2.5 text-[0.95rem] text-stone-700">
                   <Icon name="check" size={18} class="mt-0.5 shrink-0 text-brand-600" />
                   {d}
                 </li>
@@ -91,7 +91,7 @@ const og = await getImage({ src: data.cover, width: 1200, height: 630, format: '
             }
           </ul>
 
-          <h2 class="mt-8 font-display text-sm font-bold tracking-wider text-slate-600 uppercase">Soluções envolvidas</h2>
+          <h2 class="mt-8 font-display text-sm font-bold tracking-wider text-stone-600 uppercase">Soluções envolvidas</h2>
           <ul class="mt-3 space-y-2">
             {
               servicos.map((s) => (

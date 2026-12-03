@@ -44,9 +44,12 @@ faq:
 related:
 - criacao-de-sites-e-ecommerces
 - inbound-marketing
-- anuncios-google
+- campanhas-e-anuncios-no-google
+image: ../../assets/solucoes/gestao-de-seo.png
 ---
 
-Aparecer na primeira página do Google para os termos certos é uma das formas mais eficientes de gerar demanda qualificada. Mas SEO não é truque: é a soma de um site tecnicamente saudável, conteúdo realmente útil e autoridade construída ao longo do tempo.
+Como você quer ser encontrado na internet se você não trabalha o seu marketing digital? A melhor maneira de ser encontrado pelos mecanismos de busca é produzir conteúdo instigante, que envolva seu consumidor. Mas só isso não basta.
 
-Nossa gestão de SEO é conduzida por especialistas em SEO e performance, em parceria com programação e conteúdo, para que cada recomendação seja de fato implementada — e não apenas listada em um relatório.
+Existem técnicas para que o Google encontre seu site. Fazer a gestão de SEO significa gerar tráfego para sua empresa sem que você pague por anúncios, o chamado SEO (search engine optimization), ou otimização para ferramentas de busca.
+
+A Radar do Marketing tem equipe com experiências comprovadas em diversos segmentos de mercado e indústrias para sites institucionais ou e-commerces (lojas virtuais). Estar entre os primeiros do Google é nossa grande meta.

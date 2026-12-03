@@ -7,17 +7,17 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
 const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
-<header class="sticky top-0 z-40 border-b border-line/80 bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/80">
+<header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/85">
   <a
     href="#conteudo"
-    class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white"
+    class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-ink focus:px-5 focus:py-3 focus:text-white"
   >
     Pular para o conteúdo
   </a>
 
-  <div class="container-page flex h-[4.5rem] items-center justify-between gap-6">
-    <a href="/" class="shrink-0 rounded-lg" aria-label="Radar do Marketing — página inicial">
-      <Logo />
+  <div class="container-page flex h-[4.75rem] items-center justify-between gap-6">
+    <a href="/" class="shrink-0 rounded-md" aria-label="Radar do Marketing — página inicial">
+      <Logo class="w-[150px] sm:w-[172px]" />
     </a>
 
     <nav aria-label="Menu principal" class="hidden lg:block">
@@ -29,14 +29,14 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
                 href={item.href}
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 class:list={[
-                  'relative rounded-full px-4 py-2 font-display text-[0.95rem] font-semibold whitespace-nowrap transition-colors',
-                  // Hover mantém contraste AAA: petróleo sobre fundo petróleo-50 (nunca preto sobre laranja)
-                  'hover:bg-petrol-50 hover:text-petrol-700',
-                  isActive(item.href) ? 'text-petrol-700' : 'text-slate-700',
+                  'relative rounded-md px-3.5 py-2 font-display text-[0.85rem] font-extrabold tracking-[0.06em] whitespace-nowrap uppercase transition-colors xl:px-4',
+                  // Hover: azul da marca sobre azul-50 (5.4:1) — nunca texto escuro sobre laranja
+                  'hover:bg-azul-50 hover:text-azul-700',
+                  isActive(item.href) ? 'text-azul-700' : 'text-ink',
                 ]}
               >
                 {item.label}
-                {isActive(item.href) && <span class="absolute inset-x-4 -bottom-px h-0.5 rounded-full bg-brand-500" aria-hidden="true" />}
+                {isActive(item.href) && <span class="absolute inset-x-3.5 -bottom-[1.05rem] h-[3px] bg-brand-500" aria-hidden="true" />}
               </a>
             </li>
           ))
@@ -45,13 +45,13 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     </nav>
 
     <div class="flex items-center gap-2">
-      <a href="/contato" class="btn btn-primary hidden !min-h-11 !px-5 !py-2.5 sm:inline-flex">
+      <a href="/contato" class="btn btn-primary hidden !min-h-11 !px-5 !py-2.5 !text-[0.8rem] sm:inline-flex">
         Fale com a gente
         <Icon name="arrow" size={18} />
       </a>
       <button
         type="button"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-petrol-700 hover:text-petrol-700 lg:hidden"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink transition-colors hover:border-azul-700 hover:text-azul-700 lg:hidden"
         aria-controls="menu-mobile"
         aria-expanded="false"
         data-menu-open
@@ -69,11 +69,11 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     class="m-0 ml-auto h-dvh max-h-dvh w-[min(22rem,88vw)] max-w-none bg-white p-0 shadow-2xl backdrop:bg-ink/50 backdrop:backdrop-blur-sm open:flex open:flex-col"
     data-menu
   >
-    <div class="flex h-[4.5rem] items-center justify-between border-b border-line px-5">
-      <Logo />
+    <div class="flex h-[4.75rem] items-center justify-between border-b border-line px-5">
+      <Logo class="w-[150px]" />
       <button
         type="button"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink hover:border-petrol-700 hover:text-petrol-700"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink hover:border-azul-700 hover:text-azul-700"
         data-menu-close
       >
         <Icon name="close" size={22} />
@@ -89,8 +89,8 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
                 href={item.href}
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 class:list={[
-                  'flex items-center justify-between rounded-xl px-4 py-3.5 font-display text-lg font-semibold transition-colors hover:bg-petrol-50 hover:text-petrol-700',
-                  isActive(item.href) ? 'bg-petrol-50 text-petrol-700' : 'text-ink',
+                  'flex items-center justify-between rounded-md px-4 py-3.5 font-display text-lg font-extrabold uppercase tracking-wide transition-colors hover:bg-azul-50 hover:text-azul-700',
+                  isActive(item.href) ? 'bg-azul-50 text-azul-700' : 'text-ink',
                 ]}
               >
                 {item.label}

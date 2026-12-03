@@ -40,10 +40,13 @@ faq:
   answer: Para escalar, sim. Indicamos e configuramos a ferramenta mais adequada ao seu porte e orçamento.
 related:
 - gestao-de-seo
-- email-marketing
+- newsletter-e-email-marketing
 - landing-pages
+image: ../../assets/solucoes/inbound-marketing.png
 ---
 
-Em vez de interromper o cliente com mensagens que ele não pediu, o inbound marketing faz com que ele encontre sua empresa quando está buscando uma solução.
+Já imaginou saber quem está no seu site ou procura pelas suas soluções ou produtos na internet e poder torná-lo um potencial cliente? Esse é o papel da estratégia de inbound marketing, ou marketing de atração.
 
-A Radar do Marketing integra SEO, produção de conteúdo, landing pages e automação em uma estratégia única, com metas claras para cada etapa do funil.
+Através da definição e conhecimento do seu público comprador (a persona), suas necessidades, anseios e o que ele busca, geramos uma estratégia de conteúdo e transformamos um prospect que não conhece o seu negócio em cliente, trabalhando as diferentes etapas do funil de vendas.
+
+A venda acontece de maneira muito mais qualificada que no marketing tradicional e a Radar do Marketing desenvolve toda a estratégia para atrair compradores interessados no seu negócio.

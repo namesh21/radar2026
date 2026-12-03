@@ -40,11 +40,14 @@ faq:
 - question: Com que frequência o plano é revisado?
   answer: Recomendamos revisões periódicas, com acompanhamento de indicadores e ajustes conforme os resultados e as mudanças do mercado.
 related:
-- logomarca
+- criacao-de-logomarca-e-identidade-visual-completa
 - inbound-marketing
 - gestao-de-redes-sociais
+image: ../../assets/solucoes/estrategia-de-marketing-e-comunicacao.png
 ---
 
-Muitas empresas fazem marketing de forma reativa: uma ação aqui, um anúncio ali, sem uma linha condutora. O resultado é investimento disperso e mensagem inconsistente.
+Diferenciar-se da concorrência e vencer no mercado é a grande missão do marketing. Para isso, é preciso um planejamento de marketing e comunicação estratégico e consistente.
 
-O planejamento estratégico da Radar do Marketing organiza prioridades, define metas e conecta todas as ações a um mesmo posicionamento.
+Pesquisar o mercado, entender seu consumidor, sua concorrência, os canais de vendas, as tendências que estão impactando o mercado positiva e negativamente, bem como adequar as ofertas de valor mais qualificadas, exigem conhecimentos e trabalho altamente especializados.
+
+A Radar do Marketing tem larga experiência na definição de plano estratégico de marketing e comunicação para promover sua marca, gerar vendas e fidelidade dos clientes da sua empresa, através de business model innovation, jornada do consumidor, entre outras ferramentas.

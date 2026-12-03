@@ -66,35 +66,68 @@ export const TEAM: TeamMember[] = [
   { name: 'Tiago Leme', role: 'Video Maker', photo: 'tiago-leme' },
 ];
 
-/** Os três pilares de atuação (texto alinhado à esquerda, nunca justificado). */
+/** Apresentação institucional (texto do site original, revisado). */
+export const INTRO =
+  'A Radar do Marketing é uma agência de marketing digital focada na entrega de soluções com excelência para seus clientes, oferecendo resultados e agregando valor por meio de um trabalho multidisciplinar de marketing. Acreditamos no formato personalizado: cada cliente aqui é único.';
+
+/** Os três pilares de atuação (textos do site original, revisados; sempre alinhados à esquerda). */
 export const PILLARS = [
   {
     title: 'Branding',
-    icon: 'spark',
-    text: 'Nome, logomarca, identidade visual e posicionamento. Construímos marcas coerentes em todos os pontos de contato, do cartão de visita ao feed.',
-    href: '/logomarca',
+    icon: 'fingerprint',
+    lead: 'O ativo mais importante de qualquer negócio é sua marca, sua reputação e seu prestígio.',
+    text: 'Criamos posicionamentos únicos e buscamos diferenciais para sua empresa, produto ou serviço.',
+    href: '/criacao-de-logomarca-e-identidade-visual-completa',
   },
   {
     title: 'Performance',
-    icon: 'chart',
-    text: 'Mídia paga, SEO e inbound marketing orientados a dados. Cada investimento é medido, otimizado e traduzido em relatórios claros.',
-    href: '/gestao-de-seo',
+    icon: 'rocket',
+    lead: 'Resultado de vendas, cliques e engajamento por meio de publicidade digital e mídia programática.',
+    text: 'Criamos estratégias de mídia de performance para levar sua marca a outro patamar.',
+    href: '/campanhas-e-anuncios-no-google',
   },
   {
     title: 'E-commerce',
-    icon: 'cart',
-    text: 'Sites e lojas virtuais rápidos, seguros e preparados para vender — com arquitetura de SEO e integração com suas campanhas.',
+    icon: 'store',
+    lead: 'Soluções completas para e-commerces e lojas virtuais, com geração concreta de resultados.',
+    text: 'Construímos seu site, estruturamos sua mídia digital e geramos retornos sólidos.',
     href: '/criacao-de-sites-e-ecommerces',
   },
 ] as const;
 
+/** Perfis oficiais nas redes sociais. */
+export const SOCIAL = [
+  { name: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/radardomarketing/' },
+  { name: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/radardomarketing/' },
+  { name: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/radar-do-marketing' },
+] as const;
+
 /**
- * Logos de clientes.
- * Mantido vazio de propósito: só publique logos com autorização do cliente.
- * Adicione SVGs/PNGs com fundo transparente em src/assets/clientes e liste aqui;
- * a seção é exibida automaticamente quando houver itens.
+ * Clientes exibidos no site original (logos em src/assets/clientes, já normalizados
+ * em monocromático com fundo transparente por scripts/import-original-assets.mjs).
  */
-export const CLIENTS: { name: string; logo: string }[] = [];
+export const CLIENTS: { name: string; logo: string }[] = [
+  { name: 'Telium', logo: 'telium.png' },
+  { name: 'Janome', logo: 'janome.png' },
+  { name: 'SINSA — Sindicato das Sociedades de Advogados dos Estados de SP e RJ', logo: 'sinsa.png' },
+  { name: 'Mário Farinazzo Cirurgia Plástica', logo: 'mario-farinazzo.png' },
+  { name: 'Pereira Pulici Advogados', logo: 'pereira-pulici.png' },
+  { name: 'Instituto do Câncer Brasil', logo: 'instituto-do-cancer-brasil.png' },
+  { name: 'Ibeji — Instituto Brasileiro de Estudos Jurídicos da Infraestrutura', logo: 'ibeji.png' },
+  { name: 'IBDEE — Instituto Brasileiro de Direito e Ética Empresarial', logo: 'ibdee.png' },
+  { name: 'Arrieiro Papini Advogados', logo: 'arrieiro-papini.png' },
+  { name: 'Costa Soares Family Office', logo: 'costa-soares.png' },
+  { name: 'Fundação Arcadas', logo: 'fundacao-arcadas.png' },
+  { name: 'Campos Scaff Advogados', logo: 'campos-scaff.png' },
+  { name: 'Okumura Sociedade de Advogados', logo: 'okumura.png' },
+  { name: 'Criare Ambientes Planejados', logo: 'criare.png' },
+  { name: 'Projeto Ilhas do Rio', logo: 'projeto-ilhas-do-rio.png' },
+  { name: 'CESA — Centro de Estudos das Sociedades de Advogados', logo: 'cesa.png' },
+  { name: 'Naus Recrutamento e Consultoria', logo: 'naus.png' },
+  { name: 'ABRAC — Associação Brasileira de Advogados Corporativos', logo: 'abrac.png' },
+  { name: 'SES', logo: 'ses.png' },
+  { name: 'PowerCredit', logo: 'powercredit.png' },
+];
 
 /** Grupos de soluções (usados para organizar o hub /solucoes e o rodapé). */
 export const SOLUTION_GROUPS = [

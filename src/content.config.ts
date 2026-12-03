@@ -20,10 +20,11 @@ const faq = z
 /** Páginas de serviços — publicadas na raiz para preservar URLs antigas (/gestao-de-seo). */
 const solucoes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/solucoes' }),
-  schema: z.object({
+  schema: ({ image }) =>
+    z.object({
     title: z.string().min(3), // Nome do serviço (menu, cards)
     h1: z.string().min(10), // H1 orientado à intenção de busca
-    seoTitle: z.string().max(40).optional(), // + " | Radar do Marketing" ≈ 60 caracteres
+    seoTitle: z.string().max(39).optional(), // + " | Radar do Marketing" (21) ≤ 60 caracteres
     description: z.string().min(140).max(160),
     excerpt: z.string().max(140),
     group: z.enum(SOLUTION_GROUPS),
@@ -36,6 +37,7 @@ const solucoes = defineCollection({
     benefits: z.array(z.string()).min(3),
     faq,
     related: z.array(reference('solucoes')).default([]),
+    image: image(), // Banner original da marca (objeto + borda laranja)
   }),
 });
 
@@ -47,7 +49,7 @@ const portfolio = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string().min(10),
-      seoTitle: z.string().max(40).optional(), // + " | Radar do Marketing" ≈ 60 caracteres
+      seoTitle: z.string().max(39).optional(), // + " | Radar do Marketing" (21) ≤ 60 caracteres
       description: z.string().min(140).max(160),
       category: z.enum(PORTFOLIO_CATEGORIES),
       cover: image(),
@@ -67,12 +69,12 @@ const blog = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string().min(10),
-      seoTitle: z.string().max(40).optional(), // + " | Radar do Marketing" ≈ 60 caracteres
+      seoTitle: z.string().max(39).optional(), // + " | Radar do Marketing" (21) ≤ 60 caracteres
       description: z.string().min(140).max(160),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
       author: z.string().default('Equipe Radar do Marketing'),
-      category: z.enum(['SEO', 'Performance', 'Branding', 'Conteúdo', 'E-commerce', 'Notícias']),
+      category: z.enum(['Anúncios', 'E-mail Marketing', 'Assessoria de Imprensa', 'Apresentações', 'Sites', 'Vídeos', 'SEO', 'Branding']),
       cover: image(),
       coverAlt: z.string().min(10),
       draft: z.boolean().default(false),

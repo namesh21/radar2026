@@ -39,11 +39,14 @@ faq:
 - question: Posso editar a apresentação depois?
   answer: Sim. Entregamos arquivos editáveis e, se desejar, um template master para novas apresentações.
 related:
-- logomarca
+- criacao-de-logomarca-e-identidade-visual-completa
 - videos-institucionais-e-comerciais
 - eventos-corporativos
+image: ../../assets/solucoes/apresentacoes-institucionais.png
 ---
 
-Uma apresentação bem construída pode ser decisiva para fechar um contrato, captar investimento ou engajar uma equipe. O problema é que muitas apresentações são confusas, cheias de texto e sem hierarquia.
+A Radar do Marketing cria apresentações institucionais que valorizam o perfil da sua empresa, sua história, seus diferenciais, seus produtos e serviços.
 
-Combinamos storytelling e design editorial para criar apresentações que se explicam sozinhas e valorizam a sua marca.
+Uma apresentação de credibilidade, impecável, com elementos gráficos e visuais estrategicamente escolhidos, valoriza — e muito — a imagem institucional do seu negócio, promovendo vendas diretas para sua empresa.
+
+Conquiste um decisivo fator de diferenciação para seu negócio com uma apresentação institucional que transmita confiança e estatura para sua marca e suas soluções.

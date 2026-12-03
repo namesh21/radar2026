@@ -72,7 +72,7 @@ const interesses = [...SOLUTION_GROUPS, 'Ainda não sei / quero um diagnóstico'
         interesses.map((i, idx) => (
           <label class="cursor-pointer">
             <input type="radio" name="interesse" value={i} class="peer sr-only" checked={idx === interesses.length - 1} />
-            <span class="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition-colors peer-checked:border-petrol-700 peer-checked:bg-petrol-700 peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-petrol-500 hover:border-petrol-700">
+            <span class="inline-flex rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition-colors peer-checked:border-azul-700 peer-checked:bg-azul-700 peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-azul-500 hover:border-azul-700">
               {i}
             </span>
           </label>
@@ -91,7 +91,7 @@ const interesses = [...SOLUTION_GROUPS, 'Ainda não sei / quero um diagnóstico'
       required
       minlength="10"
       aria-describedby="mensagem-ajuda mensagem-erro"></textarea>
-    <p id="mensagem-ajuda" class="mt-2 text-sm text-slate-600">Conte um pouco sobre o seu negócio, objetivos e prazos.</p>
+    <p id="mensagem-ajuda" class="mt-2 text-sm text-stone-600">Conte um pouco sobre o seu negócio, objetivos e prazos.</p>
     <p id="mensagem-erro" class="form-error hidden" data-error-for="mensagem">Escreva uma mensagem com pelo menos 10 caracteres.</p>
   </div>
 
@@ -103,10 +103,10 @@ const interesses = [...SOLUTION_GROUPS, 'Ainda não sei / quero um diagnóstico'
         type="checkbox"
         value="sim"
         required
-        class="mt-1 h-5 w-5 shrink-0 cursor-pointer rounded border-slate-400 accent-petrol-700"
+        class="mt-1 h-5 w-5 shrink-0 cursor-pointer rounded border-stone-400 accent-azul-700"
         aria-describedby="consentimento-erro"
       />
-      <span class="text-sm leading-relaxed text-slate-700">
+      <span class="text-sm leading-relaxed text-stone-700">
         Li e concordo com a <a href="/politica-de-privacidade" class="link">Política de Privacidade</a> e autorizo a Radar do Marketing a
         usar meus dados para responder a este contato, conforme a LGPD (Lei nº 13.709/2018).
       </span>
@@ -118,7 +118,7 @@ const interesses = [...SOLUTION_GROUPS, 'Ainda não sei / quero um diagnóstico'
     <button type="submit" class="btn btn-primary">
       Enviar mensagem <Icon name="arrow" size={18} />
     </button>
-    <p class="text-sm text-slate-600">Campos com <span class="text-brand-600">*</span> são obrigatórios.</p>
+    <p class="text-sm text-stone-600">Campos com <span class="text-brand-600">*</span> são obrigatórios.</p>
   </div>
 
   <p class="sr-only" role="status" aria-live="polite" data-form-status></p>

@@ -44,9 +44,12 @@ faq:
 related:
 - landing-pages
 - gestao-de-seo
-- logomarca
+- criacao-de-logomarca-e-identidade-visual-completa
+image: ../../assets/solucoes/criacao-de-sites-e-ecommerces.png
 ---
 
-Seu site é a sede digital da sua empresa: é ali que o cliente confirma se pode confiar em você. Um site lento, desatualizado ou difícil de usar no celular afasta oportunidades todos os dias.
+Criamos lojas virtuais e e-commerces modernos 100% customizados ou colocamos sua empresa na internet com modelos já prontos para seu negócio decolar. O mundo digital não é mais uma questão de opção e sim uma obrigação para diversificar seu negócio e um dos principais canais de vendas hoje.
 
-Na Radar do Marketing, design, programação e SEO trabalham juntos desde o início do projeto. O resultado são sites e lojas virtuais bonitos, rápidos e preparados para crescer.
+Construa um site atraente e gere uma imagem de credibilidade e altamente profissional: desenvolvemos sites modernos, adaptados para celular, leves e super fáceis de navegar.
+
+A Radar do Marketing implementa as melhores práticas de usabilidade (UX), design, experiência do usuário, e cuida de toda a estrutura necessária de segurança e tecnologia, para que o seu site institucional ou sua loja virtual (e-commerce) seja um grande sucesso de vendas.

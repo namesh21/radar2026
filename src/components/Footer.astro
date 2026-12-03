@@ -2,56 +2,88 @@
 import { getCollection } from 'astro:content';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { CONTACT, NAV, SITE, whatsappLink } from '../data/site';
+import { CONTACT, NAV, SITE, SOCIAL, whatsappLink } from '../data/site';
 
 const solucoes = (await getCollection('solucoes')).sort((a, b) => a.data.order - b.data.order);
-const destaque = ['gestao-de-seo', 'criacao-de-sites-e-ecommerces', 'landing-pages', 'anuncios-google', 'logomarca', 'videos-institucionais-e-comerciais'];
+const destaque = [
+  'gestao-de-seo',
+  'criacao-de-sites-e-ecommerces',
+  'campanhas-e-anuncios-no-google',
+  'gestao-de-redes-sociais',
+  'criacao-de-logomarca-e-identidade-visual-completa',
+  'videos-institucionais-e-comerciais',
+];
 const footerSolucoes = destaque.map((id) => solucoes.find((s) => s.id === id)).filter((s) => s !== undefined);
-
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative overflow-hidden bg-ink text-slate-300" aria-labelledby="rodape-titulo">
+<!-- Rodapé no azul da marca (#005A7E + branco = 7.4:1, AAA) -->
+<footer class="bg-radar-footer relative overflow-hidden bg-azul-800 text-azul-50" aria-labelledby="rodape-titulo">
   <h2 id="rodape-titulo" class="sr-only">Rodapé</h2>
-  <div class="bg-grid-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+  <div class="h-1.5 bg-brand-500" aria-hidden="true"></div>
 
   <div class="container-page relative grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
     <!-- Coluna 1: marca -->
     <div class="lg:col-span-4">
-      <a href="/" class="inline-block rounded-lg" aria-label="Radar do Marketing — página inicial">
-        <Logo variant="light" />
+      <a href="/" class="inline-block rounded-md" aria-label="Radar do Marketing — página inicial">
+        <Logo variant="light" class="w-[170px]" eager={false} />
       </a>
-      <p class="mt-5 max-w-xs text-[0.95rem] leading-relaxed text-slate-400">
-        Agência de comunicação e marketing digital colaborativa e multidisciplinar. Desde {SITE.foundingYear} em São Paulo.
+      <p class="mt-6 max-w-xs leading-relaxed text-azul-50">
+        Agência de comunicação e marketing digital colaborativa e multidisciplinar, desde {SITE.foundingYear} em São Paulo.
       </p>
-      <p class="mt-5 font-display text-base font-semibold text-white">{SITE.tagline}</p>
+      <p class="mt-5 max-w-xs font-display text-lg leading-snug font-extrabold text-white uppercase">{SITE.tagline}</p>
+      <ul class="mt-7 flex gap-3" aria-label="Redes sociais">
+        {
+          SOCIAL.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-azul-800"
+              >
+                <Icon name={s.icon} size={20} />
+                <span class="sr-only">{s.name} da Radar do Marketing</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
-    <!-- Coluna 2: navegação -->
+    <!-- Coluna 2: institucional -->
     <nav aria-label="Institucional" class="lg:col-span-2">
-      <h3 class="font-display text-sm font-bold tracking-wider text-white uppercase">Institucional</h3>
-      <ul class="mt-5 space-y-3 text-[0.95rem]">
-        <li><a href="/" class="transition-colors hover:text-brand-300">Início</a></li>
-        {NAV.map((i) => <li><a href={i.href} class="transition-colors hover:text-brand-300">{i.label}</a></li>)}
+      <h3 class="font-display text-sm font-extrabold tracking-[0.12em] text-white uppercase">Institucional</h3>
+      <ul class="mt-5 space-y-3">
+        <li><a href="/" class="text-azul-50 transition-colors hover:text-white hover:underline">Início</a></li>
+        {
+          NAV.map((i) => (
+            <li>
+              <a href={i.href} class="text-azul-50 transition-colors hover:text-white hover:underline">
+                {i.label}
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </nav>
 
     <!-- Coluna 3: soluções -->
     <nav aria-label="Soluções em destaque" class="lg:col-span-3">
-      <h3 class="font-display text-sm font-bold tracking-wider text-white uppercase">Soluções</h3>
-      <ul class="mt-5 space-y-3 text-[0.95rem]">
+      <h3 class="font-display text-sm font-extrabold tracking-[0.12em] text-white uppercase">Soluções</h3>
+      <ul class="mt-5 space-y-3">
         {
           footerSolucoes.map((s) => (
             <li>
-              <a href={`/${s.id}`} class="transition-colors hover:text-brand-300">
+              <a href={`/${s.id}`} class="text-azul-50 transition-colors hover:text-white hover:underline">
                 {s.data.title}
               </a>
             </li>
           ))
         }
         <li>
-          <a href="/solucoes" class="inline-flex items-center gap-1.5 font-semibold text-brand-300 hover:text-white">
-            Ver todas as 18 soluções <Icon name="arrow" size={16} />
+          <a href="/solucoes" class="inline-flex items-center gap-1.5 font-semibold text-white underline decoration-brand-500 decoration-2 underline-offset-4">
+            Ver todas as {solucoes.length} soluções <Icon name="arrow" size={16} />
           </a>
         </li>
       </ul>
@@ -59,36 +91,42 @@ const year = new Date().getFullYear();
 
     <!-- Coluna 4: contato -->
     <div class="lg:col-span-3">
-      <h3 class="font-display text-sm font-bold tracking-wider text-white uppercase">Contato</h3>
-      <address class="mt-5 space-y-4 text-[0.95rem] not-italic">
-        <a href={CONTACT.mapsUrl} target="_blank" rel="noopener" class="flex gap-3 transition-colors hover:text-brand-300">
-          <Icon name="pin" size={20} class="mt-0.5 shrink-0 text-brand-300" />
+      <h3 class="font-display text-sm font-extrabold tracking-[0.12em] text-white uppercase">São Paulo</h3>
+      <address class="mt-5 space-y-4 not-italic">
+        <a href={CONTACT.mapsUrl} target="_blank" rel="noopener" class="flex gap-3 text-azul-50 transition-colors hover:text-white">
+          <Icon name="pin" size={20} class="mt-0.5 shrink-0 text-white" />
           <span>
             {CONTACT.address.street}<br />
             {CONTACT.address.neighborhood} – {CONTACT.address.city}/{CONTACT.address.region}<br />
             CEP {CONTACT.address.postalCode}
           </span>
         </a>
-        <a href={`tel:${CONTACT.phoneE164}`} class="flex items-center gap-3 transition-colors hover:text-brand-300">
-          <Icon name="phone" size={20} class="shrink-0 text-brand-300" />
+        <a href={`tel:${CONTACT.phoneE164}`} class="flex items-center gap-3 text-azul-50 transition-colors hover:text-white">
+          <Icon name="phone" size={20} class="shrink-0 text-white" />
           {CONTACT.phoneDisplay}
         </a>
-        <a href={whatsappLink()} target="_blank" rel="noopener" class="flex items-center gap-3 transition-colors hover:text-brand-300">
-          <Icon name="whatsapp" size={20} class="shrink-0 text-brand-300" />
+        <a href={whatsappLink()} target="_blank" rel="noopener" class="flex items-center gap-3 text-azul-50 transition-colors hover:text-white">
+          <Icon name="whatsapp" size={20} class="shrink-0 text-white" />
           Conversar no WhatsApp
         </a>
       </address>
     </div>
   </div>
 
-  <div class="relative border-t border-white/10">
-    <div class="container-page flex flex-col gap-4 py-6 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+  <div class="relative border-t border-white/20">
+    <div class="container-page flex flex-col gap-4 py-6 text-sm text-azul-50 sm:flex-row sm:items-center sm:justify-between">
       <p>© {year} {SITE.name}. Todos os direitos reservados.</p>
       <ul class="flex flex-wrap gap-x-6 gap-y-2">
-        <li><a href="/politica-de-privacidade" class="transition-colors hover:text-white">Política de Privacidade</a></li>
-        <li><a href="/termos-de-uso" class="transition-colors hover:text-white">Termos de Uso</a></li>
-        <li><a href="/sitemap-index.xml" class="transition-colors hover:text-white">Mapa do site</a></li>
+        <li><a href="/politica-de-privacidade" class="transition-colors hover:text-white hover:underline">Política de Privacidade</a></li>
+        <li><a href="/termos-de-uso" class="transition-colors hover:text-white hover:underline">Termos de Uso</a></li>
+        <li><a href="/sitemap-index.xml" class="transition-colors hover:text-white hover:underline">Mapa do site</a></li>
       </ul>
     </div>
   </div>
 </footer>
+
+<style>
+  .bg-radar-footer {
+    background-image: repeating-radial-gradient(circle at 100% 0%, transparent 0 54px, rgb(255 255 255 / 0.05) 54px 56px);
+  }
+</style>

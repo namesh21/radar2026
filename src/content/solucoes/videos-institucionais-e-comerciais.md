@@ -40,11 +40,14 @@ faq:
 - question: A trilha sonora é original?
   answer: Podemos compor trilhas originais com nossa equipe, evitando problemas de direitos autorais e reforçando a identidade da marca.
 related:
-- trilhas-sonoras
+- trilha-sonora
 - podcasts
 - eventos-corporativos
+image: ../../assets/solucoes/videos-institucionais-e-comerciais.png
 ---
 
-O vídeo é um dos formatos mais eficientes para transmitir emoção, explicar produtos e aproximar pessoas de uma causa. Mas um bom vídeo começa muito antes da câmera ligar: começa no roteiro.
+Não há nada mais didático, encantador e que gere interesse do seu público como um vídeo curto, objetivo, e que conte a história de maneira envolvente e instigante.
 
-Nossa equipe de audiovisual conduz todo o processo, com trilha sonora e motion feitos sob medida para cada projeto.
+Construir a narrativa de vídeos, com histórias e roteiros personalizados, é um trabalho de know how comprovado da Radar do Marketing.
+
+Da vinheta mais simples ao vídeo mais sofisticado, com roteiro, captação e edição, passando por técnicas cativantes do motion graphics, nós entregamos um trabalho completo de storytelling para marcas, produtos e serviços através de vídeos institucionais, vídeos de produtos e vídeos para as suas redes sociais.

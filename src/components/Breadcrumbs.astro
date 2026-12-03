@@ -4,9 +4,8 @@ import type { Crumb } from '../utils/schema';
 
 interface Props {
   items: Crumb[];
-  variant?: 'dark' | 'light';
 }
-const { items, variant = 'dark' } = Astro.props;
+const { items } = Astro.props;
 ---
 
 <nav aria-label="Você está em" class="text-sm">
@@ -14,16 +13,13 @@ const { items, variant = 'dark' } = Astro.props;
     {
       items.map((c, i) => (
         <li class="flex items-center gap-2">
-          {i > 0 && <Icon name="arrow" size={14} class={variant === 'dark' ? 'text-slate-400' : 'text-slate-500'} />}
+          {i > 0 && <Icon name="arrow" size={14} class="text-stone-400" />}
           {i === items.length - 1 ? (
-            <span aria-current="page" class={variant === 'dark' ? 'font-medium text-slate-200' : 'font-medium text-ink'}>
+            <span aria-current="page" class="line-clamp-1 font-medium text-ink">
               {c.name}
             </span>
           ) : (
-            <a
-              href={c.href}
-              class={variant === 'dark' ? 'text-slate-400 transition-colors hover:text-brand-300' : 'text-slate-600 transition-colors hover:text-petrol-700'}
-            >
+            <a href={c.href} class="text-stone-600 transition-colors hover:text-azul-700 hover:underline">
               {c.name}
             </a>
           )}

@@ -4,7 +4,7 @@ seoTitle: "Case: Site de Advocacia Premium"
 description: "Case de criação de site para serviço de advocacia com público premium: design sóbrio, conteúdo claro, SEO técnico e navegação pensada para gerar confiança."
 category: Sites / E-commerces
 cover: ../../assets/portfolio/website-advocacia-publico-premium.jpg
-coverAlt: Composição gráfica escura com blocos geométricos representando o layout de um site de advocacia
+coverAlt: "Site da Costa Soares Family Office com menu em fundo preto e banner “Nossa missão é te entender”"
 order: 2
 featured: true
 services:

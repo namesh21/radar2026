@@ -26,22 +26,23 @@ const photoFor = (slug: string) => {
     TEAM.map((m) => (
       <li>
         <figure class="group">
-          <div class="overflow-hidden rounded-[var(--radius-card)] bg-slate-200 ring-1 ring-line">
+          <div class="relative overflow-hidden rounded-[var(--radius-card)] bg-stone-200 ring-1 ring-line">
             <Image
               src={photoFor(m.photo)}
               alt={`Retrato de ${m.name}, ${m.role} da Radar do Marketing`}
-              width={480}
-              height={600}
-              widths={[320, 480, 640]}
+              width={304}
+              height={380}
+              fit="cover"
+              position="top"
               sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
               loading="lazy"
               decoding="async"
-              class="aspect-[4/5] h-auto w-full object-cover grayscale-[15%] transition-all duration-500 group-hover:scale-[1.02] group-hover:grayscale-0"
+              class="aspect-[4/5] h-auto w-full object-cover grayscale transition-transform duration-500 group-hover:scale-[1.03]"
             />
           </div>
           <figcaption class="mt-4">
-            <Heading class="text-lg font-bold">{m.name}</Heading>
-            <p class="mt-1 text-[0.95rem] text-slate-600">{m.role}</p>
+            <Heading class="text-lg font-extrabold uppercase tracking-wide">{m.name}</Heading>
+            <p class="mt-1 text-[0.95rem] font-medium text-brand-600">{m.role}</p>
           </figcaption>
         </figure>
       </li>

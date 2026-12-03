@@ -42,8 +42,9 @@ related:
 - videos-institucionais-e-comerciais
 - apresentacoes-institucionais
 - landing-pages
+image: ../../assets/solucoes/eventos-corporativos.png
 ---
 
-Um evento corporativo é uma oportunidade única de fortalecer relacionamentos e posicionar a marca. Para isso, a comunicação precisa ser consistente antes, durante e depois.
+Desde o conceito de como será o cerimonial, passando pelo convite, comunicações e coordenação de todos os fornecedores e todas as etapas do pré e pós evento, cuidamos de todos os detalhes para fazer a diferença no resultado do seu evento empresarial.
 
-Unimos design, conteúdo, mídia e audiovisual para que o seu evento seja lembrado — e gere conteúdo para muito tempo depois.
+A Radar do Marketing cuida de absolutamente tudo para que, durante seu evento, você foque no seu maior ativo: seu negócio e o relacionamento com seus clientes.

@@ -4,12 +4,12 @@ seoTitle: "Case: Planejamento de Branding"
 description: Case de branding da Radar do Marketing — diagnóstico, posicionamento e plano de ação de marketing para orientar a comunicação da marca com metas claras.
 category: Branding
 cover: ../../assets/portfolio/planejamento-estrategico-de-branding.jpg
-coverAlt: Composição gráfica em azul-petróleo com círculos concêntricos representando o planejamento estratégico de marca
+coverAlt: "Site da Quitand'arte com o logotipo colorido e a chamada “Produtos artesanais feitos com amor” em lousa"
 order: 1
 featured: true
 services:
   - estrategia-de-marketing-e-comunicacao
-  - logomarca
+  - criacao-de-logomarca-e-identidade-visual-completa
 challenge: A marca precisava de um direcionamento claro de posicionamento e de um plano de marketing que organizasse prioridades, canais e responsabilidades.
 solution: Conduzimos um planejamento estratégico de branding — do diagnóstico ao posicionamento — e traduzimos as definições em um plano de ação de marketing prático e acompanhável.
 deliverables:
