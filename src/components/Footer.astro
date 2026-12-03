@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { CONTACT, NAV, SITE, whatsappLink } from '../data/site';
+
+const solucoes = (await getCollection('solucoes')).sort((a, b) => a.data.order - b.data.order);
+const destaque = ['gestao-de-seo', 'criacao-de-sites-e-ecommerces', 'landing-pages', 'anuncios-google', 'logomarca', 'videos-institucionais-e-comerciais'];
+const footerSolucoes = destaque.map((id) => solucoes.find((s) => s.id === id)).filter((s) => s !== undefined);
+
+const year = new Date().getFullYear();
+---
+
+<footer class="relative overflow-hidden bg-ink text-slate-300" aria-labelledby="rodape-titulo">
+  <h2 id="rodape-titulo" class="sr-only">Rodapé</h2>
+  <div class="bg-grid-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+
+  <div class="container-page relative grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
+    <!-- Coluna 1: marca -->
+    <div class="lg:col-span-4">
+      <a href="/" class="inline-block rounded-lg" aria-label="Radar do Marketing — página inicial">
+        <Logo variant="light" />
+      </a>
+      <p class="mt-5 max-w-xs text-[0.95rem] leading-relaxed text-slate-400">
+        Agência de comunicação e marketing digital colaborativa e multidisciplinar. Desde {SITE.foundingYear} em São Paulo.
+      </p>
+      <p class="mt-5 font-display text-base font-semibold text-white">{SITE.tagline}</p>
+    </div>
+
+    <!-- Coluna 2: navegação -->
+    <nav aria-label="Institucional" class="lg:col-span-2">
+      <h3 class="font-display text-sm font-bold tracking-wider text-white uppercase">Institucional</h3>
+      <ul class="mt-5 space-y-3 text-[0.95rem]">
+        <li><a href="/" class="transition-colors hover:text-brand-300">Início</a></li>
+        {NAV.map((i) => <li><a href={i.href} class="transition-colors hover:text-brand-300">{i.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <!-- Coluna 3: soluções -->
+    <nav aria-label="Soluções em destaque" class="lg:col-span-3">
+      <h3 class="font-display text-sm font-bold tracking-wider text-white uppercase">Soluções</h3>
+      <ul class="mt-5 space-y-3 text-[0.95rem]">
+        {
+          footerSolucoes.map((s) => (
+            <li>
+              <a href={`/${s.id}`} class="transition-colors hover:text-brand-300">
+                {s.data.title}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="/solucoes" class="inline-flex items-center gap-1.5 font-semibold text-brand-300 hover:text-white">
+            Ver todas as 18 soluções <Icon name="arrow" size={16} />
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Coluna 4: contato -->
+    <div class="lg:col-span-3">
+      <h3 class="font-display text-sm font-bold tracking-wider text-white uppercase">Contato</h3>
+      <address class="mt-5 space-y-4 text-[0.95rem] not-italic">
+        <a href={CONTACT.mapsUrl} target="_blank" rel="noopener" class="flex gap-3 transition-colors hover:text-brand-300">
+          <Icon name="pin" size={20} class="mt-0.5 shrink-0 text-brand-300" />
+          <span>
+            {CONTACT.address.street}<br />
+            {CONTACT.address.neighborhood} – {CONTACT.address.city}/{CONTACT.address.region}<br />
+            CEP {CONTACT.address.postalCode}
+          </span>
+        </a>
+        <a href={`tel:${CONTACT.phoneE164}`} class="flex items-center gap-3 transition-colors hover:text-brand-300">
+          <Icon name="phone" size={20} class="shrink-0 text-brand-300" />
+          {CONTACT.phoneDisplay}
+        </a>
+        <a href={whatsappLink()} target="_blank" rel="noopener" class="flex items-center gap-3 transition-colors hover:text-brand-300">
+          <Icon name="whatsapp" size={20} class="shrink-0 text-brand-300" />
+          Conversar no WhatsApp
+        </a>
+      </address>
+    </div>
+  </div>
+
+  <div class="relative border-t border-white/10">
+    <div class="container-page flex flex-col gap-4 py-6 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {SITE.name}. Todos os direitos reservados.</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        <li><a href="/politica-de-privacidade" class="transition-colors hover:text-white">Política de Privacidade</a></li>
+        <li><a href="/termos-de-uso" class="transition-colors hover:text-white">Termos de Uso</a></li>
+        <li><a href="/sitemap-index.xml" class="transition-colors hover:text-white">Mapa do site</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

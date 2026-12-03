@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SolutionCard from '../../components/SolutionCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import { SOLUTION_GROUPS } from '../../data/site';
+import { absoluteUrl, breadcrumbSchema, type Crumb } from '../../utils/schema';
+
+const solucoes = (await getCollection('solucoes')).sort((a, b) => a.data.order - b.data.order);
+const grupos = SOLUTION_GROUPS.map((g) => ({
+  nome: g,
+  id: g
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-'),
+  itens: solucoes.filter((s) => s.data.group === g),
+})).filter((g) => g.itens.length);
+
+const crumbs: Crumb[] = [
+  { name: 'Início', href: '/' },
+  { name: 'Soluções', href: '/solucoes' },
+];
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Soluções da Radar do Marketing',
+  itemListElement: solucoes.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.data.title, url: absoluteUrl(`/${s.id}`) })),
+};
+---
+
+<BaseLayout
+  title="Soluções em Marketing Digital"
+  description="Conheça as 18 soluções da Radar do Marketing: anúncios, SEO, sites, e-commerce, branding, redes sociais, vídeos e mais, integrados em uma só agência."
+  schema={[breadcrumbSchema(crumbs), itemList]}
+>
+  <PageHero
+    crumbs={crumbs}
+    eyebrow="Soluções"
+    title="Soluções de marketing e comunicação integradas"
+    lead={`${solucoes.length} serviços que se conectam para construir marca, gerar demanda e vender mais — com um único time cuidando de tudo.`}
+  >
+    <nav aria-label="Grupos de soluções" class="mt-10">
+      <ul class="flex flex-wrap gap-2">
+        {
+          grupos.map((g) => (
+            <li>
+              <a
+                href={`#${g.id}`}
+                class="inline-flex rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-white hover:bg-white/10 hover:text-white"
+              >
+                {g.nome}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </PageHero>
+
+  {
+    grupos.map((g, i) => (
+      <section class:list={['py-16 sm:py-20', i % 2 === 1 && 'bg-surface']} aria-labelledby={g.id}>
+        <div class="container-page">
+          <div class="flex items-baseline justify-between gap-6 border-b border-line pb-6">
+            <h2 id={g.id} class="text-2xl font-extrabold sm:text-3xl">
+              {g.nome}
+            </h2>
+            <span class="text-sm font-medium text-slate-600">
+              {g.itens.length} {g.itens.length === 1 ? 'solução' : 'soluções'}
+            </span>
+          </div>
+          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {g.itens.map((s) => (
+              <SolutionCard item={s} />
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <CTASection title="Não sabe por onde começar?" text="Fazemos um diagnóstico inicial e indicamos a combinação de soluções ideal para o momento do seu negócio." />
+</BaseLayout>

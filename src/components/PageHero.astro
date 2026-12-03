@@ -1,0 +1,31 @@
+---
+/** Hero padrão das páginas internas: um único <h1> visível no topo. */
+import Breadcrumbs from './Breadcrumbs.astro';
+import type { Crumb } from '../utils/schema';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  crumbs?: Crumb[];
+}
+const { eyebrow, title, lead, crumbs } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-ink text-white">
+  <div class="bg-grid-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div
+    class="pointer-events-none absolute -top-40 -right-40 h-[32rem] w-[32rem] rounded-full bg-petrol-500/25 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="container-page relative pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pb-24">
+    {crumbs && <Breadcrumbs items={crumbs} />}
+    <div class="mt-10 max-w-3xl">
+      {eyebrow && <p class="eyebrow eyebrow-light">{eyebrow}</p>}
+      <h1 class="mt-4 text-4xl leading-[1.08] font-extrabold text-white sm:text-5xl lg:text-[3.5rem]">{title}</h1>
+      {lead && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">{lead}</p>}
+      <slot />
+    </div>
+  </div>
+</section>

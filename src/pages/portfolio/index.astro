@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PortfolioCard from '../../components/PortfolioCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import { PORTFOLIO_CATEGORIES } from '../../content.config';
+import { breadcrumbSchema, type Crumb } from '../../utils/schema';
+
+const projetos = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+const categorias = PORTFOLIO_CATEGORIES.filter((c) => projetos.some((p) => p.data.category === c));
+
+const crumbs: Crumb[] = [
+  { name: 'Início', href: '/' },
+  { name: 'Portfólio', href: '/portfolio' },
+];
+---
+
+<BaseLayout
+  title="Portfólio e Estudos de Caso"
+  description="Veja o portfólio da Radar do Marketing: estudos de caso em branding, criação de sites e e-commerces, gestão de SEO e produção de vídeos institucionais."
+  schema={breadcrumbSchema(crumbs)}
+>
+  <PageHero
+    crumbs={crumbs}
+    eyebrow="Portfólio"
+    title="Portfólio: projetos e estudos de caso"
+    lead="Branding, sites, SEO e vídeo. Conheça o desafio, a solução e as entregas de cada projeto desenvolvido pela nossa equipe."
+  />
+
+  <section class="section" aria-labelledby="projetos-titulo">
+    <div class="container-page">
+      <h2 id="projetos-titulo" class="sr-only">Projetos</h2>
+
+      <!-- Filtro: ilha mínima. Sem JS, todos os projetos continuam visíveis. -->
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar projetos por categoria" data-filter hidden>
+        <button type="button" class="filter-btn" aria-pressed="true" data-value="todos">Todos <span class="opacity-70">({projetos.length})</span></button>
+        {
+          categorias.map((c) => (
+            <button type="button" class="filter-btn" aria-pressed="false" data-value={c}>
+              {c} <span class="opacity-70">({projetos.filter((p) => p.data.category === c).length})</span>
+            </button>
+          ))
+        }
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
+
+      <ul class="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3" role="list" data-grid>
+        {
+          projetos.map((p, i) => (
+            <li data-category={p.data.category}>
+              <PortfolioCard item={p} eager={i < 3} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CTASection title="Seu projeto pode ser o próximo case" text="Conte o que você precisa e montamos uma proposta sob medida para o seu negócio." />
+</BaseLayout>
+
+<style>
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-slate-300);
+    background: #fff;
+    color: var(--color-slate-700);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s var(--ease-out-soft);
+  }
+  .filter-btn:hover {
+    border-color: var(--color-petrol-700);
+    color: var(--color-petrol-700);
+  }
+  .filter-btn[aria-pressed='true'] {
+    background: var(--color-petrol-700);
+    border-color: var(--color-petrol-700);
+    color: #fff;
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-filter]');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-grid] > li'));
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  if (bar && items.length) {
+    bar.hidden = false; // progressive enhancement
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>('button'));
+    const apply = (value: string) => {
+      let visible = 0;
+      items.forEach((li) => {
+        const show = value === 'todos' || li.dataset.category === value;
+        li.hidden = !show;
+        if (show) visible++;
+      });
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+      if (status) status.textContent = `${visible} projeto(s) exibido(s).`;
+      const url = new URL(location.href);
+      value === 'todos' ? url.searchParams.delete('categoria') : url.searchParams.set('categoria', value);
+      history.replaceState(null, '', url);
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.value ?? 'todos')));
+    const initial = new URL(location.href).searchParams.get('categoria');
+    if (initial && buttons.some((b) => b.dataset.value === initial)) apply(initial);
+  }
+</script>

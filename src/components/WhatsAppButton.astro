@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { CONTACT, whatsappLink } from '../data/site';
+---
+
+<!--
+  Botão flutuante: bottom-6 right-6 (+ safe-area em iOS), z-30 (abaixo do drawer z-40/dialog).
+  Fica dentro do viewport com margem, nunca sobre a barra de rolagem.
+-->
+<a
+  href={whatsappLink()}
+  target="_blank"
+  rel="noopener"
+  class="group fixed right-6 bottom-6 z-30 inline-flex h-14 items-center gap-2 rounded-full bg-[#0B7A3E] pr-4 pl-4 text-white shadow-[0_12px_30px_-8px_rgb(11_122_62/0.55)] ring-4 ring-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#095F30] sm:pr-5"
+  style="margin-bottom: env(safe-area-inset-bottom); margin-right: env(safe-area-inset-right);"
+  aria-label={`Conversar no WhatsApp: ${CONTACT.phoneDisplay}`}
+>
+  <Icon name="whatsapp" size={26} />
+  <span class="hidden font-display text-sm font-semibold sm:inline">WhatsApp</span>
+</a>

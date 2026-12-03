@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { CONTACT, SITE, fullAddress, whatsappLink } from '../data/site';
+import { breadcrumbSchema, type Crumb } from '../utils/schema';
+
+const crumbs: Crumb[] = [
+  { name: 'Início', href: '/' },
+  { name: 'Política de Privacidade', href: '/politica-de-privacidade' },
+];
+const atualizado = '01 de dezembro de 2026';
+---
+
+<BaseLayout
+  title="Política de Privacidade"
+  description="Saiba como a Radar do Marketing coleta, usa, armazena e protege seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (LGPD)."
+  schema={breadcrumbSchema(crumbs)}
+>
+  <PageHero crumbs={crumbs} eyebrow="LGPD" title="Política de Privacidade" lead={`Última atualização: ${atualizado}.`} />
+
+  <section class="section">
+    <div class="container-page">
+      <div class="prose-radar mx-auto">
+        <p>
+          Esta Política de Privacidade explica como a <strong>{SITE.name}</strong> trata os dados pessoais de quem visita este site ou entra em contato
+          conosco, em conformidade com a Lei nº 13.709/2018 — Lei Geral de Proteção de Dados Pessoais (LGPD).
+        </p>
+
+        <h2>1. Dados que coletamos</h2>
+        <ul>
+          <li><strong>Dados fornecidos por você</strong>: nome, empresa, e-mail, telefone e a mensagem enviada pelo formulário de contato ou pelo WhatsApp.</li>
+          <li><strong>Dados de navegação</strong>: informações técnicas como endereço IP, tipo de navegador, páginas acessadas e tempo de visita, coletadas por cookies e ferramentas de análise, quando autorizadas.</li>
+        </ul>
+
+        <h2>2. Para que usamos os dados</h2>
+        <ul>
+          <li>Responder às suas solicitações e enviar propostas comerciais.</li>
+          <li>Melhorar o conteúdo, a navegação e o desempenho do site.</li>
+          <li>Cumprir obrigações legais e regulatórias.</li>
+        </ul>
+        <p>Não vendemos nem alugamos seus dados pessoais.</p>
+
+        <h2>3. Bases legais</h2>
+        <p>
+          Tratamos dados com base no <strong>consentimento</strong> (art. 7º, I), na <strong>execução de procedimentos preliminares a contrato</strong>
+          (art. 7º, V) e no <strong>legítimo interesse</strong> (art. 7º, IX), sempre respeitando seus direitos e liberdades fundamentais.
+        </p>
+
+        <h2>4. Compartilhamento</h2>
+        <p>
+          Os dados podem ser compartilhados com fornecedores que nos ajudam a operar o site e o atendimento — como hospedagem, envio de formulários e
+          ferramentas de análise —, que estão sujeitos a obrigações de confidencialidade e segurança.
+        </p>
+
+        <h2>5. Armazenamento e segurança</h2>
+        <p>
+          Mantemos os dados apenas pelo tempo necessário para cumprir as finalidades descritas ou exigências legais, adotando medidas técnicas e
+          administrativas para protegê-los contra acessos não autorizados.
+        </p>
+
+        <h2>6. Cookies</h2>
+        <p>
+          Cookies são pequenos arquivos armazenados no seu navegador. Você pode gerenciá-los ou desativá-los nas configurações do navegador, ciente de que
+          algumas funcionalidades podem ser afetadas.
+        </p>
+
+        <h2>7. Seus direitos</h2>
+        <p>Nos termos do art. 18 da LGPD, você pode solicitar a qualquer momento:</p>
+        <ul>
+          <li>confirmação da existência de tratamento e acesso aos dados;</li>
+          <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+          <li>anonimização, bloqueio ou eliminação de dados desnecessários;</li>
+          <li>portabilidade dos dados;</li>
+          <li>informação sobre compartilhamentos;</li>
+          <li>revogação do consentimento.</li>
+        </ul>
+
+        <h2>8. Contato</h2>
+        <p>
+          Para exercer seus direitos ou tirar dúvidas sobre esta política, fale conosco pelo telefone/WhatsApp
+          <a href={whatsappLink('Olá! Tenho uma solicitação sobre meus dados pessoais (LGPD).')} target="_blank" rel="noopener">{CONTACT.phoneDisplay}</a>
+          ou por correspondência para: {fullAddress()}.
+        </p>
+
+        <h2>9. Alterações</h2>
+        <p>Esta política pode ser atualizada periodicamente. A data da última revisão está indicada no início desta página.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

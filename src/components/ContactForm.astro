@@ -1,0 +1,157 @@
+---
+/**
+ * Formulário de contato acessível.
+ * - Labels visíveis, foco claro, mensagens de erro associadas via aria-describedby
+ * - Consentimento LGPD obrigatório
+ * - Envio: compatível com Netlify Forms por padrão; defina PUBLIC_FORM_ENDPOINT
+ *   (ex.: Formspree, Getform, endpoint próprio) para outro provedor.
+ * - Validação progressiva: funciona sem JS (validação nativa do HTML5).
+ */
+import Icon from './Icon.astro';
+import { SOLUTION_GROUPS } from '../data/site';
+
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '/obrigado';
+const interesses = [...SOLUTION_GROUPS, 'Ainda não sei / quero um diagnóstico'];
+---
+
+<form
+  name="contato"
+  method="POST"
+  action={endpoint}
+  data-netlify="true"
+  netlify-honeypot="website"
+  class="space-y-6"
+  novalidate
+  data-contact-form
+>
+  <input type="hidden" name="form-name" value="contato" />
+  <p class="hidden" aria-hidden="true">
+    <label>Não preencha este campo: <input name="website" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <label for="nome" class="form-label">Nome completo <span class="text-brand-600" aria-hidden="true">*</span></label>
+      <input id="nome" name="nome" type="text" class="form-input" autocomplete="name" required minlength="3" aria-describedby="nome-erro" />
+      <p id="nome-erro" class="form-error hidden" data-error-for="nome">Informe seu nome completo.</p>
+    </div>
+    <div>
+      <label for="empresa" class="form-label">Empresa</label>
+      <input id="empresa" name="empresa" type="text" class="form-input" autocomplete="organization" />
+    </div>
+  </div>
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <label for="email" class="form-label">E-mail <span class="text-brand-600" aria-hidden="true">*</span></label>
+      <input id="email" name="email" type="email" class="form-input" autocomplete="email" inputmode="email" required aria-describedby="email-erro" />
+      <p id="email-erro" class="form-error hidden" data-error-for="email">Informe um e-mail válido, como nome@empresa.com.br.</p>
+    </div>
+    <div>
+      <label for="telefone" class="form-label">Telefone / WhatsApp <span class="text-brand-600" aria-hidden="true">*</span></label>
+      <input
+        id="telefone"
+        name="telefone"
+        type="tel"
+        class="form-input"
+        autocomplete="tel"
+        inputmode="tel"
+        required
+        pattern="[\d\s()+\-]{10,}"
+        placeholder="(11) 90000-0000"
+        aria-describedby="telefone-erro"
+      />
+      <p id="telefone-erro" class="form-error hidden" data-error-for="telefone">Informe um telefone com DDD.</p>
+    </div>
+  </div>
+
+  <fieldset>
+    <legend class="form-label">Qual frente mais interessa? </legend>
+    <div class="mt-1 flex flex-wrap gap-2">
+      {
+        interesses.map((i, idx) => (
+          <label class="cursor-pointer">
+            <input type="radio" name="interesse" value={i} class="peer sr-only" checked={idx === interesses.length - 1} />
+            <span class="inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition-colors peer-checked:border-petrol-700 peer-checked:bg-petrol-700 peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-petrol-500 hover:border-petrol-700">
+              {i}
+            </span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <div>
+    <label for="mensagem" class="form-label">Como podemos ajudar? <span class="text-brand-600" aria-hidden="true">*</span></label>
+    <textarea
+      id="mensagem"
+      name="mensagem"
+      rows="5"
+      class="form-input resize-y"
+      required
+      minlength="10"
+      aria-describedby="mensagem-ajuda mensagem-erro"></textarea>
+    <p id="mensagem-ajuda" class="mt-2 text-sm text-slate-600">Conte um pouco sobre o seu negócio, objetivos e prazos.</p>
+    <p id="mensagem-erro" class="form-error hidden" data-error-for="mensagem">Escreva uma mensagem com pelo menos 10 caracteres.</p>
+  </div>
+
+  <div>
+    <label class="flex cursor-pointer items-start gap-3">
+      <input
+        id="consentimento"
+        name="consentimento"
+        type="checkbox"
+        value="sim"
+        required
+        class="mt-1 h-5 w-5 shrink-0 cursor-pointer rounded border-slate-400 accent-petrol-700"
+        aria-describedby="consentimento-erro"
+      />
+      <span class="text-sm leading-relaxed text-slate-700">
+        Li e concordo com a <a href="/politica-de-privacidade" class="link">Política de Privacidade</a> e autorizo a Radar do Marketing a
+        usar meus dados para responder a este contato, conforme a LGPD (Lei nº 13.709/2018).
+      </span>
+    </label>
+    <p id="consentimento-erro" class="form-error hidden" data-error-for="consentimento">É necessário aceitar a Política de Privacidade para enviar.</p>
+  </div>
+
+  <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center">
+    <button type="submit" class="btn btn-primary">
+      Enviar mensagem <Icon name="arrow" size={18} />
+    </button>
+    <p class="text-sm text-slate-600">Campos com <span class="text-brand-600">*</span> são obrigatórios.</p>
+  </div>
+
+  <p class="sr-only" role="status" aria-live="polite" data-form-status></p>
+</form>
+
+<script>
+  // Validação progressiva e acessível (ilha mínima, sem framework)
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]'));
+
+    const validate = (el: HTMLInputElement | HTMLTextAreaElement) => {
+      const ok = el.checkValidity();
+      const err = form.querySelector<HTMLElement>(`[data-error-for="${el.name}"]`);
+      el.setAttribute('aria-invalid', String(!ok));
+      err?.classList.toggle('hidden', ok);
+      return ok;
+    };
+
+    fields.forEach((el) => {
+      el.addEventListener('blur', () => el.value && validate(el));
+      el.addEventListener('input', () => el.getAttribute('aria-invalid') === 'true' && validate(el));
+      el.addEventListener('change', () => el.getAttribute('aria-invalid') === 'true' && validate(el));
+    });
+
+    form.addEventListener('submit', (e) => {
+      const invalid = fields.filter((el) => !validate(el));
+      if (invalid.length) {
+        e.preventDefault();
+        invalid[0].focus();
+        if (status) status.textContent = `Há ${invalid.length} campo(s) a corrigir antes de enviar.`;
+      }
+    });
+  }
+</script>

@@ -1,0 +1,20 @@
+# Redirecionamentos 301 (Netlify / Cloudflare Pages)
+# O "!" força o redirect mesmo existindo um arquivo HTML de fallback gerado pelo Astro.
+
+# Grafia antiga do portfólio
+/portifolio            /portfolio            301!
+/portifolio/           /portfolio            301!
+/portifolio/*          /portfolio/:splat     301!
+
+# Normalização de URLs institucionais antigas
+/quem-somos            /sobre                301!
+/solucoes-radar        /solucoes             301!
+/fale-conosco          /contato              301!
+/noticias              /blog                 301!
+
+# Barra final -> URL limpa
+/sobre/                /sobre                301!
+/solucoes/             /solucoes             301!
+/portfolio/            /portfolio            301!
+/blog/                 /blog                 301!
+/contato/              /contato              301!

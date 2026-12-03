@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { CONTACT, SITE } from '../data/site';
+import { breadcrumbSchema, type Crumb } from '../utils/schema';
+
+const crumbs: Crumb[] = [
+  { name: 'Início', href: '/' },
+  { name: 'Termos de Uso', href: '/termos-de-uso' },
+];
+const atualizado = '01 de dezembro de 2026';
+---
+
+<BaseLayout
+  title="Termos de Uso"
+  description="Leia os Termos de Uso do site da Radar do Marketing: condições de acesso, propriedade intelectual, responsabilidades e legislação aplicável ao conteúdo."
+  schema={breadcrumbSchema(crumbs)}
+>
+  <PageHero crumbs={crumbs} eyebrow="Institucional" title="Termos de Uso" lead={`Última atualização: ${atualizado}.`} />
+
+  <section class="section">
+    <div class="container-page">
+      <div class="prose-radar mx-auto">
+        <p>Ao acessar e utilizar o site da <strong>{SITE.name}</strong> ({SITE.url}), você concorda com os termos e condições a seguir.</p>
+
+        <h2>1. Uso do site</h2>
+        <p>
+          O conteúdo deste site tem caráter informativo sobre a agência e seus serviços. Você se compromete a utilizá-lo de forma lícita, sem prejudicar
+          seu funcionamento ou os direitos de terceiros.
+        </p>
+
+        <h2>2. Propriedade intelectual</h2>
+        <p>
+          Textos, marcas, logotipos, imagens, vídeos e demais materiais publicados pertencem à {SITE.name} ou a seus clientes e parceiros, e são protegidos
+          pela legislação de direitos autorais e de propriedade industrial. É proibida a reprodução sem autorização prévia e por escrito.
+        </p>
+
+        <h2>3. Portfólio</h2>
+        <p>
+          Os projetos exibidos no portfólio são apresentados com finalidade de demonstração da capacidade técnica da agência. Marcas e materiais de
+          terceiros pertencem aos respectivos titulares.
+        </p>
+
+        <h2>4. Links externos</h2>
+        <p>
+          O site pode conter links para sites de terceiros. Não nos responsabilizamos pelo conteúdo, pelas políticas ou pelas práticas desses sites.
+        </p>
+
+        <h2>5. Limitação de responsabilidade</h2>
+        <p>
+          Empregamos esforços para manter as informações corretas e atualizadas, mas não garantimos que o site esteja livre de erros ou interrupções.
+          Propostas comerciais, prazos e valores são definidos exclusivamente em documento específico.
+        </p>
+
+        <h2>6. Privacidade</h2>
+        <p>O tratamento de dados pessoais é regido pela nossa <a href="/politica-de-privacidade">Política de Privacidade</a>.</p>
+
+        <h2>7. Legislação e foro</h2>
+        <p>Estes termos são regidos pelas leis brasileiras. Fica eleito o foro da Comarca de São Paulo/SP para dirimir eventuais controvérsias.</p>
+
+        <h2>8. Contato</h2>
+        <p>Dúvidas sobre estes termos podem ser enviadas pelo telefone/WhatsApp {CONTACT.phoneDisplay} ou pela página de <a href="/contato">contato</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

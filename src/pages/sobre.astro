@@ -1,0 +1,163 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import TeamGrid from '../components/TeamGrid.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { PILLARS, SITE, TEAM } from '../data/site';
+import { breadcrumbSchema, type Crumb } from '../utils/schema';
+import sobreImg from '../assets/sobre-equipe.jpg';
+
+const crumbs: Crumb[] = [
+  { name: 'Início', href: '/' },
+  { name: 'Sobre', href: '/sobre' },
+];
+
+const metodo = [
+  { title: 'Escuta', text: 'Começamos entendendo o negócio, o público e os objetivos — antes de qualquer peça ou campanha.' },
+  { title: 'Estratégia', text: 'Transformamos o diagnóstico em um plano com prioridades, canais e metas mensuráveis.' },
+  { title: 'Criação integrada', text: 'Atendimento, conteúdo, design, programação, SEO e vídeo trabalham juntos, no mesmo ritmo.' },
+  { title: 'Medição e ajuste', text: 'Acompanhamos indicadores, apresentamos relatórios claros e ajustamos a rota sempre que necessário.' },
+];
+
+const valores = [
+  { icon: 'handshake', title: 'Colaboração', text: 'Trabalhamos lado a lado com o cliente e entre as disciplinas da agência.' },
+  { icon: 'layers', title: 'Multidisciplinaridade', text: 'Diferentes especialidades sob o mesmo teto, com uma visão única do projeto.' },
+  { icon: 'check-circle', title: 'Transparência', text: 'Prazos, investimentos e resultados comunicados com clareza.' },
+  { icon: 'heart', title: 'Cuidado', text: 'Tratamos cada marca como se fosse nossa — porque o resto, a gente cuida pra você.' },
+];
+---
+
+<BaseLayout
+  title="Sobre Nós: História, Método e Equipe"
+  description="Conheça a Radar do Marketing: agência colaborativa e multidisciplinar fundada em 2016 no Itaim Bibi, em São Paulo. Nossa história, método de trabalho e equipe."
+  schema={breadcrumbSchema(crumbs)}
+>
+  <PageHero
+    crumbs={crumbs}
+    eyebrow={`Desde ${SITE.foundingYear}`}
+    title="Uma agência que cuida de marcas como se fossem suas"
+    lead="A Radar do Marketing nasceu para que empresários pudessem focar no que fazem de melhor. Do branding à performance, somos o time de comunicação que sua empresa precisa."
+  />
+
+  <!-- HISTÓRIA -->
+  <section class="section" aria-labelledby="historia-titulo">
+    <div class="container-page grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+      <div>
+        <p class="eyebrow">Nossa história</p>
+        <h2 id="historia-titulo" class="mt-4 text-3xl leading-tight font-extrabold sm:text-4xl">De {SITE.foundingYear} até aqui, sempre perto de quem empreende</h2>
+        <div class="prose-radar mt-6">
+          <p>
+            A Radar do Marketing foi fundada em {SITE.foundingYear}, em São Paulo, com uma ideia simples: empresários têm muito com o que se
+            preocupar, e o marketing não precisa ser mais uma dessas preocupações. Daí nasceu a nossa proposta — <strong>{SITE.tagline}</strong>
+          </p>
+          <p>
+            Desde o início, escolhemos ser uma agência <strong>colaborativa e multidisciplinar</strong>. Em vez de terceirizar etapas e
+            multiplicar intermediários, reunimos no mesmo time as competências que uma marca precisa para crescer: atendimento, conteúdo,
+            design, programação, SEO e audiovisual.
+          </p>
+          <p>
+            Hoje, a partir do nosso escritório no Itaim Bibi, atendemos empresas de diferentes portes e segmentos com {TEAM.length} especialistas e
+            mais de uma dezena de soluções integradas em branding, performance e e-commerce.
+          </p>
+        </div>
+      </div>
+      <Picture
+        src={sobreImg}
+        alt="Composição gráfica em azul-petróleo com linhas fluidas representando a colaboração entre as áreas da agência"
+        formats={['avif', 'webp']}
+        widths={[480, 720, 960]}
+        sizes="(min-width: 1024px) 560px, 100vw"
+        width={960}
+        height={600}
+        loading="lazy"
+        class="aspect-[16/10] h-auto w-full rounded-[var(--radius-card)] object-cover shadow-[var(--shadow-card)]"
+      />
+    </div>
+  </section>
+
+  <!-- PILARES -->
+  <section class="section bg-surface" aria-labelledby="pilares-sobre-titulo">
+    <div class="container-page">
+      <SectionHeading
+        id="pilares-sobre-titulo"
+        eyebrow="Onde somos fortes"
+        title="Branding, Performance e E-commerce"
+        lead="Nossos três pilares se complementam: uma marca bem construída potencializa a mídia, e uma boa operação digital transforma atenção em vendas."
+      />
+      <div class="mt-14 grid gap-6 md:grid-cols-3 lg:gap-8">
+        {
+          PILLARS.map((p) => (
+            <article class="card h-full p-7 sm:p-8">
+              <Icon name={p.icon} size={28} class="text-brand-600" />
+              <h3 class="mt-5 text-xl font-extrabold">{p.title}</h3>
+              <p class="mt-3 leading-relaxed text-slate-600">{p.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTODO -->
+  <section class="section" aria-labelledby="metodo-titulo">
+    <div class="container-page">
+      <SectionHeading
+        id="metodo-titulo"
+        eyebrow="Metodologia"
+        title="Como trabalhamos"
+        lead="Um processo claro, colaborativo e orientado a resultados — do primeiro briefing ao acompanhamento contínuo."
+      />
+      <ol class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" role="list">
+        {
+          metodo.map((m, i) => (
+            <li class="relative h-full rounded-[var(--radius-card)] border border-line bg-white p-7">
+              <span class="font-display text-5xl font-extrabold text-brand-500/25" aria-hidden="true">
+                0{i + 1}
+              </span>
+              <h3 class="mt-4 text-lg font-bold">{m.title}</h3>
+              <p class="mt-3 leading-relaxed text-slate-600">{m.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- EQUIPE -->
+  <section class="section bg-surface" aria-labelledby="equipe-titulo">
+    <div class="container-page">
+      <SectionHeading
+        id="equipe-titulo"
+        eyebrow="Equipe"
+        title="As pessoas por trás da Radar"
+        lead="Um time multidisciplinar que conhece seu negócio pelo nome — e cuida dele como se fosse o próprio."
+      />
+      <div class="mt-14">
+        <TeamGrid />
+      </div>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  <section class="section" aria-labelledby="valores-titulo">
+    <div class="container-page">
+      <SectionHeading id="valores-titulo" eyebrow="Valores" title="O que nos guia" />
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" role="list">
+        {
+          valores.map((v) => (
+            <li class="h-full border-t-2 border-brand-500 pt-6">
+              <Icon name={v.icon} size={26} class="text-petrol-700" />
+              <h3 class="mt-4 text-lg font-bold">{v.title}</h3>
+              <p class="mt-2 leading-relaxed text-slate-600">{v.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CTASection title="Quer conhecer a equipe de perto?" text="Venha tomar um café no Itaim Bibi ou converse com a gente pelo WhatsApp. Vamos entender o seu desafio." />
+</BaseLayout>

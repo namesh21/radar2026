@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostCard from '../../components/PostCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import Icon from '../../components/Icon.astro';
+import { breadcrumbSchema, type Crumb } from '../../utils/schema';
+import { formatDate } from '../../utils/format';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const [destaque, ...demais] = posts;
+
+// Nomenclatura consistente: menu "Blog" = <title> "Blog | Radar do Marketing" = <h1> "Blog"
+const crumbs: Crumb[] = [
+  { name: 'Início', href: '/' },
+  { name: 'Blog', href: '/blog' },
+];
+---
+
+<BaseLayout
+  title="Blog"
+  description="Blog da Radar do Marketing: artigos práticos sobre SEO, marketing de performance, branding, conteúdo e e-commerce para fazer sua empresa crescer."
+  schema={breadcrumbSchema(crumbs)}
+>
+  <PageHero
+    crumbs={crumbs}
+    eyebrow="Conteúdo"
+    title="Blog"
+    lead="Artigos e notícias sobre SEO, performance, branding e e-commerce — escritos pela equipe da Radar do Marketing."
+  />
+
+  {
+    destaque && (
+      <section class="pt-16 sm:pt-20" aria-labelledby="destaque-titulo">
+        <div class="container-page">
+          <h2 id="destaque-titulo" class="sr-only">Artigo em destaque</h2>
+          <article class="card card-interactive group relative grid overflow-hidden lg:grid-cols-2">
+            <Picture
+              src={destaque.data.cover}
+              alt={destaque.data.coverAlt}
+              formats={['avif', 'webp']}
+              widths={[640, 960]}
+              sizes="(min-width: 1024px) 608px, 100vw"
+              width={960}
+              height={540}
+              loading="eager"
+              class="aspect-video h-full w-full object-cover"
+            />
+            <div class="flex flex-col justify-center p-7 sm:p-10">
+              <div class="flex flex-wrap items-center gap-3 text-sm text-slate-600">
+                <span class="tag">{destaque.data.category}</span>
+                <time datetime={destaque.data.pubDate.toISOString()}>{formatDate(destaque.data.pubDate)}</time>
+              </div>
+              <h3 class="mt-5 text-2xl leading-tight font-extrabold sm:text-3xl">
+                <a href={`/blog/${destaque.id}`} class="after:absolute after:inset-0 focus-visible:outline-none">
+                  {destaque.data.title}
+                </a>
+              </h3>
+              <p class="mt-4 leading-relaxed text-slate-600">{destaque.data.description}</p>
+              <span class="mt-6 inline-flex items-center gap-1.5 font-display text-sm font-semibold text-brand-600 group-hover:text-petrol-700">
+                Ler artigo <Icon name="arrow" size={16} />
+              </span>
+            </div>
+          </article>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    demais.length > 0 && (
+      <section class="section" aria-labelledby="recentes-titulo">
+        <div class="container-page">
+          <h2 id="recentes-titulo" class="text-2xl font-extrabold">
+            Artigos recentes
+          </h2>
+          <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {demais.map((p) => (
+              <PostCard post={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CTASection title="Quer aplicar isso no seu negócio?" text="Nossa equipe transforma estratégia em execução. Fale com a gente e receba um diagnóstico inicial." />
+</BaseLayout>

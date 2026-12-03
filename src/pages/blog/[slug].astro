@@ -1,0 +1,115 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PostCard from '../../components/PostCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import Icon from '../../components/Icon.astro';
+import { articleSchema, breadcrumbSchema, type Crumb } from '../../utils/schema';
+import { formatDate, readingTime } from '../../utils/format';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'blog'>;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const minutos = readingTime(entry.body ?? '');
+const outros = (await getCollection('blog', ({ data: d }) => !d.draft))
+  .filter((p) => p.id !== entry.id)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const path = `/blog/${entry.id}`;
+const crumbs: Crumb[] = [
+  { name: 'Início', href: '/' },
+  { name: 'Blog', href: '/blog' },
+  { name: data.title, href: path },
+];
+const og = await getImage({ src: data.cover, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
+---
+
+<BaseLayout
+  title={data.seoTitle ?? data.title}
+  description={data.description}
+  type="article"
+  image={og.src}
+  imageAlt={data.coverAlt}
+  publishedTime={data.pubDate}
+  modifiedTime={data.updatedDate}
+  schema={[
+    articleSchema({ title: data.title, description: data.description, path, image: og.src, pubDate: data.pubDate, updatedDate: data.updatedDate, author: data.author }),
+    breadcrumbSchema(crumbs),
+  ]}
+>
+  <article>
+    <header class="bg-surface">
+      <div class="container-page pt-12 pb-12 sm:pt-16">
+        <Breadcrumbs items={crumbs} variant="light" />
+        <div class="mx-auto mt-10 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-600">
+            <span class="tag">{data.category}</span>
+            <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
+            <span class="inline-flex items-center gap-1.5"><Icon name="clock" size={16} /> {minutos} min de leitura</span>
+          </div>
+          <h1 class="mt-6 text-4xl leading-[1.1] font-extrabold sm:text-5xl">{data.title}</h1>
+          <p class="mt-6 text-lg leading-relaxed text-slate-600 sm:text-xl">{data.description}</p>
+          <p class="mt-6 text-sm text-slate-600">Por <strong class="font-semibold text-ink">{data.author}</strong></p>
+        </div>
+      </div>
+    </header>
+
+    <div class="container-page">
+      <div class="mx-auto max-w-4xl">
+        <Picture
+          src={data.cover}
+          alt={data.coverAlt}
+          formats={['avif', 'webp']}
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1024px) 896px, 100vw"
+          width={1280}
+          height={720}
+          loading="eager"
+          fetchpriority="high"
+          class="mt-10 aspect-video h-auto w-full rounded-[var(--radius-card)] object-cover"
+        />
+      </div>
+      <div class="prose-radar mx-auto py-14 sm:py-16">
+        <Content />
+      </div>
+      {
+        data.updatedDate && (
+          <p class="mx-auto max-w-[68ch] pb-10 text-sm text-slate-600">
+            Atualizado em <time datetime={data.updatedDate.toISOString()}>{formatDate(data.updatedDate)}</time>.
+          </p>
+        )
+      }
+    </div>
+  </article>
+
+  {
+    outros.length > 0 && (
+      <section class="section bg-surface" aria-labelledby="leia-tambem">
+        <div class="container-page">
+          <h2 id="leia-tambem" class="text-2xl font-extrabold">
+            Leia também
+          </h2>
+          <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {outros.map((p) => (
+              <PostCard post={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CTASection />
+</BaseLayout>

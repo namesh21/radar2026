@@ -1,0 +1,79 @@
+---
+/**
+ * <SEOHead /> global.
+ * - <title> padronizado: "Título | Radar do Marketing" (separador único "|")
+ * - meta description única (o build alerta se fugir de 140–160 caracteres)
+ * - canonical limpo e dinâmico (sem barra final)
+ * - Open Graph + Twitter Cards
+ * - JSON-LD opcional (um ou vários objetos)
+ */
+import { SITE } from '../data/site';
+import { absoluteUrl } from '../utils/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Quando true, usa o título exatamente como informado (ex.: Home). */
+  rawTitle?: boolean;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  canonical?: string;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  rawTitle = false,
+  image = SITE.defaultOgImage,
+  imageAlt = `${SITE.name} — ${SITE.tagline}`,
+  type = 'website',
+  noindex = false,
+  canonical,
+  publishedTime,
+  modifiedTime,
+  schema,
+} = Astro.props;
+
+const SEP = ' | ';
+const fullTitle = rawTitle || title.endsWith(`${SEP}${SITE.name}`) ? title : `${title}${SEP}${SITE.name}`;
+const canonicalUrl = absoluteUrl(canonical ?? Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'));
+const imageUrl = absoluteUrl(image);
+const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+
+if (!noindex && (description.length < 140 || description.length > 160)) {
+  console.warn(`[SEOHead] meta description com ${description.length} caracteres em ${Astro.url.pathname} (ideal: 140–160).`);
+}
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:alt" content={imageAlt} />
+{image === SITE.defaultOgImage && <meta property="og:image:width" content="1200" />}
+{image === SITE.defaultOgImage && <meta property="og:image:height" content="630" />}
+{publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+{schemas.map((s) => <script type="application/ld+json" is:inline set:html={JSON.stringify(s)} />)}
