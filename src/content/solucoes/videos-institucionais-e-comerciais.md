@@ -1,26 +1,53 @@
 ---
-title: 'Vídeos Institucionais e Comerciais'
-description: 'Vídeos Institucionais e Comerciais com estratégia, criação e acompanhamento próximo para sua marca crescer com consistência, atrair as pessoas certas e transf'
-category: 'Branding'
-lead: 'Estratégia e execução próxima para transformar objetivos de negócio em comunicação que move as pessoas certas.'
+title: Vídeos Institucionais e Comerciais
+h1: Produção de vídeos institucionais e comerciais que contam a sua história
+seoTitle: Vídeos Institucionais e Comerciais
+description: 'Produção de vídeos institucionais, comerciais e para redes sociais: roteiro, captação, edição, motion e trilha original para comunicar com impacto.'
+excerpt: Roteiro, captação, edição e trilha original para vídeos que comunicam com impacto.
+group: Audiovisual e Eventos
+pillar: Branding
+icon: video
+order: 16
+valueProposition: Produzimos vídeos completos — do roteiro à finalização — que apresentam sua empresa, seus produtos e suas causas com emoção e clareza.
 deliverables:
-  - Diagnóstico e planejamento alinhados às metas
-  - Criação e implementação com acompanhamento
-  - Análise contínua e próximos passos claros
+- title: Roteiro
+  text: Argumento, roteiro e storyboard alinhados ao objetivo do vídeo.
+- title: Captação
+  text: Gravação com equipamento profissional, em estúdio ou locação.
+- title: Edição e motion
+  text: Montagem, color grading, legendas e animações gráficas.
+- title: Versões por canal
+  text: Formatos para site, YouTube, redes sociais e eventos.
+process:
+- title: Briefing
+  text: Definimos objetivo, público, tom e onde o vídeo será exibido.
+- title: Pré-produção
+  text: Roteiro, cronograma, locações e entrevistados.
+- title: Produção
+  text: Gravação com direção e captação profissional.
+- title: Pós-produção
+  text: Edição, trilha sonora, motion graphics e revisões.
 benefits:
-  - Um time multidisciplinar trabalhando junto
-  - Mais clareza sobre prioridades e investimento
-  - Comunicação consistente em cada ponto de contato
-faqs:
-  - question: 'Como começa o projeto?'
-    answer: 'Começamos entendendo seu negócio, público e objetivos. Definimos prioridades, plano de ação e acompanhamento próximo.'
-  - question: 'Como acompanhamos os resultados?'
-    answer: 'Com indicadores definidos no início e conversas transparentes para ajustar o plano ao longo do trabalho.'
+- Comunicação mais envolvente
+- Trilha sonora original
+- Versões adaptadas para cada canal
+- Produção completa com equipe própria
+faq:
+- question: Quanto tempo leva para produzir um vídeo?
+  answer: Depende da complexidade, do número de diárias de gravação e das animações. Apresentamos um cronograma na proposta, considerando as etapas de aprovação.
+- question: Vocês fazem vídeos para redes sociais?
+  answer: Sim. Além de vídeos institucionais, produzimos conteúdos verticais e cortes para Reels, Shorts, Stories e LinkedIn.
+- question: A trilha sonora é original?
+  answer: Podemos compor trilhas originais com nossa equipe, evitando problemas de direitos autorais e reforçando a identidade da marca.
+related:
+- trilha-sonora
+- podcasts
+- eventos-corporativos
+image: ../../assets/solucoes-objeto/videos-institucionais-e-comerciais.png
 ---
-## Estratégia que entende o seu negócio
 
-Cada empresa tem um momento e um desafio próprios. Desenhamos o trabalho a partir dos objetivos, do público e do contexto da sua marca. Nossa equipe integra pensamento estratégico e execução cuidadosa para fazer cada iniciativa avançar.
+Não há nada mais didático, encantador e que gere interesse do seu público como um vídeo curto, objetivo, e que conte a história de maneira envolvente e instigante.
 
-## O que está incluído
+Construir a narrativa de vídeos, com histórias e roteiros personalizados, é um trabalho de know how comprovado da Radar do Marketing.
 
-Unimos planejamento, produção e otimização em um processo colaborativo. Você acompanha as decisões, entende os próximos passos e conta com especialistas de diferentes áreas em um só time.
+Da vinheta mais simples ao vídeo mais sofisticado, com roteiro, captação e edição, passando por técnicas cativantes do motion graphics, nós entregamos um trabalho completo de storytelling para marcas, produtos e serviços através de vídeos institucionais, vídeos de produtos e vídeos para as suas redes sociais.

@@ -1,4 +1,85 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro'; import {getCollection} from 'astro:content'; const services=await getCollection('solucoes'); const grouped=['Branding','Performance','E-commerce'];
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SolutionCard from '../../components/SolutionCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import { SOLUTION_GROUPS } from '../../data/site';
+import { absoluteUrl, breadcrumbSchema, type Crumb } from '../../utils/schema';
+
+const solucoes = (await getCollection('solucoes')).sort((a, b) => a.data.order - b.data.order);
+const grupos = SOLUTION_GROUPS.map((g) => ({
+  nome: g,
+  id: g
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-'),
+  itens: solucoes.filter((s) => s.data.group === g),
+})).filter((g) => g.itens.length);
+
+const crumbs: Crumb[] = [
+  { name: 'Início', href: '/' },
+  { name: 'Soluções', href: '/solucoes' },
+];
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Soluções da Radar do Marketing',
+  itemListElement: solucoes.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.data.title, url: absoluteUrl(`/${s.id}`) })),
+};
 ---
-<BaseLayout title="Soluções | Radar do Marketing" description="Conheça as soluções de branding, performance e e-commerce da Radar do Marketing. Estratégia e execução próximas para cada desafio do seu negócio." path="/solucoes"><section class="hero-simple"><div class="wrap"><span class="eyebrow">O que fazemos</span><h1>Soluções conectadas ao seu negócio.</h1><p class="intro">Um time multidisciplinar para planejar e executar o trabalho que sua marca precisa agora.</p></div></section><section class="section"><div class="wrap">{grouped.map(cat=><section style="margin-bottom:60px"><span class="eyebrow">{cat}</span><h2>{cat==='Branding'?'Marcas com significado.':cat==='Performance'?'Crescimento que se acompanha.':'Experiências prontas para vender.'}</h2><div class="grid service-grid">{services.filter(s=>s.data.category===cat).map(s=><a class="card" href={`/solucoes/${s.id}`} style="text-decoration:none"><h3>{s.data.title}</h3><p>{s.data.description}</p><span class="kicker">Conheça a solução ↗</span></a>)}</div></section>)}</div></section></BaseLayout>
+
+<BaseLayout
+  title="Soluções em Marketing Digital"
+  description="Conheça as 18 soluções da Radar do Marketing: anúncios, SEO, sites, e-commerce, branding, redes sociais, vídeos e mais, integrados em uma só agência."
+  schema={[breadcrumbSchema(crumbs), itemList]}
+>
+  <PageHero
+    crumbs={crumbs}
+    title="Soluções de marketing e comunicação integradas"
+    lead={`${solucoes.length} serviços que se conectam para construir marca, gerar demanda e vender mais — com um único time cuidando de tudo.`}
+  >
+    <nav aria-label="Grupos de soluções" class="mt-10">
+      <ul class="flex flex-wrap gap-2">
+        {
+          grupos.map((g) => (
+            <li>
+              <a
+                href={`#${g.id}`}
+                class="inline-flex min-h-11 items-center rounded-full border border-line px-5 py-2 text-[0.95rem] font-medium text-ink transition-colors hover:border-azul-700 hover:text-azul-700"
+              >
+                {g.nome}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </PageHero>
+
+  {
+    grupos.map((g) => (
+      <section class="py-14 sm:py-16" aria-labelledby={g.id}>
+        <div class="container-page">
+          <div class="flex items-baseline justify-between gap-6 border-b border-line pb-6">
+            <h2 id={g.id} class="text-2xl font-bold sm:text-3xl">
+              {g.nome}
+            </h2>
+            <span class="text-sm font-medium text-stone-600">
+              {g.itens.length} {g.itens.length === 1 ? 'solução' : 'soluções'}
+            </span>
+          </div>
+          <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {g.itens.map((s) => (
+              <SolutionCard item={s} />
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <CTASection title="Não sabe por onde começar?" text="Fazemos um diagnóstico inicial e indicamos a combinação de soluções ideal para o momento do seu negócio." />
+</BaseLayout>

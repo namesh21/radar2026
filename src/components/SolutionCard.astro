@@ -1,0 +1,47 @@
+---
+/**
+ * Card de solução: o objeto do banner original (cinza, em multiply) sobre a superfície fria,
+ * com um anel laranja do radar ao fundo. O card inteiro é clicável.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+interface Props {
+  item: CollectionEntry<'solucoes'>;
+  headingLevel?: 'h2' | 'h3';
+}
+const { item, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const img = item.data.image;
+---
+
+<article class="group relative flex h-full flex-col">
+  <div class="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[var(--radius-card)] bg-surface">
+    <span
+      class="absolute top-1/2 left-1/2 aspect-square w-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[10px] border-brand-500/0 transition-colors duration-300 group-hover:border-brand-500/90"
+      aria-hidden="true"
+    ></span>
+    <Image
+      src={img}
+      alt=""
+      width={Math.min(360, img.width)}
+      densities={[1, 2]}
+      loading="lazy"
+      decoding="async"
+      class="relative max-h-[72%] w-auto max-w-[66%] object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.04]"
+    />
+  </div>
+  <Heading class="mt-5 text-xl leading-snug font-semibold tracking-[-0.015em] transition-colors group-hover:text-azul-700">
+    <a href={`/${item.id}`} class="after:absolute after:inset-0 focus-visible:outline-none">
+      {item.data.title}
+    </a>
+  </Heading>
+  <p class="mt-2 text-[0.97rem] leading-relaxed text-[#5a5655]">{item.data.excerpt}</p>
+</article>
+<style>
+  article:has(a:focus-visible) {
+    outline: 3px solid var(--color-azul-500);
+    outline-offset: 6px;
+    border-radius: var(--radius-card);
+  }
+</style>

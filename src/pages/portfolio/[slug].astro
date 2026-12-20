@@ -1,4 +1,127 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';import{getCollection,render}from'astro:content';import{Picture}from'astro:assets';import branding from '../../assets/cases/branding.jpg';import advocacia from '../../assets/cases/advocacia.jpg';import escritorio from '../../assets/cases/escritorio.jpg';import identidade from '../../assets/cases/identidade.jpg';import seo from '../../assets/cases/seo.jpg';import ilhas from '../../assets/cases/ilhas-do-rio.jpg';export async function getStaticPaths(){return(await getCollection('portfolio')).map(entry=>({params:{slug:entry.id},props:{entry}}))};const{entry}=Astro.props;const{Content}=await render(entry);const c=entry.data;const photos:Record<string,ImageMetadata>={'plano-branding':branding,'advocacia-premium':advocacia,'escritorio-recife-salvador':escritorio,'identidade-visual':identidade,'conteudo-seo':seo,'ilhas-do-rio':ilhas};const breadcrumb={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem',position:1,name:'Início',item:'https://radardomarketing.com.br/'},{'@type':'ListItem',position:2,name:'Portfólio',item:'https://radardomarketing.com.br/portfolio'},{'@type':'ListItem',position:3,name:c.title}]};
+import { getCollection, getEntries, render, type CollectionEntry } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PortfolioCard from '../../components/PortfolioCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import Icon from '../../components/Icon.astro';
+import { breadcrumbSchema, creativeWorkSchema, type Crumb } from '../../utils/schema';
+
+export async function getStaticPaths() {
+  const projetos = await getCollection('portfolio');
+  return projetos.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'portfolio'>;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const servicos = await getEntries(data.services);
+const outros = (await getCollection('portfolio')).filter((p) => p.id !== entry.id).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+
+const path = `/portfolio/${entry.id}`;
+const crumbs: Crumb[] = [
+  { name: 'Início', href: '/' },
+  { name: 'Portfólio', href: '/portfolio' },
+  { name: data.title, href: path },
+];
+const og = await getImage({ src: data.cover, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
 ---
-<BaseLayout title={`${c.title} | Portfólio Radar do Marketing`} description={c.description} path={`/portfolio/${entry.id}`} schema={breadcrumb}><section class="hero-simple"><div class="wrap"><p class="breadcrumb"><a href="/">Início</a> / <a href="/portfolio">Portfólio</a> / {c.title}</p><span class="eyebrow">{c.category}</span><h1>{c.title}</h1><p class="intro">{c.outcome}</p><Picture src={photos[entry.id]} widths={[600,1000]} sizes="(max-width: 850px) 100vw, 850px" formats={['avif','webp']} alt={`Imagem do projeto ${c.title}`} loading="lazy" class="case-hero-image"/></div></section><section class="section"><div class="wrap prose"><Content/></div></section><section class="section dark"><div class="wrap split"><h2>Vamos construir o próximo projeto juntos?</h2><a class="button" href="/contato">Fale com a Radar</a></div></section></BaseLayout>
+
+<BaseLayout
+  title={data.seoTitle ?? data.title}
+  description={data.description}
+  image={og.src}
+  imageAlt={data.coverAlt}
+  schema={[creativeWorkSchema({ title: data.title, description: data.description, path, image: og.src, category: data.category }), breadcrumbSchema(crumbs)]}
+>
+  <PageHero crumbs={crumbs} eyebrow={`Estudo de caso de ${data.category}`} title={data.title} />
+
+  <div class="container-page relative mt-10 max-w-4xl">
+    <Picture
+      src={data.cover}
+      alt={data.coverAlt}
+      formats={['avif', 'webp']}
+      widths={[400, 626]}
+      sizes="(min-width: 896px) 832px, 100vw"
+      width={626}
+      height={388}
+      loading="eager"
+      fetchpriority="high"
+      class="aspect-[626/388] h-auto w-full rounded-[var(--radius-card)] object-cover object-top shadow-[var(--shadow-card-hover)]"
+    />
+  </div>
+
+  <article class="section">
+    <div class="container-page grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-20">
+      <div>
+        <div class="grid gap-6 sm:grid-cols-2">
+          <section class="rounded-[var(--radius-card)] bg-surface p-7" aria-labelledby="desafio">
+            <h2 id="desafio" class="flex items-center gap-2 text-lg font-bold"><Icon name="target" size={22} class="text-brand-600" /> O desafio</h2>
+            <p class="mt-3 leading-relaxed text-stone-700">{data.challenge}</p>
+          </section>
+          <section class="rounded-[var(--radius-card)] bg-surface p-7" aria-labelledby="solucao">
+            <h2 id="solucao" class="flex items-center gap-2 text-lg font-bold"><Icon name="spark" size={22} class="text-azul-700" /> A solução</h2>
+            <p class="mt-3 leading-relaxed text-stone-700">{data.solution}</p>
+          </section>
+        </div>
+        <div class="prose-radar mt-12">
+          <Content />
+        </div>
+      </div>
+
+      <aside class="space-y-8 lg:sticky lg:top-28 lg:self-start" aria-label="Ficha do projeto">
+        <div class="card p-7">
+          <h2 class="font-display text-sm font-bold text-stone-600">Categoria</h2>
+          <p class="mt-3"><a href={`/portfolio?categoria=${encodeURIComponent(data.category)}`} class="tag hover:bg-azul-100">{data.category}</a></p>
+
+          <h2 class="mt-8 font-display text-sm font-bold text-stone-600">Entregas</h2>
+          <ul class="mt-3 space-y-2.5">
+            {
+              data.deliverables.map((d) => (
+                <li class="flex gap-2.5 text-[0.95rem] text-stone-700">
+                  <Icon name="check" size={18} class="mt-0.5 shrink-0 text-brand-600" />
+                  {d}
+                </li>
+              ))
+            }
+          </ul>
+
+          <h2 class="mt-8 font-display text-sm font-bold text-stone-600">Soluções envolvidas</h2>
+          <ul class="mt-3 space-y-2">
+            {
+              servicos.map((s) => (
+                <li>
+                  <a href={`/${s.id}`} class="link text-[0.95rem]">
+                    {s.data.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <a href="/contato" class="btn btn-primary w-full">Quero um projeto assim <Icon name="arrow" size={18} /></a>
+      </aside>
+    </div>
+  </article>
+
+  <section class="section bg-surface" aria-labelledby="outros-titulo">
+    <div class="container-page">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <h2 id="outros-titulo" class="text-3xl font-bold">Outros projetos</h2>
+        <a href="/portfolio" class="link inline-flex items-center gap-1.5 font-display text-sm font-semibold no-underline">
+          <Icon name="arrow-left" size={16} /> Voltar ao portfólio
+        </a>
+      </div>
+      <div class="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        {outros.map((p) => <PortfolioCard item={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

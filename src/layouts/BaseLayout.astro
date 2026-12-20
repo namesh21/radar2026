@@ -1,32 +1,40 @@
 ---
+import '../styles/global.css';
+import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import workSansWoff2 from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import SEOHead from '../components/SEOHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import SEOHead from '../components/SEOHead.astro';
-import '../styles/global.css';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { SITE } from '../data/site';
 
-interface Props {
-  title: string;
-  description: string;
-  path?: string;
-  schema?: Record<string, unknown> | Record<string, unknown>[];
-  type?: string;
-}
+type SEOProps = import('astro/types').ComponentProps<typeof SEOHead>;
+type Props = SEOProps;
 
-const { title, description, path, schema, type } = Astro.props;
+const props = Astro.props;
 ---
+
 <!doctype html>
-<html lang="pt-BR">
+<html lang={SITE.lang}>
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#FFFFFF" />
-    <SEOHead title={title} description={description} path={path} schema={schema} type={type} />
+    <meta name="theme-color" content="#FF4522" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={workSansWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interWoff2} as="font" type="font/woff2" crossorigin />
+    <SEOHead {...props} />
+    <slot name="head" />
   </head>
-  <body class="font-sans antialiased">
-    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <body class="flex min-h-dvh flex-col">
     <Header />
-    <main id="conteudo"><slot /></main>
+    <main id="conteudo" class="flex-1" tabindex="-1">
+      <slot />
+    </main>
     <Footer />
-    <a class="whatsapp" href="https://api.whatsapp.com/send?phone=5511976692727" aria-label="Fale com a Radar pelo WhatsApp" target="_blank" rel="noreferrer">↗</a>
+    <WhatsAppButton />
   </body>
 </html>

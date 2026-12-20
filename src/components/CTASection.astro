@@ -1,0 +1,38 @@
+---
+/**
+ * CTA duplo (formulário + WhatsApp): painel grafite com o disco do radar.
+ * Texto branco sobre grafite (13:1) — livre de restrições de tamanho.
+ */
+import Icon from './Icon.astro';
+import RadarRings from './RadarRings.astro';
+import { whatsappLink } from '../data/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+  whatsappMessage?: string;
+}
+const {
+  title = 'Vamos conversar?',
+  text = 'Conte o seu desafio. Respondemos com um diagnóstico inicial e um caminho claro para o seu negócio crescer.',
+  whatsappMessage,
+} = Astro.props;
+---
+
+<section class="bg-white py-20 sm:py-24" aria-labelledby="cta-titulo">
+  <div class="container-page">
+    <div class="relative overflow-hidden rounded-[1.75rem] bg-ink px-6 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+      <RadarRings class="absolute -right-40 -bottom-56 w-[30rem] opacity-90 sm:-right-24 lg:-right-10 lg:-bottom-40 lg:w-[34rem]" />
+      <div class="relative max-w-xl">
+        <h2 id="cta-titulo" class="font-display text-[2.4rem] leading-[1.02] font-bold tracking-[-0.035em] text-white sm:text-[3.4rem]">{title}</h2>
+        <p class="mt-5 text-lg leading-relaxed text-stone-300">{text}</p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href="/contato" class="btn btn-primary">Solicitar proposta</a>
+          <a href={whatsappLink(whatsappMessage)} target="_blank" rel="noopener" class="btn btn-whatsapp">
+            <Icon name="whatsapp" size={20} /> Conversar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

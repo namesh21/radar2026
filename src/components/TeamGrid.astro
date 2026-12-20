@@ -1,0 +1,48 @@
+---
+/**
+ * Equipe em uma linha de 6 (desktop), 3 (tablet) e 2 (mobile).
+ * Fotos originais têm só 381 px de altura: recortadas em quadrado no rosto e exibidas
+ * pequenas (152 px) em círculo — nunca ampliadas, para não perder nitidez.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { TEAM } from '../data/site';
+
+interface Props {
+  headingLevel?: 'h3' | 'h4';
+}
+const { headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/equipe/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const photoFor = (slug: string) => {
+  const key = Object.keys(photos).find((k) => k.includes(`/equipe/${slug}.`));
+  if (!key) throw new Error(`Foto da equipe não encontrada: src/assets/equipe/${slug}.*`);
+  return photos[key].default;
+};
+---
+
+<ul class="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-6" role="list">
+  {
+    TEAM.map((m) => (
+      <li class="text-center">
+        <figure>
+          <Image
+            src={photoFor(m.photo)}
+            alt={`Retrato de ${m.name}, ${m.role} da Radar do Marketing`}
+            width={152}
+            height={152}
+            densities={[1, 1.5]}
+            loading="lazy"
+            decoding="async"
+            class="mx-auto aspect-square h-auto w-full max-w-[9.5rem] rounded-full object-cover ring-4 ring-white"
+          />
+          <figcaption class="mt-5">
+            <Heading class="text-lg leading-tight font-semibold">{m.name}</Heading>
+            <p class="mx-auto mt-1.5 max-w-[12rem] !text-center text-[0.93rem] leading-snug text-[#5a5655]">{m.role}</p>
+          </figcaption>
+        </figure>
+      </li>
+    ))
+  }
+</ul>

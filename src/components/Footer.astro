@@ -1,21 +1,131 @@
 ---
+import { getCollection } from 'astro:content';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { CONTACT, NAV, SITE, SOCIAL, whatsappLink } from '../data/site';
+
+const solucoes = (await getCollection('solucoes')).sort((a, b) => a.data.order - b.data.order);
+const destaque = [
+  'gestao-de-seo',
+  'criacao-de-sites-e-ecommerces',
+  'campanhas-e-anuncios-no-google',
+  'gestao-de-redes-sociais',
+  'criacao-de-logomarca-e-identidade-visual-completa',
+  'videos-institucionais-e-comerciais',
+];
+const footerSolucoes = destaque.map((id) => solucoes.find((s) => s.id === id)).filter((s) => s !== undefined);
 const year = new Date().getFullYear();
 ---
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <a class="footer-brand" href="/" aria-label="Radar do Marketing, início"><span class="footer-logo-crop"><img src="/radar-logo-reference.png" alt="Radar do Marketing" width="677" height="363" loading="lazy" /></span></a>
-        <p class="mt-4 max-w-64">Cuide do seu negócio. O resto, a gente cuida pra você.</p>
-        <p class="mt-4">Rua Dr. Eduardo de Souza Aranha, 191<br/>cj 221 · Itaim Bibi<br/>São Paulo/SP · 04543-120</p>
-      </div>
-      <div><h3>Soluções</h3><p><a href="/solucoes/estrategia-de-marketing-e-comunicacao">Estratégia de marketing</a><br/><a href="/solucoes/gestao-de-seo">Gestão de SEO</a><br/><a href="/solucoes/gestao-de-redes-sociais">Redes sociais</a><br/><a href="/solucoes/criacao-de-sites-e-ecommerces">Sites e e-commerces</a></p></div>
-      <div><h3>Institucional</h3><p><a href="/sobre">Sobre</a><br/><a href="/portfolio">Portfólio</a><br/><a href="/blog">Blog</a><br/><a href="/contato">Contato</a></p></div>
-      <div><h3>Atendimento</h3><p><a href="tel:+5511976692727">(11) 97669-2727</a><br/><a href="https://api.whatsapp.com/send?phone=5511976692727">WhatsApp ↗</a></p></div>
+
+<!-- Rodapé no azul da marca (#005A7E + branco = 7.4:1, AAA) -->
+<footer class="bg-radar-footer relative overflow-hidden bg-azul-800 text-azul-50" aria-labelledby="rodape-titulo">
+  <h2 id="rodape-titulo" class="sr-only">Rodapé</h2>
+
+  <div class="container-page relative grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
+    <!-- Coluna 1: marca -->
+    <div class="lg:col-span-4">
+      <a href="/" class="inline-block rounded-md" aria-label="Radar do Marketing — página inicial">
+        <Logo variant="light" class="w-[170px]" eager={false} />
+      </a>
+      <p class="mt-6 max-w-xs leading-relaxed text-azul-50">
+        Agência de comunicação e marketing digital colaborativa e multidisciplinar, desde {SITE.foundingYear} em São Paulo.
+      </p>
+      <p class="mt-6 max-w-xs font-display text-2xl leading-tight font-semibold text-white">{SITE.tagline}</p>
+      <ul class="mt-7 flex gap-3" aria-label="Redes sociais">
+        {
+          SOCIAL.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-azul-800"
+              >
+                <Icon name={s.icon} size={20} />
+                <span class="sr-only">{s.name} da Radar do Marketing</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
-    <div class="footer-bottom">
-      <span>© {year} Radar do Marketing. Todos os direitos reservados.</span>
-      <span><a href="/politica-de-privacidade">Política de Privacidade</a> · <a href="/termos-de-uso">Termos de Uso</a></span>
+
+    <!-- Coluna 2: institucional -->
+    <nav aria-label="Institucional" class="lg:col-span-2">
+      <h3 class="text-[0.95rem] font-semibold text-white">Institucional</h3>
+      <ul class="mt-5 space-y-3">
+        <li><a href="/" class="text-azul-50 transition-colors hover:text-white hover:underline">Início</a></li>
+        {
+          NAV.map((i) => (
+            <li>
+              <a href={i.href} class="text-azul-50 transition-colors hover:text-white hover:underline">
+                {i.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- Coluna 3: soluções -->
+    <nav aria-label="Soluções em destaque" class="lg:col-span-3">
+      <h3 class="text-[0.95rem] font-semibold text-white">Soluções</h3>
+      <ul class="mt-5 space-y-3">
+        {
+          footerSolucoes.map((s) => (
+            <li>
+              <a href={`/${s.id}`} class="text-azul-50 transition-colors hover:text-white hover:underline">
+                {s.data.title}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="/solucoes" class="inline-flex items-center gap-1.5 font-semibold text-white underline decoration-brand-500 decoration-2 underline-offset-4">
+            Ver todas as {solucoes.length} soluções <Icon name="arrow" size={16} />
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Coluna 4: contato -->
+    <div class="lg:col-span-3">
+      <h3 class="text-[0.95rem] font-semibold text-white">São Paulo</h3>
+      <address class="mt-5 space-y-4 not-italic">
+        <a href={CONTACT.mapsUrl} target="_blank" rel="noopener" class="flex gap-3 text-azul-50 transition-colors hover:text-white">
+          <Icon name="pin" size={20} class="mt-0.5 shrink-0 text-white" />
+          <span>
+            {CONTACT.address.street}<br />
+            {CONTACT.address.neighborhood} – {CONTACT.address.city}/{CONTACT.address.region}<br />
+            CEP {CONTACT.address.postalCode}
+          </span>
+        </a>
+        <a href={`tel:${CONTACT.phoneE164}`} class="flex items-center gap-3 text-azul-50 transition-colors hover:text-white">
+          <Icon name="phone" size={20} class="shrink-0 text-white" />
+          {CONTACT.phoneDisplay}
+        </a>
+        <a href={whatsappLink()} target="_blank" rel="noopener" class="flex items-center gap-3 text-azul-50 transition-colors hover:text-white">
+          <Icon name="whatsapp" size={20} class="shrink-0 text-white" />
+          Conversar no WhatsApp
+        </a>
+      </address>
+    </div>
+  </div>
+
+  <div class="relative border-t border-white/20">
+    <div class="container-page flex flex-col gap-4 py-6 text-sm text-azul-50 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {SITE.name}. Todos os direitos reservados.</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        <li><a href="/politica-de-privacidade" class="transition-colors hover:text-white hover:underline">Política de Privacidade</a></li>
+        <li><a href="/termos-de-uso" class="transition-colors hover:text-white hover:underline">Termos de Uso</a></li>
+        <li><a href="/sitemap-index.xml" class="transition-colors hover:text-white hover:underline">Mapa do site</a></li>
+      </ul>
     </div>
   </div>
 </footer>
+
+<style>
+  .bg-radar-footer {
+    background-image: repeating-radial-gradient(circle at 100% 0%, transparent 0 54px, rgb(255 255 255 / 0.05) 54px 56px);
+  }
+</style>

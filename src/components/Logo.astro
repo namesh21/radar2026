@@ -1,0 +1,25 @@
+---
+/** Logo oficial da Radar do Marketing (arquivo original), servido em AVIF/WebP/PNG. */
+import { Picture } from 'astro:assets';
+import logo from '../assets/marca/logo-radar.png';
+import logoBranco from '../assets/marca/logo-radar-branco.png';
+
+interface Props {
+  variant?: 'color' | 'light';
+  class?: string;
+  eager?: boolean;
+}
+const { variant = 'color', class: className = '', eager = true } = Astro.props;
+const src = variant === 'color' ? logo : logoBranco;
+---
+
+<Picture
+  src={src}
+  alt="Radar do Marketing"
+  formats={['avif', 'webp']}
+  width={src.width}
+  height={src.height}
+  loading={eager ? 'eager' : 'lazy'}
+  layout="none"
+  class:list={['block h-auto', className]}
+/>

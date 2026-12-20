@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+
+interface Props {
+  item: CollectionEntry<'portfolio'>;
+  eager?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { item, eager = false, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article class="group relative flex h-full flex-col" data-category={item.data.category}>
+  <div class="relative overflow-hidden rounded-[var(--radius-card)] bg-surface ring-1 ring-line">
+    <Picture
+      src={item.data.cover}
+      alt={item.data.coverAlt}
+      formats={['avif', 'webp']}
+      widths={[400, 626]}
+      sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
+      width={626}
+      height={388}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      class="aspect-[626/388] h-auto w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+    />
+  </div>
+  <div class="flex flex-1 flex-col pt-5">
+    <p><span class="tag">{item.data.category}</span></p>
+    <Heading class="mt-2 text-xl leading-snug font-semibold tracking-[-0.015em] transition-colors group-hover:text-azul-700">
+      <a href={`/portfolio/${item.id}`} class="after:absolute after:inset-0 focus-visible:outline-none">
+        {item.data.title}
+      </a>
+    </Heading>
+  </div>
+</article>
+<style>
+  article:has(a:focus-visible) {
+    outline: 3px solid var(--color-azul-500);
+    outline-offset: 6px;
+    border-radius: var(--radius-card);
+  }
+</style>

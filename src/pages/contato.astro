@@ -1,4 +1,69 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';const business={'@context':'https://schema.org','@type':'LocalBusiness','name':'Radar do Marketing','url':'https://radardomarketing.com.br','telephone':'+55-11-97669-2727','address':{'@type':'PostalAddress','streetAddress':'Rua Dr. Eduardo de Souza Aranha, 191, cj 221','addressLocality':'São Paulo','addressRegion':'SP','postalCode':'04543-120','addressCountry':'BR'}};
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACT, fullAddress, whatsappLink } from '../data/site';
+import { breadcrumbSchema, organizationSchema, type Crumb } from '../utils/schema';
+
+const crumbs: Crumb[] = [
+  { name: 'Início', href: '/' },
+  { name: 'Contato', href: '/contato' },
+];
 ---
-<BaseLayout title="Contato | Radar do Marketing" description="Fale com a Radar do Marketing sobre os desafios e objetivos da sua empresa. Estamos no Itaim Bibi, em São Paulo, e prontos para começar uma conversa." path="/contato" schema={business}><section class="hero-simple"><div class="wrap"><span class="eyebrow">Vamos conversar</span><h1>Conta pra gente: o que seu negócio precisa?</h1><p class="intro">Estamos prontos para ouvir seu desafio e pensar nos próximos passos com você.</p></div></section><section class="section"><div class="wrap split"><div><span class="eyebrow">Uma conversa começa aqui</span><h2>Fale com a equipe.</h2><p>Escolha o canal que funciona melhor para você. Vamos responder com atenção.</p><p><strong>Telefone e WhatsApp</strong><br/><a href="tel:+5511976692727">(11) 97669-2727</a></p><p><strong>Endereço</strong><br/>Rua Dr. Eduardo de Souza Aranha, 191 - cj 221<br/>Itaim Bibi · São Paulo/SP · 04543-120</p><a class="button secondary" href="https://api.whatsapp.com/send?phone=5511976692727">Conversar pelo WhatsApp</a></div><form class="card contact-form" id="formulario-contato"><h2 style="font-size:2rem">Conte sobre seu projeto</h2><p>Preencha seus dados e conte o que você quer construir.</p><div class="field"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" required/></div><div class="field"><label for="email">Seu e-mail</label><input id="email" type="email" name="email" autocomplete="email" required/></div><div class="field"><label for="empresa">Empresa <span class="optional">(opcional)</span></label><input id="empresa" name="empresa" autocomplete="organization"/></div><div class="field"><label for="mensagem">Como podemos ajudar?</label><textarea id="mensagem" name="mensagem" required></textarea></div><div class="field consent"><input id="lgpd" type="checkbox" name="consentimento" required/><label for="lgpd">Concordo com o uso dos meus dados para retorno sobre esta solicitação e li a <a href="/politica-de-privacidade">Política de Privacidade</a>.</label></div><button class="button" type="submit">Enviar mensagem</button><p class="form-note" id="aviso-formulario" aria-live="polite">Prévia para aprovação: o envio de mensagens ainda não está ativado.</p></form></div></section><script>document.querySelector('#formulario-contato')?.addEventListener('submit',(event)=>{event.preventDefault();const note=document.querySelector('#aviso-formulario');if(note)note.textContent='Esta prévia não envia dados. O formulário será conectado após a aprovação do site.';});</script></BaseLayout>
+
+<BaseLayout
+  title="Contato: Fale com a Agência"
+  description="Fale com a Radar do Marketing pelo formulário ou WhatsApp (11) 97669-2727. Estamos no Itaim Bibi, em São Paulo. Peça uma proposta para o seu projeto."
+  schema={[organizationSchema(), breadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    crumbs={crumbs}
+    title="Fale com a Radar do Marketing"
+    lead="Conte o seu desafio e retornamos com os próximos passos. Se preferir, chame a nossa equipe agora mesmo pelo WhatsApp."
+  />
+
+  <section class="section" aria-labelledby="form-titulo">
+    <div class="container-page grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+      <div class="card p-6 sm:p-10">
+        <h2 id="form-titulo" class="text-2xl font-bold sm:text-3xl">Envie sua mensagem</h2>
+        <p class="mt-3 text-stone-600">Leva menos de 2 minutos. Seus dados são tratados conforme a LGPD.</p>
+        <div class="mt-8">
+          <ContactForm />
+        </div>
+      </div>
+
+      <aside class="space-y-6" aria-label="Outros canais de atendimento">
+        <div class="bg-radar rounded-[var(--radius-card)] bg-azul-700 p-7 text-white [--radar-x:100%] [--radar-y:0%] sm:p-8">
+          <Icon name="whatsapp" size={32} class="text-white" />
+          <h2 class="mt-5 text-xl font-bold text-white">Prefere conversar agora?</h2>
+          <p class="mt-3 leading-relaxed text-white">Atendimento direto com a nossa equipe pelo WhatsApp.</p>
+          <a href={whatsappLink()} target="_blank" rel="noopener" class="btn btn-whatsapp mt-6 w-full">
+            <Icon name="whatsapp" size={20} /> {CONTACT.phoneDisplay}
+          </a>
+        </div>
+
+        <div class="card p-7 sm:p-8">
+          <h2 class="text-xl font-bold">Onde estamos</h2>
+          <address class="mt-5 space-y-5 not-italic">
+            <p class="flex gap-3 text-stone-700">
+              <Icon name="pin" size={22} class="mt-0.5 shrink-0 text-brand-600" />
+              <span>
+                {CONTACT.address.street}<br />
+                {CONTACT.address.neighborhood} – {CONTACT.address.city}/{CONTACT.address.region}<br />
+                CEP {CONTACT.address.postalCode}
+              </span>
+            </p>
+            <p class="flex items-center gap-3 text-stone-700">
+              <Icon name="phone" size={22} class="shrink-0 text-brand-600" />
+              <a href={`tel:${CONTACT.phoneE164}`} class="link">{CONTACT.phoneDisplay}</a>
+            </p>
+          </address>
+          <a href={CONTACT.mapsUrl} target="_blank" rel="noopener" class="btn btn-secondary mt-6 w-full" aria-label={`Abrir no Google Maps: ${fullAddress()}`}>
+            Ver no mapa <Icon name="arrow-up-right" size={18} />
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

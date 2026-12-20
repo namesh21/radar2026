@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import type { Crumb } from '../utils/schema';
+
+interface Props {
+  items: Crumb[];
+}
+const { items } = Astro.props;
+---
+
+<nav aria-label="Você está em" class="text-sm">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+    {
+      items.map((c, i) => (
+        <li class="flex items-center gap-2">
+          {i > 0 && <Icon name="arrow" size={14} class="text-stone-400" />}
+          {i === items.length - 1 ? (
+            <span aria-current="page" class="line-clamp-1 font-medium text-ink">
+              {c.name}
+            </span>
+          ) : (
+            <a href={c.href} class="text-stone-600 transition-colors hover:text-azul-700 hover:underline">
+              {c.name}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

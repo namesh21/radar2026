@@ -1,0 +1,18 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  align?: 'left' | 'center';
+  id?: string;
+  light?: boolean;
+  accent?: 'brand' | 'azul';
+}
+// `eyebrow` mantido por compatibilidade; não é exibido (evita rótulos sobre cada título)
+const { title, lead, align = 'left', id, light = false } = Astro.props;
+---
+
+<div class:list={['max-w-2xl', align === 'center' && 'mx-auto text-center [&_p]:text-center']}>
+  <h2 id={id} class:list={['section-title', light && 'text-white']}>{title}</h2>
+  {lead && <p class:list={['mt-5 text-lg leading-relaxed', light ? 'text-white' : 'text-[#5a5655]']}>{lead}</p>}
+</div>

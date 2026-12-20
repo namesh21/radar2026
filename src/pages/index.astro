@@ -1,93 +1,216 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { Image, Picture } from 'astro:assets';
-import branding from '../assets/cases/branding.jpg';
-import advocacia from '../assets/cases/advocacia.jpg';
-import escritorio from '../assets/cases/escritorio.jpg';
-import seo from '../assets/cases/seo.jpg';
-import identidade from '../assets/cases/identidade.jpg';
-import ilhas from '../assets/cases/ilhas-do-rio.jpg';
-import fabiano from '../assets/team/fabiano.png';
-import caio from '../assets/team/caio.jpeg';
-import max from '../assets/team/max.jpeg';
-import charles from '../assets/team/charles.jpg';
-import mirela from '../assets/team/mirela.jpeg';
-import tiago from '../assets/team/tiago.jpeg';
 import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RadarRings from '../components/RadarRings.astro';
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SolutionCard from '../components/SolutionCard.astro';
+import PortfolioCard from '../components/PortfolioCard.astro';
+import PostCard from '../components/PostCard.astro';
+import TeamGrid from '../components/TeamGrid.astro';
+import ClientLogos from '../components/ClientLogos.astro';
+import CTASection from '../components/CTASection.astro';
+import { INTRO, PILLARS } from '../data/site';
+import { organizationSchema, websiteSchema } from '../utils/schema';
 
-const services = await getCollection('solucoes');
-const cases = await getCollection('portfolio');
-const photos: Record<string, ImageMetadata> = {
-  'plano-branding': branding,
-  'advocacia-premium': advocacia,
-  'escritorio-recife-salvador': escritorio,
-  'conteudo-seo': seo,
-  'identidade-visual': identidade,
-  'ilhas-do-rio': ilhas,
-};
-const people = [
-  ['Fabiano Chiovatto', 'Diretor Executivo', fabiano],
-  ['Caio Gonçalves', 'Coordenador de Atendimento e Conteúdo', caio],
-  ['Max Leme', 'Programador', max],
-  ['Charles Sena', 'SEO e Performance', charles],
-  ['Mirela Rosa', 'Designer', mirela],
-  ['Tiago Leme', 'Video Maker', tiago],
+const solucoes = (await getCollection('solucoes')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'pt-BR'));
+const destaques = [
+  'campanhas-e-anuncios-no-google',
+  'gestao-de-seo',
+  'criacao-de-sites-e-ecommerces',
+  'gestao-de-redes-sociais',
+  'criacao-de-logomarca-e-identidade-visual-completa',
+  'videos-institucionais-e-comerciais',
+]
+  .map((id) => solucoes.find((s) => s.id === id))
+  .filter((s) => s !== undefined);
+const portfolio = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+/** "Sinais" no radar: soluções reais, posicionadas em % do disco (x, y). */
+const blips = [
+  { label: 'Anúncios Google', href: '/campanhas-e-anuncios-no-google', x: 30, y: 24 },
+  { label: 'Gestão de SEO', href: '/gestao-de-seo', x: 68, y: 33 },
+  { label: 'Sites e e-commerces', href: '/criacao-de-sites-e-ecommerces', x: 24, y: 58 },
+  { label: 'Redes sociais', href: '/gestao-de-redes-sociais', x: 62, y: 70 },
+  { label: 'Identidade visual', href: '/criacao-de-logomarca-e-identidade-visual-completa', x: 44, y: 86 },
 ];
-const schema = {
-  '@context': 'https://schema.org', '@type': 'MarketingAgency',
-  name: 'Radar do Marketing', url: 'https://radardomarketing.com.br', foundingDate: '2016',
-  telephone: '+55-11-97669-2727',
-  address: { '@type': 'PostalAddress', streetAddress: 'Rua Dr. Eduardo de Souza Aranha, 191, cj 221', addressLocality: 'São Paulo', addressRegion: 'SP', postalCode: '04543-120', addressCountry: 'BR' },
-  description: 'Agência de comunicação e marketing digital colaborativa e multidisciplinar.',
-};
-
 ---
 
-<BaseLayout title="Radar do Marketing | Estratégia, criação e crescimento" description="Agência de marketing digital em São Paulo desde 2016. Estratégia, branding, performance e e-commerce para marcas que querem crescer com direção." path="/" schema={schema}>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <div class="hero-meta"><span>Agência Digital</span><span>São Paulo</span><span>Desde 2016</span></div>
-        <h1>Marketing que movimenta negócios de verdade.</h1>
-        <p class="intro">Estratégia, criatividade e execução caminhando juntas para sua marca crescer com direção — e sem perder o que a torna única.</p>
-        <div class="actions"><a class="button" href="/contato">Falar com a equipe <span aria-hidden="true">↗</span></a><a class="button secondary" href="/portfolio">Ver portfólio</a></div>
-        <p class="hero-trust">Uma equipe multidisciplinar. Um plano feito para o seu momento.</p>
+<BaseLayout
+  rawTitle
+  title="Agência de Marketing Digital em SP | Radar do Marketing"
+  description="Agência de marketing digital em São Paulo desde 2016. Branding, performance e e-commerce com uma equipe multidisciplinar que cuida de tudo pra você."
+  schema={[organizationSchema(), websiteSchema()]}
+>
+  <!-- HERO: o radar da marca como peça central -->
+  <section class="relative overflow-hidden bg-white">
+    <div class="container-page relative grid items-center gap-12 pt-14 pb-20 sm:pt-20 lg:min-h-[40rem] lg:grid-cols-[1.15fr_1fr] lg:gap-6 lg:pt-16 lg:pb-24">
+      <div class="relative z-10">
+        <p class="text-lg font-medium text-azul-700 sm:text-xl">Marketing, design, SEO, anúncios, inbound, e-commerce?</p>
+        <h1 class="mt-5 font-display text-[3rem] leading-[0.95] font-bold tracking-[-0.045em] text-ink sm:text-[4.4rem] xl:text-[5.6rem]">
+          Cuide do seu negócio. O resto, a gente cuida pra você.
+        </h1>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-[#55504f]">
+          Agência de marketing digital em São Paulo desde 2016: branding, performance e e-commerce com uma equipe só.
+        </p>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          <a href="/contato" class="btn btn-primary">Fale com a gente</a>
+          <a href="/solucoes" class="btn btn-secondary">Conheça as soluções</a>
+        </div>
       </div>
-      <aside class="hero-art hero-pillar-panel" aria-label="Frentes de atuação">
-        <h2>Três frentes, uma direção</h2><p>O que sua marca precisa para avançar.</p>
-        <a class="hero-pillar" href="/solucoes/estrategia-de-marketing-e-comunicacao"><span class="pillar-icon" aria-hidden="true">✳</span><span><h3>Marca &amp; estratégia</h3><p>Uma identidade clara, com posicionamento que faz sentido.</p></span><span class="hero-pillar-arrow" aria-hidden="true">↗</span></a>
-        <a class="hero-pillar" href="/solucoes/anuncios-google"><span class="pillar-icon" aria-hidden="true">↗</span><span><h3>Performance &amp; conteúdo</h3><p>Presença e campanhas conectadas a objetivos reais.</p></span><span class="hero-pillar-arrow" aria-hidden="true">↗</span></a>
-        <a class="hero-pillar" href="/solucoes/criacao-de-sites-e-ecommerces"><span class="pillar-icon" aria-hidden="true">⌘</span><span><h3>Digital &amp; e-commerce</h3><p>Experiências digitais prontas para evoluir com o negócio.</p></span><span class="hero-pillar-arrow" aria-hidden="true">↗</span></a>
-      </aside>
+
+      <div class="relative mx-auto w-full max-w-[26rem] sm:max-w-[32rem] lg:max-w-none">
+        <div class="relative lg:-mr-24 xl:-mr-40">
+          <RadarRings class="relative w-full" />
+          <ul class="absolute inset-0" role="list" aria-label="Algumas soluções">
+            {
+              blips.map((b, i) => (
+                <li class="absolute" style={`left:${b.x}%;top:${b.y}%`}>
+                  <a
+                    href={b.href}
+                    class="group/blip flex -translate-x-1.5 -translate-y-1.5 items-center gap-2.5 focus-visible:outline-offset-4"
+                  >
+                    <span class="relative flex h-3 w-3 shrink-0">
+                      <span
+                        class="absolute inset-0 rounded-full bg-white motion-safe:animate-[radar-ping_3s_ease-out_infinite]"
+                        style={`animation-delay:${i * 0.6}s`}
+                      />
+                      <span class="relative h-3 w-3 rounded-full bg-white" />
+                    </span>
+                    <span class="hidden rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap text-ink shadow-[0_8px_20px_-8px_rgb(0_0_0/0.35)] transition-colors group-hover/blip:bg-ink group-hover/blip:text-white sm:inline-block">
+                      {b.label}
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section services-section" id="solucoes">
-    <div class="wrap">
-      <div class="section-heading"><div class="section-heading-copy"><span class="eyebrow">Como podemos ajudar</span><h2>Especialidades diferentes. Estratégia conectada.</h2><p>Reunimos as competências certas para entender seu desafio e transformar boas ideias em movimento.</p></div><a class="kicker" href="/solucoes">Conheça todas as soluções ↗</a></div>
-      <div class="grid service-grid">
-        {services.map((service) => <a class="service-card" href={`/solucoes/${service.id}`}><span class="service-card-start"><span class="service-icon" aria-hidden="true">✳</span><span><span class="service-category">{service.data.category}</span><h3>{service.data.title}</h3></span></span><span class="service-card-arrow" aria-hidden="true">↗</span></a>)}
+  <!-- PILARES -->
+  <section class="section bg-surface" aria-labelledby="pilares-titulo">
+    <div class="container-page">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-end lg:gap-20">
+        <SectionHeading id="pilares-titulo" title="Branding, performance e e-commerce" />
+        <p class="max-w-[62ch] text-lg leading-relaxed text-[#55504f]">{INTRO}</p>
+      </div>
+
+      <div class="mt-16 grid gap-12 md:grid-cols-3 md:gap-0">
+        {
+          PILLARS.map((p, i) => (
+            <article class:list={['group relative', i === 0 ? 'md:pr-8 lg:pr-10' : 'md:border-l md:border-azul-200 md:pl-8 lg:pl-10', i === 1 && 'md:pr-8 lg:pr-10']}>
+              <span class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-brand-500 text-white">
+                <Icon name={p.icon} size={30} strokeWidth={1.4} />
+              </span>
+              <h3 class="mt-7 text-[1.75rem] leading-tight font-semibold tracking-[-0.025em]">
+                <a href={p.href} class="after:absolute after:inset-0 group-hover:text-azul-700">
+                  {p.title}
+                </a>
+              </h3>
+              <p class="mt-4 font-medium text-ink">{p.lead}</p>
+              <p class="mt-3 leading-relaxed text-[#5a5655]">{p.text}</p>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <section class="section portfolio-section">
-    <div class="wrap">
-      <div class="section-heading"><div class="section-heading-copy"><span class="eyebrow">Portfólio</span><h2>Trabalho construído em parceria.</h2><p>Cada projeto começa com uma conversa e ganha forma junto com quem conhece o negócio por dentro.</p></div><a class="kicker" href="/portfolio">Ver todos os projetos ↗</a></div>
-      <div class="grid case-grid">
-        {cases.map((item) => <a class="case-card" href={`/portfolio/${item.id}`}><div class="case-image-wrap"><Image src={photos[item.id]} alt={`Projeto: ${item.data.title}`} width={640} height={400} loading="lazy" /></div><span class="tag">{item.data.category}</span><h3>{item.data.title}</h3><p>{item.data.outcome}</p><span class="case-link">Conheça o projeto <span aria-hidden="true">↗</span></span></a>)}
+  <!-- SOLUÇÕES -->
+  <section class="section" aria-labelledby="solucoes-titulo">
+    <div class="container-page">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <SectionHeading
+          id="solucoes-titulo"
+          title="Soluções"
+          lead={`${solucoes.length} serviços que se conectam: da estratégia à mídia, do site ao vídeo, com um único time cuidando de tudo.`}
+        />
+        <a href="/solucoes" class="btn btn-secondary self-start lg:self-auto">Ver as {solucoes.length} soluções</a>
+      </div>
+      <div class="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
+        {destaques.map((s) => <SolutionCard item={s} />)}
+      </div>
+      <nav aria-label="Todas as soluções" class="mt-16 border-t border-line pt-8">
+        <ul class="flex flex-wrap gap-2" role="list">
+          {
+            solucoes
+              .filter((s) => !destaques.includes(s))
+              .map((s) => (
+                <li>
+                  <a
+                    href={`/${s.id}`}
+                    class="inline-flex min-h-10 items-center rounded-full border border-line px-4 py-1.5 text-[0.95rem] text-ink transition-colors hover:border-azul-700 hover:text-azul-700"
+                  >
+                    {s.data.title}
+                  </a>
+                </li>
+              ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <!-- PORTFÓLIO -->
+  <section class="section bg-surface" aria-labelledby="portfolio-titulo">
+    <div class="container-page">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <SectionHeading id="portfolio-titulo" title="Portfólio" lead="Branding, sites, SEO e vídeo: projetos desenvolvidos pela nossa equipe." />
+        <a href="/portfolio" class="btn btn-secondary self-start lg:self-auto">Ver portfólio</a>
+      </div>
+      <div class="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
+        {portfolio.map((p) => <PortfolioCard item={p} />)}
       </div>
     </div>
   </section>
 
-  <section class="section team-section">
-    <div class="wrap">
-      <div class="section-heading"><div class="section-heading-copy"><span class="eyebrow">Gente que faz junto</span><h2>Conheça algumas das pessoas por trás da Radar.</h2><p>Estratégia, criação e tecnologia na mesma mesa, com espaço para escuta e colaboração.</p></div><a class="kicker" href="/sobre">Conheça nossa história ↗</a></div>
-      <div class="grid team-grid">
-        {people.map(([name, role, photo]) => <article class="person"><Picture src={photo} widths={[320, 480]} sizes="(max-width: 560px) 100vw, (max-width: 850px) 50vw, 33vw" formats={['avif', 'webp']} alt={`Foto de ${name}, ${role} da Radar do Marketing`} loading="lazy" class="portrait-img" /><h3>{name}</h3><p>{role}</p></article>)}
+  <!-- EQUIPE -->
+  <section class="section" aria-labelledby="equipe-titulo">
+    <div class="container-page">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <SectionHeading
+          id="equipe-titulo"
+          title="Quem cuida da sua marca"
+          lead="Publicitários, jornalistas, designers, programadores e especialistas em performance, trabalhando juntos."
+        />
+        <a href="/sobre" class="btn btn-secondary self-start lg:self-auto">Sobre a Radar</a>
+      </div>
+      <div class="mt-16">
+        <TeamGrid />
       </div>
     </div>
   </section>
 
-  <section class="section cta-section"><div class="wrap split"><div><span class="eyebrow">Próximo passo</span><h2>Tem um desafio? Vamos pensar juntos.</h2><p class="intro">Conte o que você quer construir. A gente começa ouvindo.</p></div><div class="actions"><a class="button" href="/contato">Falar com a equipe <span aria-hidden="true">↗</span></a><a class="button dark" href="https://api.whatsapp.com/send?phone=5511976692727">Chamar no WhatsApp</a></div></div></section>
+  <div class="border-t border-line">
+    <ClientLogos />
+  </div>
+
+  <!-- BLOG -->
+  {
+    posts.length > 0 && (
+      <section class="section bg-surface" aria-labelledby="blog-titulo">
+        <div class="container-page">
+          <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeading id="blog-titulo" title="Blog" lead="Artigos práticos sobre anúncios, e-mail marketing, assessoria de imprensa, apresentações e mais." />
+            <a href="/blog" class="btn btn-secondary self-start lg:self-auto">
+              Ir para o blog
+            </a>
+          </div>
+          <div class="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
+            {posts.map((p) => (
+              <PostCard post={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CTASection whatsappMessage="Olá! Vim pelo site da Radar do Marketing e gostaria de uma proposta." />
 </BaseLayout>

@@ -1,4 +1,114 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';import{Image}from'astro:assets';import{getCollection}from'astro:content';import branding from '../../assets/cases/branding.jpg';import advocacia from '../../assets/cases/advocacia.jpg';import escritorio from '../../assets/cases/escritorio.jpg';import identidade from '../../assets/cases/identidade.jpg';import seo from '../../assets/cases/seo.jpg';import ilhas from '../../assets/cases/ilhas-do-rio.jpg';const photos:Record<string,ImageMetadata>={'plano-branding':branding,'advocacia-premium':advocacia,'escritorio-recife-salvador':escritorio,'identidade-visual':identidade,'conteudo-seo':seo,'ilhas-do-rio':ilhas};const projects=await getCollection('portfolio');
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PortfolioCard from '../../components/PortfolioCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import { PORTFOLIO_CATEGORIES } from '../../content.config';
+import { breadcrumbSchema, type Crumb } from '../../utils/schema';
+
+const projetos = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+const categorias = PORTFOLIO_CATEGORIES.filter((c) => projetos.some((p) => p.data.category === c));
+
+const crumbs: Crumb[] = [
+  { name: 'Início', href: '/' },
+  { name: 'Portfólio', href: '/portfolio' },
+];
 ---
-<BaseLayout title="Portfólio | Radar do Marketing" description="Veja projetos de branding, sites, SEO e vídeo realizados em parceria com clientes. Conheça o trabalho da Radar do Marketing e suas soluções." path="/portfolio"><section class="hero-simple"><div class="wrap"><span class="eyebrow">Portfólio</span><h1>Trabalho que ganha forma em parceria.</h1><p class="intro">Projetos construídos a partir de desafios reais, com estratégia e colaboração em cada etapa.</p></div></section><section class="section"><div class="wrap grid case-grid">{projects.map(c=><a class="card case-card" href={`/portfolio/${c.id}`} style="text-decoration:none"><Image src={photos[c.id]} width={620} height={420} alt={`Projeto ${c.data.title}`} loading="lazy" class="case-image"/><span class="tag">{c.data.category}</span><h3 style="margin-top:15px">{c.data.title}</h3><p>{c.data.outcome}</p><span class="kicker">Ver estudo de caso ↗</span></a>)}</div></section></BaseLayout>
+
+<BaseLayout
+  title="Portfólio e Estudos de Caso"
+  description="Veja o portfólio da Radar do Marketing: estudos de caso em branding, criação de sites e e-commerces, gestão de SEO e produção de vídeos institucionais."
+  schema={breadcrumbSchema(crumbs)}
+>
+  <PageHero
+    crumbs={crumbs}
+    title="Portfólio: projetos e estudos de caso"
+    lead="Branding, sites, SEO e vídeo. Conheça o desafio, a solução e as entregas de cada projeto desenvolvido pela nossa equipe."
+  />
+
+  <section class="section" aria-labelledby="projetos-titulo">
+    <div class="container-page">
+      <h2 id="projetos-titulo" class="sr-only">Projetos</h2>
+
+      <!-- Filtro: ilha mínima. Sem JS, todos os projetos continuam visíveis. -->
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar projetos por categoria" data-filter hidden>
+        <button type="button" class="filter-btn" aria-pressed="true" data-value="todos">Todos <span class="opacity-70">({projetos.length})</span></button>
+        {
+          categorias.map((c) => (
+            <button type="button" class="filter-btn" aria-pressed="false" data-value={c}>
+              {c} <span class="opacity-70">({projetos.filter((p) => p.data.category === c).length})</span>
+            </button>
+          ))
+        }
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
+
+      <ul class="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3" role="list" data-grid>
+        {
+          projetos.map((p, i) => (
+            <li data-category={p.data.category}>
+              <PortfolioCard item={p} eager={i < 3} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CTASection title="Seu projeto pode ser o próximo case" text="Conte o que você precisa e montamos uma proposta sob medida para o seu negócio." />
+</BaseLayout>
+
+<style>
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-slate-300);
+    background: #fff;
+    color: var(--color-slate-700);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s var(--ease-out-soft);
+  }
+  .filter-btn:hover {
+    border-color: var(--color-azul-700);
+    color: var(--color-azul-700);
+  }
+  .filter-btn[aria-pressed='true'] {
+    background: var(--color-azul-700);
+    border-color: var(--color-azul-700);
+    color: #fff;
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-filter]');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-grid] > li'));
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  if (bar && items.length) {
+    bar.hidden = false; // progressive enhancement
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>('button'));
+    const apply = (value: string) => {
+      let visible = 0;
+      items.forEach((li) => {
+        const show = value === 'todos' || li.dataset.category === value;
+        li.hidden = !show;
+        if (show) visible++;
+      });
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+      if (status) status.textContent = `${visible} projeto(s) exibido(s).`;
+      const url = new URL(location.href);
+      value === 'todos' ? url.searchParams.delete('categoria') : url.searchParams.set('categoria', value);
+      history.replaceState(null, '', url);
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.value ?? 'todos')));
+    const initial = new URL(location.href).searchParams.get('categoria');
+    if (initial && buttons.some((b) => b.dataset.value === initial)) apply(initial);
+  }
+</script>
