@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/portifolio", "destination": "/portfolio", "permanent": true },
+    { "source": "/portifolio/:slug", "destination": "/portfolio/:slug", "permanent": true },
+    { "source": "/quem-somos", "destination": "/sobre", "permanent": true },
+    { "source": "/solucoes-radar", "destination": "/solucoes", "permanent": true },
+    { "source": "/fale-conosco", "destination": "/contato", "permanent": true },
+    { "source": "/noticias", "destination": "/blog", "permanent": true }
+  ]
+}

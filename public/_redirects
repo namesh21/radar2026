@@ -1,4 +1,4 @@
-# Redirecionamentos 301 (Netlify / Cloudflare Pages)
+# Redirecionamentos 301 (Netlify / Cloudflare Pages). No Vercel, os mesmos 301 ficam em vercel.json.
 # O "!" força o redirect mesmo existindo um arquivo HTML de fallback gerado pelo Astro.
 
 # Grafia antiga do portfólio

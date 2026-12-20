@@ -52,7 +52,7 @@ Versão modernizada do radardomarketing.com.br, não uma cópia literal:
 2. **Logos de clientes**: os logos foram convertidos para grafite monocromático a partir das imagens do site atual. Confirme que todos continuam autorizados para divulgação.
 3. **Formulário**: por padrão funciona com Netlify Forms. Em outra hospedagem, defina `PUBLIC_FORM_ENDPOINT` (Formspree, endpoint próprio etc.).
 4. **Textos legais** (Política de Privacidade / Termos de Uso): modelo-base em conformidade com a LGPD. Peça revisão jurídica e inclua o e-mail do encarregado (DPO), se houver.
-5. **Redirects**: as URLs de soluções e do blog são as mesmas do site atual. `public/_redirects` cobre `/portifolio` → `/portfolio` (301) e as páginas antigas (`/quem-somos`, `/fale-conosco`, `/noticias`, `/solucoes-radar`). Se o Search Console mostrar outras URLs indexadas, adicione-as ali e em `astro.config.mjs`.
+5. **Redirects**: as URLs de soluções e do blog são as mesmas do site atual. `vercel.json` (Vercel, com `cleanUrls`) e `public/_redirects` (Netlify/Cloudflare) cobrem `/portifolio` → `/portfolio` (301) e as páginas antigas (`/quem-somos`, `/fale-conosco`, `/noticias`, `/solucoes-radar`). Se o Search Console mostrar outras URLs indexadas, adicione-as ali e em `astro.config.mjs`.
 
 ## Checklist de entrega
 
